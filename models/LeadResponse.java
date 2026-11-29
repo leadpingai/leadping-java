@@ -110,6 +110,10 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
      */
     private LeadResponsePhoneIdentity phoneIdentity;
     /**
+     * An intake match. Earlier lead details are supplied only when visible to the viewer.
+     */
+    private LeadResponsePossibleDuplicate possibleDuplicate;
+    /**
      * Defines the asynchronous verification and enrichment lifecycle for a lead.
      */
     private LeadResponseProcessingStatus processingStatus;
@@ -283,7 +287,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(29);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(30);
         deserializerMap.put("archivedAt", (n) -> { this.setArchivedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("archivedByUserId", (n) -> { this.setArchivedByUserId(n.getStringValue()); });
         deserializerMap.put("archiveNote", (n) -> { this.setArchiveNote(n.getStringValue()); });
@@ -307,6 +311,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(LeadMetadata::createFromDiscriminatorValue)); });
         deserializerMap.put("modifiedAt", (n) -> { this.setModifiedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("phoneIdentity", (n) -> { this.setPhoneIdentity(n.getObjectValue(LeadResponsePhoneIdentity::createFromDiscriminatorValue)); });
+        deserializerMap.put("possibleDuplicate", (n) -> { this.setPossibleDuplicate(n.getObjectValue(LeadResponsePossibleDuplicate::createFromDiscriminatorValue)); });
         deserializerMap.put("processingStatus", (n) -> { this.setProcessingStatus(n.getEnumValue(LeadResponseProcessingStatus::forValue)); });
         deserializerMap.put("processingStatusChangedAt", (n) -> { this.setProcessingStatusChangedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("processingStatusReason", (n) -> { this.setProcessingStatusReason(n.getStringValue()); });
@@ -378,6 +383,14 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public LeadResponsePhoneIdentity getPhoneIdentity() {
         return this.phoneIdentity;
+    }
+    /**
+     * Gets the possibleDuplicate property value. An intake match. Earlier lead details are supplied only when visible to the viewer.
+     * @return a {@link LeadResponsePossibleDuplicate}
+     */
+    @jakarta.annotation.Nullable
+    public LeadResponsePossibleDuplicate getPossibleDuplicate() {
+        return this.possibleDuplicate;
     }
     /**
      * Gets the processingStatus property value. Defines the asynchronous verification and enrichment lifecycle for a lead.
@@ -456,6 +469,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         writer.writeObjectValue("metadata", this.getMetadata());
         writer.writeOffsetDateTimeValue("modifiedAt", this.getModifiedAt());
         writer.writeObjectValue("phoneIdentity", this.getPhoneIdentity());
+        writer.writeObjectValue("possibleDuplicate", this.getPossibleDuplicate());
         writer.writeEnumValue("processingStatus", this.getProcessingStatus());
         writer.writeOffsetDateTimeValue("processingStatusChangedAt", this.getProcessingStatusChangedAt());
         writer.writeStringValue("processingStatusReason", this.getProcessingStatusReason());
@@ -631,6 +645,13 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
      */
     public void setPhoneIdentity(@jakarta.annotation.Nullable final LeadResponsePhoneIdentity value) {
         this.phoneIdentity = value;
+    }
+    /**
+     * Sets the possibleDuplicate property value. An intake match. Earlier lead details are supplied only when visible to the viewer.
+     * @param value Value to set for the possibleDuplicate property.
+     */
+    public void setPossibleDuplicate(@jakarta.annotation.Nullable final LeadResponsePossibleDuplicate value) {
+        this.possibleDuplicate = value;
     }
     /**
      * Sets the processingStatus property value. Defines the asynchronous verification and enrichment lifecycle for a lead.

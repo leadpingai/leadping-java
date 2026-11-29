@@ -102,6 +102,10 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     private String domain;
     /**
+     * Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     */
+    private Integer duplicateLeadLookbackDays;
+    /**
      * Employer Identification Number used for organization and 10DLC verification.
      */
     private String ein;
@@ -374,6 +378,14 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         return this.domain;
     }
     /**
+     * Gets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getDuplicateLeadLookbackDays() {
+        return this.duplicateLeadLookbackDays;
+    }
+    /**
      * Gets the ein property value. Employer Identification Number used for organization and 10DLC verification.
      * @return a {@link String}
      */
@@ -403,7 +415,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(41);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(42);
         deserializerMap.put("accountBalance", (n) -> { this.setAccountBalance(n.getDoubleValue()); });
         deserializerMap.put("activation", (n) -> { this.setActivation(n.getObjectValue(OrganizationResponseActivation::createFromDiscriminatorValue)); });
         deserializerMap.put("address", (n) -> { this.setAddress(n.getObjectValue(OrganizationResponseAddress::createFromDiscriminatorValue)); });
@@ -425,6 +437,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("domain", (n) -> { this.setDomain(n.getStringValue()); });
+        deserializerMap.put("duplicateLeadLookbackDays", (n) -> { this.setDuplicateLeadLookbackDays(n.getIntegerValue()); });
         deserializerMap.put("ein", (n) -> { this.setEin(n.getStringValue()); });
         deserializerMap.put("einDocument", (n) -> { this.setEinDocument(n.getObjectValue(OrganizationResponseEinDocument::createFromDiscriminatorValue)); });
         deserializerMap.put("enabled", (n) -> { this.setEnabled(n.getBooleanValue()); });
@@ -610,6 +623,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("description", this.getDescription());
         writer.writeStringValue("domain", this.getDomain());
+        writer.writeIntegerValue("duplicateLeadLookbackDays", this.getDuplicateLeadLookbackDays());
         writer.writeStringValue("ein", this.getEin());
         writer.writeObjectValue("einDocument", this.getEinDocument());
         writer.writeBooleanValue("enabled", this.getEnabled());
@@ -785,6 +799,13 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     public void setDomain(@jakarta.annotation.Nullable final String value) {
         this.domain = value;
+    }
+    /**
+     * Sets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     * @param value Value to set for the duplicateLeadLookbackDays property.
+     */
+    public void setDuplicateLeadLookbackDays(@jakarta.annotation.Nullable final Integer value) {
+        this.duplicateLeadLookbackDays = value;
     }
     /**
      * Sets the ein property value. Employer Identification Number used for organization and 10DLC verification.

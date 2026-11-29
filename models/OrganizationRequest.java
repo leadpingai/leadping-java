@@ -45,6 +45,10 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
      */
     private String description;
     /**
+     * Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     */
+    private Integer duplicateLeadLookbackDays;
+    /**
      * Employer Identification Number used for organization and 10DLC verification.
      */
     private String ein;
@@ -169,6 +173,14 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
         return this.description;
     }
     /**
+     * Gets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getDuplicateLeadLookbackDays() {
+        return this.duplicateLeadLookbackDays;
+    }
+    /**
      * Gets the ein property value. Employer Identification Number used for organization and 10DLC verification.
      * @return a {@link String}
      */
@@ -182,7 +194,7 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(18);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(19);
         deserializerMap.put("address", (n) -> { this.setAddress(n.getObjectValue(OrganizationRequestAddress::createFromDiscriminatorValue)); });
         deserializerMap.put("automaticallyClearAppointmentSet", (n) -> { this.setAutomaticallyClearAppointmentSet(n.getBooleanValue()); });
         deserializerMap.put("automaticallyMarkAppointmentSet", (n) -> { this.setAutomaticallyMarkAppointmentSet(n.getBooleanValue()); });
@@ -190,6 +202,7 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
         deserializerMap.put("automaticallyMarkLeadsMessaged", (n) -> { this.setAutomaticallyMarkLeadsMessaged(n.getBooleanValue()); });
         deserializerMap.put("calledLeadStatusId", (n) -> { this.setCalledLeadStatusId(n.getStringValue()); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
+        deserializerMap.put("duplicateLeadLookbackDays", (n) -> { this.setDuplicateLeadLookbackDays(n.getIntegerValue()); });
         deserializerMap.put("ein", (n) -> { this.setEin(n.getStringValue()); });
         deserializerMap.put("isYoungerThan90", (n) -> { this.setIsYoungerThan90(n.getBooleanValue()); });
         deserializerMap.put("messagedLeadStatusId", (n) -> { this.setMessagedLeadStatusId(n.getStringValue()); });
@@ -296,6 +309,7 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
         writer.writeBooleanValue("automaticallyMarkLeadsMessaged", this.getAutomaticallyMarkLeadsMessaged());
         writer.writeStringValue("calledLeadStatusId", this.getCalledLeadStatusId());
         writer.writeStringValue("description", this.getDescription());
+        writer.writeIntegerValue("duplicateLeadLookbackDays", this.getDuplicateLeadLookbackDays());
         writer.writeStringValue("ein", this.getEin());
         writer.writeBooleanValue("isYoungerThan90", this.getIsYoungerThan90());
         writer.writeStringValue("messagedLeadStatusId", this.getMessagedLeadStatusId());
@@ -364,6 +378,13 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
      */
     public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
+    }
+    /**
+     * Sets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     * @param value Value to set for the duplicateLeadLookbackDays property.
+     */
+    public void setDuplicateLeadLookbackDays(@jakarta.annotation.Nullable final Integer value) {
+        this.duplicateLeadLookbackDays = value;
     }
     /**
      * Sets the ein property value. Employer Identification Number used for organization and 10DLC verification.
