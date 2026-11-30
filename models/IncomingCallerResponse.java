@@ -17,6 +17,14 @@ public class IncomingCallerResponse implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
+     * The matched lead&apos;s profile image, when available.
+     */
+    private String leadAvatarUrl;
+    /**
+     * The matched lead&apos;s email for Gravatar fallback.
+     */
+    private String leadEmail;
+    /**
      * The lead associated with the caller in the current organization.
      */
     private String leadId;
@@ -54,10 +62,28 @@ public class IncomingCallerResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        deserializerMap.put("leadAvatarUrl", (n) -> { this.setLeadAvatarUrl(n.getStringValue()); });
+        deserializerMap.put("leadEmail", (n) -> { this.setLeadEmail(n.getStringValue()); });
         deserializerMap.put("leadId", (n) -> { this.setLeadId(n.getStringValue()); });
         deserializerMap.put("leadName", (n) -> { this.setLeadName(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the leadAvatarUrl property value. The matched lead&apos;s profile image, when available.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getLeadAvatarUrl() {
+        return this.leadAvatarUrl;
+    }
+    /**
+     * Gets the leadEmail property value. The matched lead&apos;s email for Gravatar fallback.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getLeadEmail() {
+        return this.leadEmail;
     }
     /**
      * Gets the leadId property value. The lead associated with the caller in the current organization.
@@ -81,6 +107,8 @@ public class IncomingCallerResponse implements AdditionalDataHolder, Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeStringValue("leadAvatarUrl", this.getLeadAvatarUrl());
+        writer.writeStringValue("leadEmail", this.getLeadEmail());
         writer.writeStringValue("leadId", this.getLeadId());
         writer.writeStringValue("leadName", this.getLeadName());
         writer.writeAdditionalData(this.getAdditionalData());
@@ -91,6 +119,20 @@ public class IncomingCallerResponse implements AdditionalDataHolder, Parsable {
      */
     public void setAdditionalData(@jakarta.annotation.Nullable final Map<String, Object> value) {
         this.additionalData = value;
+    }
+    /**
+     * Sets the leadAvatarUrl property value. The matched lead&apos;s profile image, when available.
+     * @param value Value to set for the leadAvatarUrl property.
+     */
+    public void setLeadAvatarUrl(@jakarta.annotation.Nullable final String value) {
+        this.leadAvatarUrl = value;
+    }
+    /**
+     * Sets the leadEmail property value. The matched lead&apos;s email for Gravatar fallback.
+     * @param value Value to set for the leadEmail property.
+     */
+    public void setLeadEmail(@jakarta.annotation.Nullable final String value) {
+        this.leadEmail = value;
     }
     /**
      * Sets the leadId property value. The lead associated with the caller in the current organization.

@@ -65,6 +65,18 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
      */
     private String name;
     /**
+     * Statuses excluded from Next call.
+     */
+    private java.util.List<String> nextCallExcludedStatusIds;
+    /**
+     * Tags that exclude a lead from Next call.
+     */
+    private java.util.List<String> nextCallExcludedTagIds;
+    /**
+     * Additional statuses eligible for Next call.
+     */
+    private java.util.List<String> nextCallIncludedStatusIds;
+    /**
      * Main service or offer described during organization setup.
      */
     private String offer;
@@ -194,7 +206,7 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(19);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(22);
         deserializerMap.put("address", (n) -> { this.setAddress(n.getObjectValue(OrganizationRequestAddress::createFromDiscriminatorValue)); });
         deserializerMap.put("automaticallyClearAppointmentSet", (n) -> { this.setAutomaticallyClearAppointmentSet(n.getBooleanValue()); });
         deserializerMap.put("automaticallyMarkAppointmentSet", (n) -> { this.setAutomaticallyMarkAppointmentSet(n.getBooleanValue()); });
@@ -207,6 +219,9 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
         deserializerMap.put("isYoungerThan90", (n) -> { this.setIsYoungerThan90(n.getBooleanValue()); });
         deserializerMap.put("messagedLeadStatusId", (n) -> { this.setMessagedLeadStatusId(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
+        deserializerMap.put("nextCallExcludedStatusIds", (n) -> { this.setNextCallExcludedStatusIds(n.getCollectionOfPrimitiveValues(String.class)); });
+        deserializerMap.put("nextCallExcludedTagIds", (n) -> { this.setNextCallExcludedTagIds(n.getCollectionOfPrimitiveValues(String.class)); });
+        deserializerMap.put("nextCallIncludedStatusIds", (n) -> { this.setNextCallIncludedStatusIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("offer", (n) -> { this.setOffer(n.getStringValue()); });
         deserializerMap.put("phone", (n) -> { this.setPhone(n.getStringValue()); });
         deserializerMap.put("secondaryName", (n) -> { this.setSecondaryName(n.getStringValue()); });
@@ -239,6 +254,30 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public String getName() {
         return this.name;
+    }
+    /**
+     * Gets the nextCallExcludedStatusIds property value. Statuses excluded from Next call.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getNextCallExcludedStatusIds() {
+        return this.nextCallExcludedStatusIds;
+    }
+    /**
+     * Gets the nextCallExcludedTagIds property value. Tags that exclude a lead from Next call.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getNextCallExcludedTagIds() {
+        return this.nextCallExcludedTagIds;
+    }
+    /**
+     * Gets the nextCallIncludedStatusIds property value. Additional statuses eligible for Next call.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getNextCallIncludedStatusIds() {
+        return this.nextCallIncludedStatusIds;
     }
     /**
      * Gets the offer property value. Main service or offer described during organization setup.
@@ -314,6 +353,9 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
         writer.writeBooleanValue("isYoungerThan90", this.getIsYoungerThan90());
         writer.writeStringValue("messagedLeadStatusId", this.getMessagedLeadStatusId());
         writer.writeStringValue("name", this.getName());
+        writer.writeCollectionOfPrimitiveValues("nextCallExcludedStatusIds", this.getNextCallExcludedStatusIds());
+        writer.writeCollectionOfPrimitiveValues("nextCallExcludedTagIds", this.getNextCallExcludedTagIds());
+        writer.writeCollectionOfPrimitiveValues("nextCallIncludedStatusIds", this.getNextCallIncludedStatusIds());
         writer.writeStringValue("offer", this.getOffer());
         writer.writeStringValue("phone", this.getPhone());
         writer.writeStringValue("secondaryName", this.getSecondaryName());
@@ -413,6 +455,27 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
         this.name = value;
+    }
+    /**
+     * Sets the nextCallExcludedStatusIds property value. Statuses excluded from Next call.
+     * @param value Value to set for the nextCallExcludedStatusIds property.
+     */
+    public void setNextCallExcludedStatusIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.nextCallExcludedStatusIds = value;
+    }
+    /**
+     * Sets the nextCallExcludedTagIds property value. Tags that exclude a lead from Next call.
+     * @param value Value to set for the nextCallExcludedTagIds property.
+     */
+    public void setNextCallExcludedTagIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.nextCallExcludedTagIds = value;
+    }
+    /**
+     * Sets the nextCallIncludedStatusIds property value. Additional statuses eligible for Next call.
+     * @param value Value to set for the nextCallIncludedStatusIds property.
+     */
+    public void setNextCallIncludedStatusIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.nextCallIncludedStatusIds = value;
     }
     /**
      * Sets the offer property value. Main service or offer described during organization setup.

@@ -138,6 +138,18 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     private String name;
     /**
+     * Statuses excluded from Next call.
+     */
+    private java.util.List<String> nextCallExcludedStatusIds;
+    /**
+     * Tags that exclude a lead from Next call.
+     */
+    private java.util.List<String> nextCallExcludedTagIds;
+    /**
+     * Additional statuses eligible for Next call.
+     */
+    private java.util.List<String> nextCallIncludedStatusIds;
+    /**
      * Phone details for the lead, user, or organization represented by this organization profile response.
      */
     private String phone;
@@ -415,7 +427,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(42);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(45);
         deserializerMap.put("accountBalance", (n) -> { this.setAccountBalance(n.getDoubleValue()); });
         deserializerMap.put("activation", (n) -> { this.setActivation(n.getObjectValue(OrganizationResponseActivation::createFromDiscriminatorValue)); });
         deserializerMap.put("address", (n) -> { this.setAddress(n.getObjectValue(OrganizationResponseAddress::createFromDiscriminatorValue)); });
@@ -446,6 +458,9 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("messagedLeadStatusId", (n) -> { this.setMessagedLeadStatusId(n.getStringValue()); });
         deserializerMap.put("modifiedAt", (n) -> { this.setModifiedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
+        deserializerMap.put("nextCallExcludedStatusIds", (n) -> { this.setNextCallExcludedStatusIds(n.getCollectionOfPrimitiveValues(String.class)); });
+        deserializerMap.put("nextCallExcludedTagIds", (n) -> { this.setNextCallExcludedTagIds(n.getCollectionOfPrimitiveValues(String.class)); });
+        deserializerMap.put("nextCallIncludedStatusIds", (n) -> { this.setNextCallIncludedStatusIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("phone", (n) -> { this.setPhone(n.getStringValue()); });
         deserializerMap.put("phones", (n) -> { this.setPhones(n.getCollectionOfObjectValues(IdNameValue::createFromDiscriminatorValue)); });
         deserializerMap.put("secondaryName", (n) -> { this.setSecondaryName(n.getStringValue()); });
@@ -499,6 +514,30 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public String getName() {
         return this.name;
+    }
+    /**
+     * Gets the nextCallExcludedStatusIds property value. Statuses excluded from Next call.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getNextCallExcludedStatusIds() {
+        return this.nextCallExcludedStatusIds;
+    }
+    /**
+     * Gets the nextCallExcludedTagIds property value. Tags that exclude a lead from Next call.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getNextCallExcludedTagIds() {
+        return this.nextCallExcludedTagIds;
+    }
+    /**
+     * Gets the nextCallIncludedStatusIds property value. Additional statuses eligible for Next call.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getNextCallIncludedStatusIds() {
+        return this.nextCallIncludedStatusIds;
     }
     /**
      * Gets the phone property value. Phone details for the lead, user, or organization represented by this organization profile response.
@@ -632,6 +671,9 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("messagedLeadStatusId", this.getMessagedLeadStatusId());
         writer.writeOffsetDateTimeValue("modifiedAt", this.getModifiedAt());
         writer.writeStringValue("name", this.getName());
+        writer.writeCollectionOfPrimitiveValues("nextCallExcludedStatusIds", this.getNextCallExcludedStatusIds());
+        writer.writeCollectionOfPrimitiveValues("nextCallExcludedTagIds", this.getNextCallExcludedTagIds());
+        writer.writeCollectionOfPrimitiveValues("nextCallIncludedStatusIds", this.getNextCallIncludedStatusIds());
         writer.writeStringValue("phone", this.getPhone());
         writer.writeCollectionOfObjectValues("phones", this.getPhones());
         writer.writeStringValue("secondaryName", this.getSecondaryName());
@@ -862,6 +904,27 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
         this.name = value;
+    }
+    /**
+     * Sets the nextCallExcludedStatusIds property value. Statuses excluded from Next call.
+     * @param value Value to set for the nextCallExcludedStatusIds property.
+     */
+    public void setNextCallExcludedStatusIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.nextCallExcludedStatusIds = value;
+    }
+    /**
+     * Sets the nextCallExcludedTagIds property value. Tags that exclude a lead from Next call.
+     * @param value Value to set for the nextCallExcludedTagIds property.
+     */
+    public void setNextCallExcludedTagIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.nextCallExcludedTagIds = value;
+    }
+    /**
+     * Sets the nextCallIncludedStatusIds property value. Additional statuses eligible for Next call.
+     * @param value Value to set for the nextCallIncludedStatusIds property.
+     */
+    public void setNextCallIncludedStatusIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.nextCallIncludedStatusIds = value;
     }
     /**
      * Sets the phone property value. Phone details for the lead, user, or organization represented by this organization profile response.

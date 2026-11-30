@@ -46,11 +46,11 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
      */
     private Boolean smsApproved;
     /**
-     * Next midnight Eastern time, when SMS daily capacity resets.
+     * Next time an attempt leaves the rolling 24-hour SMS window.
      */
     private OffsetDateTime smsDailyResetsAt;
     /**
-     * Start of the next Eastern time hour, when SMS hourly capacity resets.
+     * Next time an attempt leaves the rolling 60-minute SMS window.
      */
     private OffsetDateTime smsHourlyResetsAt;
     /**
@@ -69,6 +69,10 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
      * The next time SMS capacity becomes available in the rolling minute window.
      */
     private OffsetDateTime smsMinutelyResetsAt;
+    /**
+     * Earliest projected automated SMS slot under the current sender limits and spacing. Null when unavailable.
+     */
+    private OffsetDateTime smsNextSlotAt;
     /**
      * Indicates whether a phone number&apos;s channel capacity is increasing, decreasing, or stable.
      */
@@ -102,11 +106,11 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
      */
     private Integer smsUsedToday;
     /**
-     * Next midnight Eastern time, when voice daily capacity resets.
+     * Next time an attempt leaves the rolling 24-hour voice window.
      */
     private OffsetDateTime voiceDailyResetsAt;
     /**
-     * Start of the next Eastern time hour, when voice hourly capacity resets.
+     * Next time an attempt leaves the rolling 60-minute voice window.
      */
     private OffsetDateTime voiceHourlyResetsAt;
     /**
@@ -125,6 +129,10 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
      * The next time voice capacity becomes available in the rolling minute window.
      */
     private OffsetDateTime voiceMinutelyResetsAt;
+    /**
+     * Earliest projected call slot under the current sender limits and spacing. Null when unavailable.
+     */
+    private OffsetDateTime voiceNextSlotAt;
     /**
      * Indicates whether a phone number&apos;s channel capacity is increasing, decreasing, or stable.
      */
@@ -195,7 +203,7 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(35);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(37);
         deserializerMap.put("capacityAvailable", (n) -> { this.setCapacityAvailable(n.getBooleanValue()); });
         deserializerMap.put("healthReason", (n) -> { this.setHealthReason(n.getStringValue()); });
         deserializerMap.put("healthStatus", (n) -> { this.setHealthStatus(n.getEnumValue(PhoneNumberOutboundHealthStatus::forValue)); });
@@ -209,6 +217,7 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
         deserializerMap.put("smsLimitThisMinute", (n) -> { this.setSmsLimitThisMinute(n.getIntegerValue()); });
         deserializerMap.put("smsLimitToday", (n) -> { this.setSmsLimitToday(n.getIntegerValue()); });
         deserializerMap.put("smsMinutelyResetsAt", (n) -> { this.setSmsMinutelyResetsAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("smsNextSlotAt", (n) -> { this.setSmsNextSlotAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("smsRampDirection", (n) -> { this.setSmsRampDirection(n.getEnumValue(OutboundPhoneNumberCapacitySmsRampDirection::forValue)); });
         deserializerMap.put("smsRamping", (n) -> { this.setSmsRamping(n.getBooleanValue()); });
         deserializerMap.put("smsRemainingThisHour", (n) -> { this.setSmsRemainingThisHour(n.getIntegerValue()); });
@@ -223,6 +232,7 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
         deserializerMap.put("voiceLimitThisMinute", (n) -> { this.setVoiceLimitThisMinute(n.getIntegerValue()); });
         deserializerMap.put("voiceLimitToday", (n) -> { this.setVoiceLimitToday(n.getIntegerValue()); });
         deserializerMap.put("voiceMinutelyResetsAt", (n) -> { this.setVoiceMinutelyResetsAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("voiceNextSlotAt", (n) -> { this.setVoiceNextSlotAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("voiceRampDirection", (n) -> { this.setVoiceRampDirection(n.getEnumValue(OutboundPhoneNumberCapacityVoiceRampDirection::forValue)); });
         deserializerMap.put("voiceRamping", (n) -> { this.setVoiceRamping(n.getBooleanValue()); });
         deserializerMap.put("voiceRemainingThisHour", (n) -> { this.setVoiceRemainingThisHour(n.getIntegerValue()); });
@@ -282,7 +292,7 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
         return this.smsApproved;
     }
     /**
-     * Gets the smsDailyResetsAt property value. Next midnight Eastern time, when SMS daily capacity resets.
+     * Gets the smsDailyResetsAt property value. Next time an attempt leaves the rolling 24-hour SMS window.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -290,7 +300,7 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
         return this.smsDailyResetsAt;
     }
     /**
-     * Gets the smsHourlyResetsAt property value. Start of the next Eastern time hour, when SMS hourly capacity resets.
+     * Gets the smsHourlyResetsAt property value. Next time an attempt leaves the rolling 60-minute SMS window.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -328,6 +338,14 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
     @jakarta.annotation.Nullable
     public OffsetDateTime getSmsMinutelyResetsAt() {
         return this.smsMinutelyResetsAt;
+    }
+    /**
+     * Gets the smsNextSlotAt property value. Earliest projected automated SMS slot under the current sender limits and spacing. Null when unavailable.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getSmsNextSlotAt() {
+        return this.smsNextSlotAt;
     }
     /**
      * Gets the smsRampDirection property value. Indicates whether a phone number&apos;s channel capacity is increasing, decreasing, or stable.
@@ -394,7 +412,7 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
         return this.smsUsedToday;
     }
     /**
-     * Gets the voiceDailyResetsAt property value. Next midnight Eastern time, when voice daily capacity resets.
+     * Gets the voiceDailyResetsAt property value. Next time an attempt leaves the rolling 24-hour voice window.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -402,7 +420,7 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
         return this.voiceDailyResetsAt;
     }
     /**
-     * Gets the voiceHourlyResetsAt property value. Start of the next Eastern time hour, when voice hourly capacity resets.
+     * Gets the voiceHourlyResetsAt property value. Next time an attempt leaves the rolling 60-minute voice window.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -440,6 +458,14 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
     @jakarta.annotation.Nullable
     public OffsetDateTime getVoiceMinutelyResetsAt() {
         return this.voiceMinutelyResetsAt;
+    }
+    /**
+     * Gets the voiceNextSlotAt property value. Earliest projected call slot under the current sender limits and spacing. Null when unavailable.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getVoiceNextSlotAt() {
+        return this.voiceNextSlotAt;
     }
     /**
      * Gets the voiceRampDirection property value. Indicates whether a phone number&apos;s channel capacity is increasing, decreasing, or stable.
@@ -524,6 +550,7 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
         writer.writeIntegerValue("smsLimitThisMinute", this.getSmsLimitThisMinute());
         writer.writeIntegerValue("smsLimitToday", this.getSmsLimitToday());
         writer.writeOffsetDateTimeValue("smsMinutelyResetsAt", this.getSmsMinutelyResetsAt());
+        writer.writeOffsetDateTimeValue("smsNextSlotAt", this.getSmsNextSlotAt());
         writer.writeEnumValue("smsRampDirection", this.getSmsRampDirection());
         writer.writeBooleanValue("smsRamping", this.getSmsRamping());
         writer.writeIntegerValue("smsRemainingThisHour", this.getSmsRemainingThisHour());
@@ -538,6 +565,7 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
         writer.writeIntegerValue("voiceLimitThisMinute", this.getVoiceLimitThisMinute());
         writer.writeIntegerValue("voiceLimitToday", this.getVoiceLimitToday());
         writer.writeOffsetDateTimeValue("voiceMinutelyResetsAt", this.getVoiceMinutelyResetsAt());
+        writer.writeOffsetDateTimeValue("voiceNextSlotAt", this.getVoiceNextSlotAt());
         writer.writeEnumValue("voiceRampDirection", this.getVoiceRampDirection());
         writer.writeBooleanValue("voiceRamping", this.getVoiceRamping());
         writer.writeIntegerValue("voiceRemainingThisHour", this.getVoiceRemainingThisHour());
@@ -605,14 +633,14 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
         this.smsApproved = value;
     }
     /**
-     * Sets the smsDailyResetsAt property value. Next midnight Eastern time, when SMS daily capacity resets.
+     * Sets the smsDailyResetsAt property value. Next time an attempt leaves the rolling 24-hour SMS window.
      * @param value Value to set for the smsDailyResetsAt property.
      */
     public void setSmsDailyResetsAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.smsDailyResetsAt = value;
     }
     /**
-     * Sets the smsHourlyResetsAt property value. Start of the next Eastern time hour, when SMS hourly capacity resets.
+     * Sets the smsHourlyResetsAt property value. Next time an attempt leaves the rolling 60-minute SMS window.
      * @param value Value to set for the smsHourlyResetsAt property.
      */
     public void setSmsHourlyResetsAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
@@ -645,6 +673,13 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
      */
     public void setSmsMinutelyResetsAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.smsMinutelyResetsAt = value;
+    }
+    /**
+     * Sets the smsNextSlotAt property value. Earliest projected automated SMS slot under the current sender limits and spacing. Null when unavailable.
+     * @param value Value to set for the smsNextSlotAt property.
+     */
+    public void setSmsNextSlotAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.smsNextSlotAt = value;
     }
     /**
      * Sets the smsRampDirection property value. Indicates whether a phone number&apos;s channel capacity is increasing, decreasing, or stable.
@@ -703,14 +738,14 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
         this.smsUsedToday = value;
     }
     /**
-     * Sets the voiceDailyResetsAt property value. Next midnight Eastern time, when voice daily capacity resets.
+     * Sets the voiceDailyResetsAt property value. Next time an attempt leaves the rolling 24-hour voice window.
      * @param value Value to set for the voiceDailyResetsAt property.
      */
     public void setVoiceDailyResetsAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.voiceDailyResetsAt = value;
     }
     /**
-     * Sets the voiceHourlyResetsAt property value. Start of the next Eastern time hour, when voice hourly capacity resets.
+     * Sets the voiceHourlyResetsAt property value. Next time an attempt leaves the rolling 60-minute voice window.
      * @param value Value to set for the voiceHourlyResetsAt property.
      */
     public void setVoiceHourlyResetsAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
@@ -743,6 +778,13 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
      */
     public void setVoiceMinutelyResetsAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.voiceMinutelyResetsAt = value;
+    }
+    /**
+     * Sets the voiceNextSlotAt property value. Earliest projected call slot under the current sender limits and spacing. Null when unavailable.
+     * @param value Value to set for the voiceNextSlotAt property.
+     */
+    public void setVoiceNextSlotAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.voiceNextSlotAt = value;
     }
     /**
      * Sets the voiceRampDirection property value. Indicates whether a phone number&apos;s channel capacity is increasing, decreasing, or stable.

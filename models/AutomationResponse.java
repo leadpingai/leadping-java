@@ -86,6 +86,10 @@ public class AutomationResponse implements AdditionalDataHolder, Parsable {
      */
     private String organizationId;
     /**
+     * When the current automation version was saved and its schedule started.
+     */
+    private OffsetDateTime scheduleStartedAt;
+    /**
      * Scope that limits where this automation configuration response applies in Leadping.
      */
     private String scope;
@@ -195,7 +199,7 @@ public class AutomationResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(23);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(24);
         deserializerMap.put("actions", (n) -> { this.setActions(n.getCollectionOfObjectValues(AutomationAction::createFromDiscriminatorValue)); });
         deserializerMap.put("conditionGroups", (n) -> { this.setConditionGroups(n.getCollectionOfObjectValues(AutomationConditionGroup::createFromDiscriminatorValue)); });
         deserializerMap.put("connections", (n) -> { this.setConnections(n.getCollectionOfObjectValues(AutomationConnection::createFromDiscriminatorValue)); });
@@ -213,6 +217,7 @@ public class AutomationResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("organization", (n) -> { this.setOrganization(n.getObjectValue(AutomationResponseOrganization::createFromDiscriminatorValue)); });
         deserializerMap.put("organizationId", (n) -> { this.setOrganizationId(n.getStringValue()); });
+        deserializerMap.put("scheduleStartedAt", (n) -> { this.setScheduleStartedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("scope", (n) -> { this.setScope(n.getStringValue()); });
         deserializerMap.put("timeZoneId", (n) -> { this.setTimeZoneId(n.getStringValue()); });
         deserializerMap.put("triggers", (n) -> { this.setTriggers(n.getCollectionOfObjectValues(AutomationTrigger::createFromDiscriminatorValue)); });
@@ -302,6 +307,14 @@ public class AutomationResponse implements AdditionalDataHolder, Parsable {
         return this.organizationId;
     }
     /**
+     * Gets the scheduleStartedAt property value. When the current automation version was saved and its schedule started.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getScheduleStartedAt() {
+        return this.scheduleStartedAt;
+    }
+    /**
      * Gets the scope property value. Scope that limits where this automation configuration response applies in Leadping.
      * @return a {@link String}
      */
@@ -372,6 +385,7 @@ public class AutomationResponse implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("name", this.getName());
         writer.writeObjectValue("organization", this.getOrganization());
         writer.writeStringValue("organizationId", this.getOrganizationId());
+        writer.writeOffsetDateTimeValue("scheduleStartedAt", this.getScheduleStartedAt());
         writer.writeStringValue("scope", this.getScope());
         writer.writeStringValue("timeZoneId", this.getTimeZoneId());
         writer.writeCollectionOfObjectValues("triggers", this.getTriggers());
@@ -505,6 +519,13 @@ public class AutomationResponse implements AdditionalDataHolder, Parsable {
      */
     public void setOrganizationId(@jakarta.annotation.Nullable final String value) {
         this.organizationId = value;
+    }
+    /**
+     * Sets the scheduleStartedAt property value. When the current automation version was saved and its schedule started.
+     * @param value Value to set for the scheduleStartedAt property.
+     */
+    public void setScheduleStartedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.scheduleStartedAt = value;
     }
     /**
      * Sets the scope property value. Scope that limits where this automation configuration response applies in Leadping.
