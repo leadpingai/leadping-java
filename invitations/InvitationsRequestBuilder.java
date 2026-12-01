@@ -32,7 +32,7 @@ public class InvitationsRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Gets an item from the ai.leadping.openapi.invitations.item collection
-     * @param id Unique identifier of the item
+     * @param id The invitation identifier.
      * @return a {@link InvitationsItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull
@@ -103,7 +103,7 @@ public class InvitationsRequestBuilder extends BaseRequestBuilder {
     public RequestInformation toGetRequestInformation(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = new RequestInformation(HttpMethod.GET, urlTemplate, pathParameters);
         requestInfo.configure(requestConfiguration, GetRequestConfiguration::new, x -> x.queryParameters);
-        requestInfo.headers.tryAdd("Accept", "text/plain;q=0.9");
+        requestInfo.headers.tryAdd("Accept", "application/json");
         return requestInfo;
     }
     /**
@@ -121,6 +121,9 @@ public class InvitationsRequestBuilder extends BaseRequestBuilder {
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {
+        /**
+         * The optional invitation link token for the recipient.
+         */
         @jakarta.annotation.Nullable
         public String token;
         /**

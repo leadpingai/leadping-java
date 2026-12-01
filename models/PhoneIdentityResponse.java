@@ -54,9 +54,13 @@ public class PhoneIdentityResponse implements AdditionalDataHolder, Parsable {
      */
     private String number;
     /**
-     * Whether Telnyx rejected SMS routing to this destination with error 40001.
+     * Whether a recipient-specific carrier rejection currently blocks texting.
      */
     private Boolean smsNotRoutable;
+    /**
+     * The provider error code responsible for the current texting restriction.
+     */
+    private String smsRestrictionCode;
     /**
      * Instantiates a new {@link PhoneIdentityResponse} and sets the default values.
      */
@@ -95,7 +99,7 @@ public class PhoneIdentityResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(11);
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("isDemo", (n) -> { this.setIsDemo(n.getBooleanValue()); });
@@ -106,6 +110,7 @@ public class PhoneIdentityResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("number", (n) -> { this.setNumber(n.getStringValue()); });
         deserializerMap.put("smsNotRoutable", (n) -> { this.setSmsNotRoutable(n.getBooleanValue()); });
+        deserializerMap.put("smsRestrictionCode", (n) -> { this.setSmsRestrictionCode(n.getStringValue()); });
         return deserializerMap;
     }
     /**
@@ -173,12 +178,20 @@ public class PhoneIdentityResponse implements AdditionalDataHolder, Parsable {
         return this.number;
     }
     /**
-     * Gets the smsNotRoutable property value. Whether Telnyx rejected SMS routing to this destination with error 40001.
+     * Gets the smsNotRoutable property value. Whether a recipient-specific carrier rejection currently blocks texting.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
     public Boolean getSmsNotRoutable() {
         return this.smsNotRoutable;
+    }
+    /**
+     * Gets the smsRestrictionCode property value. The provider error code responsible for the current texting restriction.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getSmsRestrictionCode() {
+        return this.smsRestrictionCode;
     }
     /**
      * Serializes information the current object
@@ -196,6 +209,7 @@ public class PhoneIdentityResponse implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("number", this.getNumber());
         writer.writeBooleanValue("smsNotRoutable", this.getSmsNotRoutable());
+        writer.writeStringValue("smsRestrictionCode", this.getSmsRestrictionCode());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -269,10 +283,17 @@ public class PhoneIdentityResponse implements AdditionalDataHolder, Parsable {
         this.number = value;
     }
     /**
-     * Sets the smsNotRoutable property value. Whether Telnyx rejected SMS routing to this destination with error 40001.
+     * Sets the smsNotRoutable property value. Whether a recipient-specific carrier rejection currently blocks texting.
      * @param value Value to set for the smsNotRoutable property.
      */
     public void setSmsNotRoutable(@jakarta.annotation.Nullable final Boolean value) {
         this.smsNotRoutable = value;
+    }
+    /**
+     * Sets the smsRestrictionCode property value. The provider error code responsible for the current texting restriction.
+     * @param value Value to set for the smsRestrictionCode property.
+     */
+    public void setSmsRestrictionCode(@jakarta.annotation.Nullable final String value) {
+        this.smsRestrictionCode = value;
     }
 }

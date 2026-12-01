@@ -12,7 +12,7 @@ import java.util.Objects;
 public class LeadsRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the ai.leadping.openapi.suppressions.admin.leads.item collection
-     * @param leadId Unique identifier of the item
+     * @param leadId The lead identifier.
      * @return a {@link WithLeadItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

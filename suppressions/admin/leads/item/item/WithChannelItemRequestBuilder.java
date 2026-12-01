@@ -12,7 +12,7 @@ import java.util.Objects;
 public class WithChannelItemRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the ai.leadping.openapi.suppressions.admin.leads.item.item.item collection
-     * @param optedIn Unique identifier of the item
+     * @param optedIn Whether the lead opted in to the specified channel.
      * @return a {@link WithOptedInItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

@@ -25,7 +25,8 @@ public enum BillableUnit implements ValuedEnum {
     OneZerodlc_campaign_month("10dlc_campaign_month"),
     Payment_processing_fee("payment_processing_fee"),
     Connection_action("connection_action"),
-    Automation_run("automation_run");
+    Automation_run("automation_run"),
+    Ai_credit("ai_credit");
     public final String value;
     BillableUnit(final String value) {
         this.value = value;
@@ -54,6 +55,7 @@ public enum BillableUnit implements ValuedEnum {
             case "payment_processing_fee": return Payment_processing_fee;
             case "connection_action": return Connection_action;
             case "automation_run": return Automation_run;
+            case "ai_credit": return Ai_credit;
             default: return null;
         }
     }

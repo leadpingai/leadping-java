@@ -13,7 +13,7 @@ import java.util.UUID;
 public class DialRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the ai.leadping.openapi.phoneCall.dial.item collection
-     * @param requestId Unique identifier of the item
+     * @param requestId The identifier to reuse when retrying the same request.
      * @return a {@link WithRequestItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

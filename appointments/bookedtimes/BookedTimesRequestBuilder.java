@@ -1,5 +1,6 @@
 package ai.leadping.openapi.appointments.bookedtimes;
 
+import ai.leadping.openapi.models.AppointmentInterval;
 import ai.leadping.openapi.models.ProblemDetails;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.BaseRequestConfiguration;
@@ -10,7 +11,6 @@ import com.microsoft.kiota.RequestInformation;
 import com.microsoft.kiota.RequestOption;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
-import java.io.InputStream;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -38,31 +38,34 @@ public class BookedTimesRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Look up appointment times already booked for a leads selected assignee in Leadping before choosing a time for a new or rescheduled callback.
-     * @return a {@link InputStream}
+     * @return a {@link java.util.List<AppointmentInterval>}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
+     * @throws ProblemDetails When receiving a 404 status code
      * @throws ProblemDetails When receiving a 429 status code
      */
     @jakarta.annotation.Nullable
-    public InputStream get() {
+    public java.util.List<AppointmentInterval> get() {
         return get(null);
     }
     /**
      * Look up appointment times already booked for a leads selected assignee in Leadping before choosing a time for a new or rescheduled callback.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link InputStream}
+     * @return a {@link java.util.List<AppointmentInterval>}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
+     * @throws ProblemDetails When receiving a 404 status code
      * @throws ProblemDetails When receiving a 429 status code
      */
     @jakarta.annotation.Nullable
-    public InputStream get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
+    public java.util.List<AppointmentInterval> get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = toGetRequestInformation(requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
         errorMapping.put("401", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("403", ProblemDetails::createFromDiscriminatorValue);
+        errorMapping.put("404", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
-        return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, InputStream.class);
+        return this.requestAdapter.sendCollection(requestInfo, errorMapping, AppointmentInterval::createFromDiscriminatorValue);
     }
     /**
      * Look up appointment times already booked for a leads selected assignee in Leadping before choosing a time for a new or rescheduled callback.
@@ -81,7 +84,7 @@ public class BookedTimesRequestBuilder extends BaseRequestBuilder {
     public RequestInformation toGetRequestInformation(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = new RequestInformation(HttpMethod.GET, urlTemplate, pathParameters);
         requestInfo.configure(requestConfiguration, GetRequestConfiguration::new, x -> x.queryParameters);
-        requestInfo.headers.tryAdd("Accept", "application/problem+json");
+        requestInfo.headers.tryAdd("Accept", "application/json");
         return requestInfo;
     }
     /**
@@ -99,10 +102,19 @@ public class BookedTimesRequestBuilder extends BaseRequestBuilder {
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {
+        /**
+         * The appointment to exclude when rescheduling.
+         */
         @jakarta.annotation.Nullable
         public String appointmentId;
+        /**
+         * The lead identifier.
+         */
         @jakarta.annotation.Nullable
         public String leadId;
+        /**
+         * The assignee whose schedule to check. Defaults to the lead assignee or current user.
+         */
         @jakarta.annotation.Nullable
         public String ownerId;
         /**

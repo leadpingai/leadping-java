@@ -36,7 +36,7 @@ public class BudgetRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/phone-call/budget", rawUrl);
     }
     /**
-     * Checks whether wallet credit and spending limits allow the current organization to start a call.
+     * Uses the current organization to determine the wallet and spending limits that apply.
      * @return a {@link CallBudgetResponse}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -47,7 +47,7 @@ public class BudgetRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Checks whether wallet credit and spending limits allow the current organization to start a call.
+     * Uses the current organization to determine the wallet and spending limits that apply.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link CallBudgetResponse}
      * @throws ProblemDetails When receiving a 401 status code
@@ -64,7 +64,7 @@ public class BudgetRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, CallBudgetResponse::createFromDiscriminatorValue);
     }
     /**
-     * Checks whether wallet credit and spending limits allow the current organization to start a call.
+     * Uses the current organization to determine the wallet and spending limits that apply.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -72,7 +72,7 @@ public class BudgetRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Checks whether wallet credit and spending limits allow the current organization to start a call.
+     * Uses the current organization to determine the wallet and spending limits that apply.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -80,7 +80,7 @@ public class BudgetRequestBuilder extends BaseRequestBuilder {
     public RequestInformation toGetRequestInformation(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = new RequestInformation(HttpMethod.GET, urlTemplate, pathParameters);
         requestInfo.configure(requestConfiguration, GetRequestConfiguration::new);
-        requestInfo.headers.tryAdd("Accept", "text/plain;q=0.9");
+        requestInfo.headers.tryAdd("Accept", "application/json");
         return requestInfo;
     }
     /**

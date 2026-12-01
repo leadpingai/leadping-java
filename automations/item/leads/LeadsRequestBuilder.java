@@ -22,7 +22,7 @@ import java.util.Objects;
 public class LeadsRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the ai.leadping.openapi.automations.item.leads.item collection
-     * @param leadId Unique identifier of the item
+     * @param leadId The lead identifier.
      * @return a {@link WithLeadItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull
@@ -49,10 +49,11 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/automations/{id}/leads", rawUrl);
     }
     /**
-     * Lists the leads currently enrolled in an automation that the caller can view.
+     * Each entry identifies a lead by ID and display name.
      * @return a {@link java.util.List<IdNamePair>}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
+     * @throws ProblemDetails When receiving a 404 status code
      * @throws ProblemDetails When receiving a 429 status code
      */
     @jakarta.annotation.Nullable
@@ -60,11 +61,12 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Lists the leads currently enrolled in an automation that the caller can view.
+     * Each entry identifies a lead by ID and display name.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link java.util.List<IdNamePair>}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
+     * @throws ProblemDetails When receiving a 404 status code
      * @throws ProblemDetails When receiving a 429 status code
      */
     @jakarta.annotation.Nullable
@@ -73,11 +75,12 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
         errorMapping.put("401", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("403", ProblemDetails::createFromDiscriminatorValue);
+        errorMapping.put("404", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
         return this.requestAdapter.sendCollection(requestInfo, errorMapping, IdNamePair::createFromDiscriminatorValue);
     }
     /**
-     * Lists the leads currently enrolled in an automation that the caller can view.
+     * Each entry identifies a lead by ID and display name.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -85,7 +88,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Lists the leads currently enrolled in an automation that the caller can view.
+     * Each entry identifies a lead by ID and display name.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -93,7 +96,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
     public RequestInformation toGetRequestInformation(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = new RequestInformation(HttpMethod.GET, urlTemplate, pathParameters);
         requestInfo.configure(requestConfiguration, GetRequestConfiguration::new);
-        requestInfo.headers.tryAdd("Accept", "text/plain;q=0.9");
+        requestInfo.headers.tryAdd("Accept", "application/json");
         return requestInfo;
     }
     /**

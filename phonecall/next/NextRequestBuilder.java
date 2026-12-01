@@ -22,7 +22,7 @@ public class NextRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Gets an item from the ai.leadping.openapi.phoneCall.next.item collection
-     * @param requestId Unique identifier of the item
+     * @param requestId The identifier to reuse when retrying the same request.
      * @return a {@link WithRequestItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

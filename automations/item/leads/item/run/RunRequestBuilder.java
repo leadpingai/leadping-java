@@ -13,7 +13,7 @@ import java.util.UUID;
 public class RunRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the ai.leadping.openapi.automations.item.leads.item.run.item collection
-     * @param requestId Unique identifier of the item
+     * @param requestId The identifier to reuse when retrying the same request.
      * @return a {@link WithRequestItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

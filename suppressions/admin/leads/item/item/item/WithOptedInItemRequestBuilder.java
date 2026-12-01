@@ -36,8 +36,9 @@ public class WithOptedInItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/suppressions/admin/leads/{leadId}/{channel}/{optedIn}", rawUrl);
     }
     /**
-     * Record a lead&apos;s SMS or voice opt-in or opt-out as a platform administrator.
+     * Records the opt-in or opt-out for the specified lead and channel.
      * @return a {@link SuppressionCheckResult}
+     * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
      * @throws ProblemDetails When receiving a 429 status code
@@ -47,9 +48,10 @@ public class WithOptedInItemRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * Record a lead&apos;s SMS or voice opt-in or opt-out as a platform administrator.
+     * Records the opt-in or opt-out for the specified lead and channel.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link SuppressionCheckResult}
+     * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
      * @throws ProblemDetails When receiving a 429 status code
@@ -58,13 +60,14 @@ public class WithOptedInItemRequestBuilder extends BaseRequestBuilder {
     public SuppressionCheckResult post(@jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = toPostRequestInformation(requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
+        errorMapping.put("400", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("401", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("403", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
         return this.requestAdapter.send(requestInfo, errorMapping, SuppressionCheckResult::createFromDiscriminatorValue);
     }
     /**
-     * Record a lead&apos;s SMS or voice opt-in or opt-out as a platform administrator.
+     * Records the opt-in or opt-out for the specified lead and channel.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -72,7 +75,7 @@ public class WithOptedInItemRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * Record a lead&apos;s SMS or voice opt-in or opt-out as a platform administrator.
+     * Records the opt-in or opt-out for the specified lead and channel.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -80,7 +83,7 @@ public class WithOptedInItemRequestBuilder extends BaseRequestBuilder {
     public RequestInformation toPostRequestInformation(@jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = new RequestInformation(HttpMethod.POST, urlTemplate, pathParameters);
         requestInfo.configure(requestConfiguration, PostRequestConfiguration::new);
-        requestInfo.headers.tryAdd("Accept", "text/plain;q=0.9");
+        requestInfo.headers.tryAdd("Accept", "application/json");
         return requestInfo;
     }
     /**

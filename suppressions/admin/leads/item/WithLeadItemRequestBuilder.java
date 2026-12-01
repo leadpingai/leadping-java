@@ -12,7 +12,7 @@ import java.util.Objects;
 public class WithLeadItemRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the ai.leadping.openapi.suppressions.admin.leads.item.item collection
-     * @param channel Unique identifier of the item
+     * @param channel The consent channel, SMS or voice.
      * @return a {@link WithChannelItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull
