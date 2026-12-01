@@ -126,6 +126,10 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     private Boolean isDemo;
     /**
+     * Wallet balance in USD at or below which the organization receives a low-balance warning.
+     */
+    private Double lowBalanceWarningThreshold;
+    /**
      * Destination status for delivered outbound messages.
      */
     private String messagedLeadStatusId;
@@ -427,7 +431,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(45);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(46);
         deserializerMap.put("accountBalance", (n) -> { this.setAccountBalance(n.getDoubleValue()); });
         deserializerMap.put("activation", (n) -> { this.setActivation(n.getObjectValue(OrganizationResponseActivation::createFromDiscriminatorValue)); });
         deserializerMap.put("address", (n) -> { this.setAddress(n.getObjectValue(OrganizationResponseAddress::createFromDiscriminatorValue)); });
@@ -455,6 +459,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("enabled", (n) -> { this.setEnabled(n.getBooleanValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("isDemo", (n) -> { this.setIsDemo(n.getBooleanValue()); });
+        deserializerMap.put("lowBalanceWarningThreshold", (n) -> { this.setLowBalanceWarningThreshold(n.getDoubleValue()); });
         deserializerMap.put("messagedLeadStatusId", (n) -> { this.setMessagedLeadStatusId(n.getStringValue()); });
         deserializerMap.put("modifiedAt", (n) -> { this.setModifiedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
@@ -490,6 +495,14 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public Boolean getIsDemo() {
         return this.isDemo;
+    }
+    /**
+     * Gets the lowBalanceWarningThreshold property value. Wallet balance in USD at or below which the organization receives a low-balance warning.
+     * @return a {@link Double}
+     */
+    @jakarta.annotation.Nullable
+    public Double getLowBalanceWarningThreshold() {
+        return this.lowBalanceWarningThreshold;
     }
     /**
      * Gets the messagedLeadStatusId property value. Destination status for delivered outbound messages.
@@ -668,6 +681,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         writer.writeBooleanValue("enabled", this.getEnabled());
         writer.writeStringValue("id", this.getId());
         writer.writeBooleanValue("isDemo", this.getIsDemo());
+        writer.writeDoubleValue("lowBalanceWarningThreshold", this.getLowBalanceWarningThreshold());
         writer.writeStringValue("messagedLeadStatusId", this.getMessagedLeadStatusId());
         writer.writeOffsetDateTimeValue("modifiedAt", this.getModifiedAt());
         writer.writeStringValue("name", this.getName());
@@ -883,6 +897,13 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     public void setIsDemo(@jakarta.annotation.Nullable final Boolean value) {
         this.isDemo = value;
+    }
+    /**
+     * Sets the lowBalanceWarningThreshold property value. Wallet balance in USD at or below which the organization receives a low-balance warning.
+     * @param value Value to set for the lowBalanceWarningThreshold property.
+     */
+    public void setLowBalanceWarningThreshold(@jakarta.annotation.Nullable final Double value) {
+        this.lowBalanceWarningThreshold = value;
     }
     /**
      * Sets the messagedLeadStatusId property value. Destination status for delivered outbound messages.

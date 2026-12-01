@@ -57,6 +57,10 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
      */
     private Boolean isYoungerThan90;
     /**
+     * Wallet balance in USD at or below which the organization receives a low-balance warning.
+     */
+    private Double lowBalanceWarningThreshold;
+    /**
      * Destination status for delivered outbound messages.
      */
     private String messagedLeadStatusId;
@@ -206,7 +210,7 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(22);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(23);
         deserializerMap.put("address", (n) -> { this.setAddress(n.getObjectValue(OrganizationRequestAddress::createFromDiscriminatorValue)); });
         deserializerMap.put("automaticallyClearAppointmentSet", (n) -> { this.setAutomaticallyClearAppointmentSet(n.getBooleanValue()); });
         deserializerMap.put("automaticallyMarkAppointmentSet", (n) -> { this.setAutomaticallyMarkAppointmentSet(n.getBooleanValue()); });
@@ -217,6 +221,7 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
         deserializerMap.put("duplicateLeadLookbackDays", (n) -> { this.setDuplicateLeadLookbackDays(n.getIntegerValue()); });
         deserializerMap.put("ein", (n) -> { this.setEin(n.getStringValue()); });
         deserializerMap.put("isYoungerThan90", (n) -> { this.setIsYoungerThan90(n.getBooleanValue()); });
+        deserializerMap.put("lowBalanceWarningThreshold", (n) -> { this.setLowBalanceWarningThreshold(n.getDoubleValue()); });
         deserializerMap.put("messagedLeadStatusId", (n) -> { this.setMessagedLeadStatusId(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("nextCallExcludedStatusIds", (n) -> { this.setNextCallExcludedStatusIds(n.getCollectionOfPrimitiveValues(String.class)); });
@@ -238,6 +243,14 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public Boolean getIsYoungerThan90() {
         return this.isYoungerThan90;
+    }
+    /**
+     * Gets the lowBalanceWarningThreshold property value. Wallet balance in USD at or below which the organization receives a low-balance warning.
+     * @return a {@link Double}
+     */
+    @jakarta.annotation.Nullable
+    public Double getLowBalanceWarningThreshold() {
+        return this.lowBalanceWarningThreshold;
     }
     /**
      * Gets the messagedLeadStatusId property value. Destination status for delivered outbound messages.
@@ -351,6 +364,7 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
         writer.writeIntegerValue("duplicateLeadLookbackDays", this.getDuplicateLeadLookbackDays());
         writer.writeStringValue("ein", this.getEin());
         writer.writeBooleanValue("isYoungerThan90", this.getIsYoungerThan90());
+        writer.writeDoubleValue("lowBalanceWarningThreshold", this.getLowBalanceWarningThreshold());
         writer.writeStringValue("messagedLeadStatusId", this.getMessagedLeadStatusId());
         writer.writeStringValue("name", this.getName());
         writer.writeCollectionOfPrimitiveValues("nextCallExcludedStatusIds", this.getNextCallExcludedStatusIds());
@@ -441,6 +455,13 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
      */
     public void setIsYoungerThan90(@jakarta.annotation.Nullable final Boolean value) {
         this.isYoungerThan90 = value;
+    }
+    /**
+     * Sets the lowBalanceWarningThreshold property value. Wallet balance in USD at or below which the organization receives a low-balance warning.
+     * @param value Value to set for the lowBalanceWarningThreshold property.
+     */
+    public void setLowBalanceWarningThreshold(@jakarta.annotation.Nullable final Double value) {
+        this.lowBalanceWarningThreshold = value;
     }
     /**
      * Sets the messagedLeadStatusId property value. Destination status for delivered outbound messages.

@@ -1,6 +1,7 @@
 package ai.leadping.openapi.phonecall.next;
 
 import ai.leadping.openapi.phonecall.next.item.WithRequestItemRequestBuilder;
+import ai.leadping.openapi.phonecall.next.mobile.MobileRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.RequestAdapter;
 import java.util.HashMap;
@@ -11,6 +12,14 @@ import java.util.UUID;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class NextRequestBuilder extends BaseRequestBuilder {
+    /**
+     * The mobile property
+     * @return a {@link MobileRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public MobileRequestBuilder mobile() {
+        return new MobileRequestBuilder(pathParameters, requestAdapter);
+    }
     /**
      * Gets an item from the ai.leadping.openapi.phoneCall.next.item collection
      * @param requestId Unique identifier of the item
