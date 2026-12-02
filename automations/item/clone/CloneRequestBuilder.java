@@ -37,7 +37,7 @@ public class CloneRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/automations/{id}/clone", rawUrl);
     }
     /**
-     * Clones an automation as a disabled workflow in the same organization.
+     * The newly created, disabled copy of the automation.
      * @param body The request body
      * @return a {@link AutomationResponse}
      * @throws ProblemDetails When receiving a 401 status code
@@ -49,7 +49,7 @@ public class CloneRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Clones an automation as a disabled workflow in the same organization.
+     * The newly created, disabled copy of the automation.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link AutomationResponse}
@@ -68,7 +68,7 @@ public class CloneRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, AutomationResponse::createFromDiscriminatorValue);
     }
     /**
-     * Clones an automation as a disabled workflow in the same organization.
+     * The newly created, disabled copy of the automation.
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -77,7 +77,7 @@ public class CloneRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Clones an automation as a disabled workflow in the same organization.
+     * The newly created, disabled copy of the automation.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

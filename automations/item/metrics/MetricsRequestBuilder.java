@@ -38,7 +38,7 @@ public class MetricsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/automations/{id}/metrics?end={end}&start={start}{&timeZoneId*}", rawUrl);
     }
     /**
-     * Get daily execution metrics for an automation over the selected local dates.
+     * Daily execution metrics grouped by date in the requested time zone.
      * @return a {@link java.util.List<AutomationMetricsDay>}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -49,7 +49,7 @@ public class MetricsRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Get daily execution metrics for an automation over the selected local dates.
+     * Daily execution metrics grouped by date in the requested time zone.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link java.util.List<AutomationMetricsDay>}
      * @throws ProblemDetails When receiving a 401 status code
@@ -66,7 +66,7 @@ public class MetricsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendCollection(requestInfo, errorMapping, AutomationMetricsDay::createFromDiscriminatorValue);
     }
     /**
-     * Get daily execution metrics for an automation over the selected local dates.
+     * Daily execution metrics grouped by date in the requested time zone.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -74,7 +74,7 @@ public class MetricsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Get daily execution metrics for an automation over the selected local dates.
+     * Daily execution metrics grouped by date in the requested time zone.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -96,7 +96,7 @@ public class MetricsRequestBuilder extends BaseRequestBuilder {
         return new MetricsRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Get daily execution metrics for an automation over the selected local dates.
+     * Daily execution metrics grouped by date in the requested time zone.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

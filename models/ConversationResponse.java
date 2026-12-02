@@ -4,7 +4,6 @@ import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
 import com.microsoft.kiota.serialization.SerializationWriter;
-import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -65,7 +64,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
     /**
      * Call filters satisfied by this live row regardless of its winning priority action.
      */
-    private UntypedNode eligibleCallActions;
+    private java.util.List<Integer> eligibleCallActions;
     /**
      * Email address used to resolve the lead&apos;s avatar when available.
      */
@@ -308,10 +307,10 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the eligibleCallActions property value. Call filters satisfied by this live row regardless of its winning priority action.
-     * @return a {@link UntypedNode}
+     * @return a {@link java.util.List<Integer>}
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getEligibleCallActions() {
+    public java.util.List<Integer> getEligibleCallActions() {
         return this.eligibleCallActions;
     }
     /**
@@ -348,7 +347,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("complianceStatus", (n) -> { this.setComplianceStatus(n.getStringValue()); });
         deserializerMap.put("currentLeadStatus", (n) -> { this.setCurrentLeadStatus(n.getObjectValue(ConversationResponseCurrentLeadStatus::createFromDiscriminatorValue)); });
         deserializerMap.put("eligibilityChangesAt", (n) -> { this.setEligibilityChangesAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("eligibleCallActions", (n) -> { this.setEligibleCallActions(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("eligibleCallActions", (n) -> { this.setEligibleCallActions(n.getCollectionOfPrimitiveValues(Integer.class)); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getStringValue()); });
         deserializerMap.put("eventVersion", (n) -> { this.setEventVersion(n.getLongValue()); });
         deserializerMap.put("firstName", (n) -> { this.setFirstName(n.getStringValue()); });
@@ -640,7 +639,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("complianceStatus", this.getComplianceStatus());
         writer.writeObjectValue("currentLeadStatus", this.getCurrentLeadStatus());
         writer.writeOffsetDateTimeValue("eligibilityChangesAt", this.getEligibilityChangesAt());
-        writer.writeObjectValue("eligibleCallActions", this.getEligibleCallActions());
+        writer.writeCollectionOfPrimitiveValues("eligibleCallActions", this.getEligibleCallActions());
         writer.writeStringValue("email", this.getEmail());
         writer.writeLongValue("eventVersion", this.getEventVersion());
         writer.writeStringValue("firstName", this.getFirstName());
@@ -763,7 +762,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      * Sets the eligibleCallActions property value. Call filters satisfied by this live row regardless of its winning priority action.
      * @param value Value to set for the eligibleCallActions property.
      */
-    public void setEligibleCallActions(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setEligibleCallActions(@jakarta.annotation.Nullable final java.util.List<Integer> value) {
         this.eligibleCallActions = value;
     }
     /**
