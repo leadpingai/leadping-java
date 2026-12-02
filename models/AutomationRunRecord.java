@@ -66,6 +66,10 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      */
     private Integer processingAttempts;
     /**
+     * The replyEventId property
+     */
+    private String replyEventId;
+    /**
      * Human-readable reason explaining why Leadping skipped this automation run.
      */
     private String skippedReason;
@@ -77,6 +81,10 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      * Current lifecycle status for this automation run record in the Leadping API.
      */
     private String status;
+    /**
+     * The stopOnReply property
+     */
+    private Boolean stopOnReply;
     /**
      * Identifier of the trigger node selected when this run was queued.
      */
@@ -171,7 +179,7 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(17);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(19);
         deserializerMap.put("actions", (n) -> { this.setActions(n.getCollectionOfObjectValues(AutomationActionRunRecord::createFromDiscriminatorValue)); });
         deserializerMap.put("automationId", (n) -> { this.setAutomationId(n.getStringValue()); });
         deserializerMap.put("automationLineage", (n) -> { this.setAutomationLineage(n.getObjectValue(AutomationRunRecordAutomationLineage::createFromDiscriminatorValue)); });
@@ -184,9 +192,11 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         deserializerMap.put("leadId", (n) -> { this.setLeadId(n.getStringValue()); });
         deserializerMap.put("organizationId", (n) -> { this.setOrganizationId(n.getStringValue()); });
         deserializerMap.put("processingAttempts", (n) -> { this.setProcessingAttempts(n.getIntegerValue()); });
+        deserializerMap.put("replyEventId", (n) -> { this.setReplyEventId(n.getStringValue()); });
         deserializerMap.put("skippedReason", (n) -> { this.setSkippedReason(n.getStringValue()); });
         deserializerMap.put("startedAt", (n) -> { this.setStartedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getStringValue()); });
+        deserializerMap.put("stopOnReply", (n) -> { this.setStopOnReply(n.getBooleanValue()); });
         deserializerMap.put("triggerId", (n) -> { this.setTriggerId(n.getStringValue()); });
         deserializerMap.put("triggerType", (n) -> { this.setTriggerType(n.getStringValue()); });
         return deserializerMap;
@@ -232,6 +242,14 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         return this.processingAttempts;
     }
     /**
+     * Gets the replyEventId property value. The replyEventId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getReplyEventId() {
+        return this.replyEventId;
+    }
+    /**
      * Gets the skippedReason property value. Human-readable reason explaining why Leadping skipped this automation run.
      * @return a {@link String}
      */
@@ -254,6 +272,14 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public String getStatus() {
         return this.status;
+    }
+    /**
+     * Gets the stopOnReply property value. The stopOnReply property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getStopOnReply() {
+        return this.stopOnReply;
     }
     /**
      * Gets the triggerId property value. Identifier of the trigger node selected when this run was queued.
@@ -289,9 +315,11 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("leadId", this.getLeadId());
         writer.writeStringValue("organizationId", this.getOrganizationId());
         writer.writeIntegerValue("processingAttempts", this.getProcessingAttempts());
+        writer.writeStringValue("replyEventId", this.getReplyEventId());
         writer.writeStringValue("skippedReason", this.getSkippedReason());
         writer.writeOffsetDateTimeValue("startedAt", this.getStartedAt());
         writer.writeStringValue("status", this.getStatus());
+        writer.writeBooleanValue("stopOnReply", this.getStopOnReply());
         writer.writeStringValue("triggerId", this.getTriggerId());
         writer.writeStringValue("triggerType", this.getTriggerType());
         writer.writeAdditionalData(this.getAdditionalData());
@@ -388,6 +416,13 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         this.processingAttempts = value;
     }
     /**
+     * Sets the replyEventId property value. The replyEventId property
+     * @param value Value to set for the replyEventId property.
+     */
+    public void setReplyEventId(@jakarta.annotation.Nullable final String value) {
+        this.replyEventId = value;
+    }
+    /**
      * Sets the skippedReason property value. Human-readable reason explaining why Leadping skipped this automation run.
      * @param value Value to set for the skippedReason property.
      */
@@ -407,6 +442,13 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      */
     public void setStatus(@jakarta.annotation.Nullable final String value) {
         this.status = value;
+    }
+    /**
+     * Sets the stopOnReply property value. The stopOnReply property
+     * @param value Value to set for the stopOnReply property.
+     */
+    public void setStopOnReply(@jakarta.annotation.Nullable final Boolean value) {
+        this.stopOnReply = value;
     }
     /**
      * Sets the triggerId property value. Identifier of the trigger node selected when this run was queued.

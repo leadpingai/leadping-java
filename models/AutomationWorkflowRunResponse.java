@@ -94,6 +94,10 @@ public class AutomationWorkflowRunResponse implements AdditionalDataHolder, Pars
      */
     private String organizationId;
     /**
+     * Inbound message that stopped the run.
+     */
+    private String replyEventId;
+    /**
      * Total number of retry records represented by this Leadping automation workflow run.
      */
     private Integer retryCount;
@@ -223,7 +227,7 @@ public class AutomationWorkflowRunResponse implements AdditionalDataHolder, Pars
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(28);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(29);
         deserializerMap.put("actions", (n) -> { this.setActions(n.getCollectionOfObjectValues(AutomationWorkflowActionResponse::createFromDiscriminatorValue)); });
         deserializerMap.put("automation", (n) -> { this.setAutomation(n.getObjectValue(AutomationWorkflowRunResponseAutomation::createFromDiscriminatorValue)); });
         deserializerMap.put("cancelledAt", (n) -> { this.setCancelledAt(n.getOffsetDateTimeValue()); });
@@ -243,6 +247,7 @@ public class AutomationWorkflowRunResponse implements AdditionalDataHolder, Pars
         deserializerMap.put("nextExecutionAt", (n) -> { this.setNextExecutionAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("nextRetryAt", (n) -> { this.setNextRetryAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("organizationId", (n) -> { this.setOrganizationId(n.getStringValue()); });
+        deserializerMap.put("replyEventId", (n) -> { this.setReplyEventId(n.getStringValue()); });
         deserializerMap.put("retryCount", (n) -> { this.setRetryCount(n.getIntegerValue()); });
         deserializerMap.put("skipReasonCode", (n) -> { this.setSkipReasonCode(n.getStringValue()); });
         deserializerMap.put("skipReasonDisplay", (n) -> { this.setSkipReasonDisplay(n.getStringValue()); });
@@ -343,6 +348,14 @@ public class AutomationWorkflowRunResponse implements AdditionalDataHolder, Pars
         return this.organizationId;
     }
     /**
+     * Gets the replyEventId property value. Inbound message that stopped the run.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getReplyEventId() {
+        return this.replyEventId;
+    }
+    /**
      * Gets the retryCount property value. Total number of retry records represented by this Leadping automation workflow run.
      * @return a {@link Integer}
      */
@@ -439,6 +452,7 @@ public class AutomationWorkflowRunResponse implements AdditionalDataHolder, Pars
         writer.writeOffsetDateTimeValue("nextExecutionAt", this.getNextExecutionAt());
         writer.writeOffsetDateTimeValue("nextRetryAt", this.getNextRetryAt());
         writer.writeStringValue("organizationId", this.getOrganizationId());
+        writer.writeStringValue("replyEventId", this.getReplyEventId());
         writer.writeIntegerValue("retryCount", this.getRetryCount());
         writer.writeStringValue("skipReasonCode", this.getSkipReasonCode());
         writer.writeStringValue("skipReasonDisplay", this.getSkipReasonDisplay());
@@ -589,6 +603,13 @@ public class AutomationWorkflowRunResponse implements AdditionalDataHolder, Pars
      */
     public void setOrganizationId(@jakarta.annotation.Nullable final String value) {
         this.organizationId = value;
+    }
+    /**
+     * Sets the replyEventId property value. Inbound message that stopped the run.
+     * @param value Value to set for the replyEventId property.
+     */
+    public void setReplyEventId(@jakarta.annotation.Nullable final String value) {
+        this.replyEventId = value;
     }
     /**
      * Sets the retryCount property value. Total number of retry records represented by this Leadping automation workflow run.

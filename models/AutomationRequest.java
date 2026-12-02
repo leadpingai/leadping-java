@@ -33,7 +33,7 @@ public class AutomationRequest implements AdditionalDataHolder, Parsable {
      */
     private String description;
     /**
-     * Indicates whether this automation configuration request is active and available in the Leadping API.
+     * Set to true to enable a valid workflow or false to save it disabled. When omitted on update, an active workflow stays enabled only if the edited definition is runnable.
      */
     private Boolean enabled;
     /**
@@ -48,6 +48,10 @@ public class AutomationRequest implements AdditionalDataHolder, Parsable {
      * Scope that limits where this automation configuration request applies in Leadping.
      */
     private String scope;
+    /**
+     * Ends an enrolled leads run when an inbound SMS or MMS arrives.
+     */
+    private Boolean stopOnReply;
     /**
      * Time zone used by workflow time and day conditions in preview and runtime. New workflows default to the organization&apos;s time zone.
      */
@@ -121,7 +125,7 @@ public class AutomationRequest implements AdditionalDataHolder, Parsable {
         return this.description;
     }
     /**
-     * Gets the enabled property value. Indicates whether this automation configuration request is active and available in the Leadping API.
+     * Gets the enabled property value. Set to true to enable a valid workflow or false to save it disabled. When omitted on update, an active workflow stays enabled only if the edited definition is runnable.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -134,7 +138,7 @@ public class AutomationRequest implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(13);
         deserializerMap.put("actions", (n) -> { this.setActions(n.getCollectionOfObjectValues(AutomationAction::createFromDiscriminatorValue)); });
         deserializerMap.put("conditionGroups", (n) -> { this.setConditionGroups(n.getCollectionOfObjectValues(AutomationConditionGroup::createFromDiscriminatorValue)); });
         deserializerMap.put("connections", (n) -> { this.setConnections(n.getCollectionOfObjectValues(AutomationConnection::createFromDiscriminatorValue)); });
@@ -143,6 +147,7 @@ public class AutomationRequest implements AdditionalDataHolder, Parsable {
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("scope", (n) -> { this.setScope(n.getStringValue()); });
+        deserializerMap.put("stopOnReply", (n) -> { this.setStopOnReply(n.getBooleanValue()); });
         deserializerMap.put("timeZoneId", (n) -> { this.setTimeZoneId(n.getStringValue()); });
         deserializerMap.put("triggers", (n) -> { this.setTriggers(n.getCollectionOfObjectValues(AutomationTrigger::createFromDiscriminatorValue)); });
         deserializerMap.put("version", (n) -> { this.setVersion(n.getIntegerValue()); });
@@ -172,6 +177,14 @@ public class AutomationRequest implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public String getScope() {
         return this.scope;
+    }
+    /**
+     * Gets the stopOnReply property value. Ends an enrolled leads run when an inbound SMS or MMS arrives.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getStopOnReply() {
+        return this.stopOnReply;
     }
     /**
      * Gets the timeZoneId property value. Time zone used by workflow time and day conditions in preview and runtime. New workflows default to the organization&apos;s time zone.
@@ -219,6 +232,7 @@ public class AutomationRequest implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("scope", this.getScope());
+        writer.writeBooleanValue("stopOnReply", this.getStopOnReply());
         writer.writeStringValue("timeZoneId", this.getTimeZoneId());
         writer.writeCollectionOfObjectValues("triggers", this.getTriggers());
         writer.writeIntegerValue("version", this.getVersion());
@@ -261,7 +275,7 @@ public class AutomationRequest implements AdditionalDataHolder, Parsable {
         this.description = value;
     }
     /**
-     * Sets the enabled property value. Indicates whether this automation configuration request is active and available in the Leadping API.
+     * Sets the enabled property value. Set to true to enable a valid workflow or false to save it disabled. When omitted on update, an active workflow stays enabled only if the edited definition is runnable.
      * @param value Value to set for the enabled property.
      */
     public void setEnabled(@jakarta.annotation.Nullable final Boolean value) {
@@ -287,6 +301,13 @@ public class AutomationRequest implements AdditionalDataHolder, Parsable {
      */
     public void setScope(@jakarta.annotation.Nullable final String value) {
         this.scope = value;
+    }
+    /**
+     * Sets the stopOnReply property value. Ends an enrolled leads run when an inbound SMS or MMS arrives.
+     * @param value Value to set for the stopOnReply property.
+     */
+    public void setStopOnReply(@jakarta.annotation.Nullable final Boolean value) {
+        this.stopOnReply = value;
     }
     /**
      * Sets the timeZoneId property value. Time zone used by workflow time and day conditions in preview and runtime. New workflows default to the organization&apos;s time zone.

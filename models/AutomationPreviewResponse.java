@@ -29,6 +29,10 @@ public class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
      */
     private AutomationPreviewResponseSamplePayload samplePayload;
     /**
+     * The selectedConnectionId property
+     */
+    private String selectedConnectionId;
+    /**
      * Automation trigger type that starts the workflow.
      */
     private String triggerType;
@@ -86,10 +90,11 @@ public class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("actionResults", (n) -> { this.setActionResults(n.getCollectionOfObjectValues(AutomationPreviewActionResult::createFromDiscriminatorValue)); });
         deserializerMap.put("conditionResults", (n) -> { this.setConditionResults(n.getCollectionOfObjectValues(AutomationPreviewConditionResult::createFromDiscriminatorValue)); });
         deserializerMap.put("samplePayload", (n) -> { this.setSamplePayload(n.getObjectValue(AutomationPreviewResponseSamplePayload::createFromDiscriminatorValue)); });
+        deserializerMap.put("selectedConnectionId", (n) -> { this.setSelectedConnectionId(n.getStringValue()); });
         deserializerMap.put("triggerType", (n) -> { this.setTriggerType(n.getStringValue()); });
         deserializerMap.put("validation", (n) -> { this.setValidation(n.getObjectValue(AutomationValidationResult::createFromDiscriminatorValue)); });
         deserializerMap.put("warnings", (n) -> { this.setWarnings(n.getCollectionOfPrimitiveValues(String.class)); });
@@ -102,6 +107,14 @@ public class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
     @jakarta.annotation.Nullable
     public AutomationPreviewResponseSamplePayload getSamplePayload() {
         return this.samplePayload;
+    }
+    /**
+     * Gets the selectedConnectionId property value. The selectedConnectionId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getSelectedConnectionId() {
+        return this.selectedConnectionId;
     }
     /**
      * Gets the triggerType property value. Automation trigger type that starts the workflow.
@@ -136,6 +149,7 @@ public class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
         writer.writeCollectionOfObjectValues("actionResults", this.getActionResults());
         writer.writeCollectionOfObjectValues("conditionResults", this.getConditionResults());
         writer.writeObjectValue("samplePayload", this.getSamplePayload());
+        writer.writeStringValue("selectedConnectionId", this.getSelectedConnectionId());
         writer.writeStringValue("triggerType", this.getTriggerType());
         writer.writeObjectValue("validation", this.getValidation());
         writer.writeCollectionOfPrimitiveValues("warnings", this.getWarnings());
@@ -168,6 +182,13 @@ public class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
      */
     public void setSamplePayload(@jakarta.annotation.Nullable final AutomationPreviewResponseSamplePayload value) {
         this.samplePayload = value;
+    }
+    /**
+     * Sets the selectedConnectionId property value. The selectedConnectionId property
+     * @param value Value to set for the selectedConnectionId property.
+     */
+    public void setSelectedConnectionId(@jakarta.annotation.Nullable final String value) {
+        this.selectedConnectionId = value;
     }
     /**
      * Sets the triggerType property value. Automation trigger type that starts the workflow.

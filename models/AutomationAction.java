@@ -17,6 +17,10 @@ public class AutomationAction implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
+     * Optional name shown in the automation editor in place of the generated action title.
+     */
+    private String displayName;
+    /**
      * Unique Leadping identifier for this automation action.
      */
     private String id;
@@ -61,12 +65,21 @@ public class AutomationAction implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
+     * Gets the displayName property value. Optional name shown in the automation editor in place of the generated action title.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getDisplayName() {
+        return this.displayName;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        deserializerMap.put("displayName", (n) -> { this.setDisplayName(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("isEnabled", (n) -> { this.setIsEnabled(n.getBooleanValue()); });
         deserializerMap.put("order", (n) -> { this.setOrder(n.getIntegerValue()); });
@@ -120,6 +133,7 @@ public class AutomationAction implements AdditionalDataHolder, Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeStringValue("displayName", this.getDisplayName());
         writer.writeStringValue("id", this.getId());
         writer.writeBooleanValue("isEnabled", this.getIsEnabled());
         writer.writeIntegerValue("order", this.getOrder());
@@ -133,6 +147,13 @@ public class AutomationAction implements AdditionalDataHolder, Parsable {
      */
     public void setAdditionalData(@jakarta.annotation.Nullable final Map<String, Object> value) {
         this.additionalData = value;
+    }
+    /**
+     * Sets the displayName property value. Optional name shown in the automation editor in place of the generated action title.
+     * @param value Value to set for the displayName property.
+     */
+    public void setDisplayName(@jakarta.annotation.Nullable final String value) {
+        this.displayName = value;
     }
     /**
      * Sets the id property value. Unique Leadping identifier for this automation action.

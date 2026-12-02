@@ -29,6 +29,10 @@ public class AutomationCondition implements AdditionalDataHolder, Parsable {
      */
     private String operator;
     /**
+     * The priority property
+     */
+    private Integer priority;
+    /**
      * Key-value settings that configure how this automation condition behaves.
      */
     private AutomationConditionSettings settings;
@@ -66,10 +70,11 @@ public class AutomationCondition implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("isEnabled", (n) -> { this.setIsEnabled(n.getBooleanValue()); });
         deserializerMap.put("operator", (n) -> { this.setOperator(n.getStringValue()); });
+        deserializerMap.put("priority", (n) -> { this.setPriority(n.getIntegerValue()); });
         deserializerMap.put("settings", (n) -> { this.setSettings(n.getObjectValue(AutomationConditionSettings::createFromDiscriminatorValue)); });
         deserializerMap.put("type", (n) -> { this.setType(n.getStringValue()); });
         return deserializerMap;
@@ -99,6 +104,14 @@ public class AutomationCondition implements AdditionalDataHolder, Parsable {
         return this.operator;
     }
     /**
+     * Gets the priority property value. The priority property
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getPriority() {
+        return this.priority;
+    }
+    /**
      * Gets the settings property value. Key-value settings that configure how this automation condition behaves.
      * @return a {@link AutomationConditionSettings}
      */
@@ -123,6 +136,7 @@ public class AutomationCondition implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("id", this.getId());
         writer.writeBooleanValue("isEnabled", this.getIsEnabled());
         writer.writeStringValue("operator", this.getOperator());
+        writer.writeIntegerValue("priority", this.getPriority());
         writer.writeObjectValue("settings", this.getSettings());
         writer.writeStringValue("type", this.getType());
         writer.writeAdditionalData(this.getAdditionalData());
@@ -154,6 +168,13 @@ public class AutomationCondition implements AdditionalDataHolder, Parsable {
      */
     public void setOperator(@jakarta.annotation.Nullable final String value) {
         this.operator = value;
+    }
+    /**
+     * Sets the priority property value. The priority property
+     * @param value Value to set for the priority property.
+     */
+    public void setPriority(@jakarta.annotation.Nullable final Integer value) {
+        this.priority = value;
     }
     /**
      * Sets the settings property value. Key-value settings that configure how this automation condition behaves.

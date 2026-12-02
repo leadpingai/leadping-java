@@ -1,5 +1,6 @@
 package ai.leadping.openapi.automations.item;
 
+import ai.leadping.openapi.automations.item.clone.CloneRequestBuilder;
 import ai.leadping.openapi.automations.item.leads.LeadsRequestBuilder;
 import ai.leadping.openapi.automations.item.run.RunRequestBuilder;
 import ai.leadping.openapi.automations.item.runforaudience.RunForAudienceRequestBuilder;
@@ -24,6 +25,14 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AutomationsItemRequestBuilder extends BaseRequestBuilder {
+    /**
+     * The clone property
+     * @return a {@link CloneRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public CloneRequestBuilder clone() {
+        return new CloneRequestBuilder(pathParameters, requestAdapter);
+    }
     /**
      * The leads property
      * @return a {@link LeadsRequestBuilder}

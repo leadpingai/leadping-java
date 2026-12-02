@@ -21,6 +21,18 @@ public class AutomationPreviewRequest implements AdditionalDataHolder, Parsable 
      */
     private AutomationRequestSnapshot automation;
     /**
+     * The decisionActionId property
+     */
+    private String decisionActionId;
+    /**
+     * The exampleReply property
+     */
+    private String exampleReply;
+    /**
+     * The previousMessage property
+     */
+    private String previousMessage;
+    /**
      * Automation trigger type that starts the workflow.
      */
     private String triggerType;
@@ -57,15 +69,42 @@ public class AutomationPreviewRequest implements AdditionalDataHolder, Parsable 
         return this.automation;
     }
     /**
+     * Gets the decisionActionId property value. The decisionActionId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getDecisionActionId() {
+        return this.decisionActionId;
+    }
+    /**
+     * Gets the exampleReply property value. The exampleReply property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getExampleReply() {
+        return this.exampleReply;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
         deserializerMap.put("automation", (n) -> { this.setAutomation(n.getObjectValue(AutomationRequestSnapshot::createFromDiscriminatorValue)); });
+        deserializerMap.put("decisionActionId", (n) -> { this.setDecisionActionId(n.getStringValue()); });
+        deserializerMap.put("exampleReply", (n) -> { this.setExampleReply(n.getStringValue()); });
+        deserializerMap.put("previousMessage", (n) -> { this.setPreviousMessage(n.getStringValue()); });
         deserializerMap.put("triggerType", (n) -> { this.setTriggerType(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the previousMessage property value. The previousMessage property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getPreviousMessage() {
+        return this.previousMessage;
     }
     /**
      * Gets the triggerType property value. Automation trigger type that starts the workflow.
@@ -82,6 +121,9 @@ public class AutomationPreviewRequest implements AdditionalDataHolder, Parsable 
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeObjectValue("automation", this.getAutomation());
+        writer.writeStringValue("decisionActionId", this.getDecisionActionId());
+        writer.writeStringValue("exampleReply", this.getExampleReply());
+        writer.writeStringValue("previousMessage", this.getPreviousMessage());
         writer.writeStringValue("triggerType", this.getTriggerType());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -98,6 +140,27 @@ public class AutomationPreviewRequest implements AdditionalDataHolder, Parsable 
      */
     public void setAutomation(@jakarta.annotation.Nullable final AutomationRequestSnapshot value) {
         this.automation = value;
+    }
+    /**
+     * Sets the decisionActionId property value. The decisionActionId property
+     * @param value Value to set for the decisionActionId property.
+     */
+    public void setDecisionActionId(@jakarta.annotation.Nullable final String value) {
+        this.decisionActionId = value;
+    }
+    /**
+     * Sets the exampleReply property value. The exampleReply property
+     * @param value Value to set for the exampleReply property.
+     */
+    public void setExampleReply(@jakarta.annotation.Nullable final String value) {
+        this.exampleReply = value;
+    }
+    /**
+     * Sets the previousMessage property value. The previousMessage property
+     * @param value Value to set for the previousMessage property.
+     */
+    public void setPreviousMessage(@jakarta.annotation.Nullable final String value) {
+        this.previousMessage = value;
     }
     /**
      * Sets the triggerType property value. Automation trigger type that starts the workflow.

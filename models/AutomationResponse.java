@@ -94,6 +94,10 @@ public class AutomationResponse implements AdditionalDataHolder, Parsable {
      */
     private String scope;
     /**
+     * Ends an enrolled leads run when an inbound SMS or MMS arrives.
+     */
+    private Boolean stopOnReply;
+    /**
      * Time zone used by workflow time and day conditions in preview and runtime. Defaults to UTC.
      */
     private String timeZoneId;
@@ -199,7 +203,7 @@ public class AutomationResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(24);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(25);
         deserializerMap.put("actions", (n) -> { this.setActions(n.getCollectionOfObjectValues(AutomationAction::createFromDiscriminatorValue)); });
         deserializerMap.put("conditionGroups", (n) -> { this.setConditionGroups(n.getCollectionOfObjectValues(AutomationConditionGroup::createFromDiscriminatorValue)); });
         deserializerMap.put("connections", (n) -> { this.setConnections(n.getCollectionOfObjectValues(AutomationConnection::createFromDiscriminatorValue)); });
@@ -219,6 +223,7 @@ public class AutomationResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("organizationId", (n) -> { this.setOrganizationId(n.getStringValue()); });
         deserializerMap.put("scheduleStartedAt", (n) -> { this.setScheduleStartedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("scope", (n) -> { this.setScope(n.getStringValue()); });
+        deserializerMap.put("stopOnReply", (n) -> { this.setStopOnReply(n.getBooleanValue()); });
         deserializerMap.put("timeZoneId", (n) -> { this.setTimeZoneId(n.getStringValue()); });
         deserializerMap.put("triggers", (n) -> { this.setTriggers(n.getCollectionOfObjectValues(AutomationTrigger::createFromDiscriminatorValue)); });
         deserializerMap.put("user", (n) -> { this.setUser(n.getObjectValue(AutomationResponseUser::createFromDiscriminatorValue)); });
@@ -323,6 +328,14 @@ public class AutomationResponse implements AdditionalDataHolder, Parsable {
         return this.scope;
     }
     /**
+     * Gets the stopOnReply property value. Ends an enrolled leads run when an inbound SMS or MMS arrives.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getStopOnReply() {
+        return this.stopOnReply;
+    }
+    /**
      * Gets the timeZoneId property value. Time zone used by workflow time and day conditions in preview and runtime. Defaults to UTC.
      * @return a {@link String}
      */
@@ -387,6 +400,7 @@ public class AutomationResponse implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("organizationId", this.getOrganizationId());
         writer.writeOffsetDateTimeValue("scheduleStartedAt", this.getScheduleStartedAt());
         writer.writeStringValue("scope", this.getScope());
+        writer.writeBooleanValue("stopOnReply", this.getStopOnReply());
         writer.writeStringValue("timeZoneId", this.getTimeZoneId());
         writer.writeCollectionOfObjectValues("triggers", this.getTriggers());
         writer.writeObjectValue("user", this.getUser());
@@ -533,6 +547,13 @@ public class AutomationResponse implements AdditionalDataHolder, Parsable {
      */
     public void setScope(@jakarta.annotation.Nullable final String value) {
         this.scope = value;
+    }
+    /**
+     * Sets the stopOnReply property value. Ends an enrolled leads run when an inbound SMS or MMS arrives.
+     * @param value Value to set for the stopOnReply property.
+     */
+    public void setStopOnReply(@jakarta.annotation.Nullable final Boolean value) {
+        this.stopOnReply = value;
     }
     /**
      * Sets the timeZoneId property value. Time zone used by workflow time and day conditions in preview and runtime. Defaults to UTC.
