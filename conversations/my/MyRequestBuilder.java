@@ -27,7 +27,7 @@ public class MyRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public MyRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/conversations/my{?archiveFilter*,contactable*,priority*,selectedConversationId*,textingAvailable*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/conversations/my{?action*,archiveFilter*,contactable*,groupByAction*,priority*,selectedConversationId*,textingAvailable*}", pathParameters);
     }
     /**
      * Instantiates a new {@link MyRequestBuilder} and sets the default values.
@@ -35,7 +35,7 @@ public class MyRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public MyRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/conversations/my{?archiveFilter*,contactable*,priority*,selectedConversationId*,textingAvailable*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/conversations/my{?action*,archiveFilter*,contactable*,groupByAction*,priority*,selectedConversationId*,textingAvailable*}", rawUrl);
     }
     /**
      * Lists the current user&apos;s lead conversations with paging and sorting for inbox views, recent follow-up, and communication history.
@@ -120,6 +120,11 @@ public class MyRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class PostQueryParameters implements QueryParameters {
         /**
+         * Restricts conversations to this evaluated inbox action.
+         */
+        @jakarta.annotation.Nullable
+        public String action;
+        /**
          * Optional filter selecting active, archived, or all lead conversations.
          */
         @jakarta.annotation.Nullable
@@ -129,6 +134,11 @@ public class MyRequestBuilder extends BaseRequestBuilder {
          */
         @jakarta.annotation.Nullable
         public Boolean contactable;
+        /**
+         * Groups the queue by inbox action before paging.
+         */
+        @jakarta.annotation.Nullable
+        public Boolean groupByAction;
         /**
          * Orders the full filtered inbox by the next action before paging.
          */
@@ -151,8 +161,10 @@ public class MyRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nonnull
         public Map<String, Object> toQueryParameters() {
             final Map<String, Object> allQueryParams = new HashMap();
+            allQueryParams.put("action", action);
             allQueryParams.put("archiveFilter", archiveFilter);
             allQueryParams.put("contactable", contactable);
+            allQueryParams.put("groupByAction", groupByAction);
             allQueryParams.put("priority", priority);
             allQueryParams.put("selectedConversationId", selectedConversationId);
             allQueryParams.put("textingAvailable", textingAvailable);
