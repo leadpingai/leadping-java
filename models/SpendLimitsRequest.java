@@ -25,7 +25,7 @@ public class SpendLimitsRequest implements AdditionalDataHolder, Parsable {
      */
     private SpendPeriod callingPeriod;
     /**
-     * Daily usage budget in USD for the UTC calendar day. Null removes the limit; zero stops new paid usage.
+     * Daily usage budget in USD for the organizations local calendar day. Null removes the limit; zero stops new paid usage.
      */
     private Double dailyLimit;
     /**
@@ -81,7 +81,7 @@ public class SpendLimitsRequest implements AdditionalDataHolder, Parsable {
         return this.callingPeriod;
     }
     /**
-     * Gets the dailyLimit property value. Daily usage budget in USD for the UTC calendar day. Null removes the limit; zero stops new paid usage.
+     * Gets the dailyLimit property value. Daily usage budget in USD for the organizations local calendar day. Null removes the limit; zero stops new paid usage.
      * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
@@ -163,7 +163,7 @@ public class SpendLimitsRequest implements AdditionalDataHolder, Parsable {
         this.callingPeriod = value;
     }
     /**
-     * Sets the dailyLimit property value. Daily usage budget in USD for the UTC calendar day. Null removes the limit; zero stops new paid usage.
+     * Sets the dailyLimit property value. Daily usage budget in USD for the organizations local calendar day. Null removes the limit; zero stops new paid usage.
      * @param value Value to set for the dailyLimit property.
      */
     public void setDailyLimit(@jakarta.annotation.Nullable final Double value) {

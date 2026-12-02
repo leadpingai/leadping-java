@@ -18,6 +18,10 @@ public class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsab
      */
     private Map<String, Object> additionalData;
     /**
+     * The conversationId property
+     */
+    private String conversationId;
+    /**
      * Machine-readable delivery failure code.
      */
     private String errorCode;
@@ -70,6 +74,14 @@ public class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsab
         return this.additionalData;
     }
     /**
+     * Gets the conversationId property value. The conversationId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getConversationId() {
+        return this.conversationId;
+    }
+    /**
      * Gets the errorCode property value. Machine-readable delivery failure code.
      * @return a {@link String}
      */
@@ -83,7 +95,8 @@ public class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsab
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
+        deserializerMap.put("conversationId", (n) -> { this.setConversationId(n.getStringValue()); });
         deserializerMap.put("errorCode", (n) -> { this.setErrorCode(n.getStringValue()); });
         deserializerMap.put("nextRetryAt", (n) -> { this.setNextRetryAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("reason", (n) -> { this.setReason(n.getStringValue()); });
@@ -147,6 +160,7 @@ public class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsab
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeStringValue("conversationId", this.getConversationId());
         writer.writeStringValue("errorCode", this.getErrorCode());
         writer.writeOffsetDateTimeValue("nextRetryAt", this.getNextRetryAt());
         writer.writeStringValue("reason", this.getReason());
@@ -162,6 +176,13 @@ public class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsab
      */
     public void setAdditionalData(@jakarta.annotation.Nullable final Map<String, Object> value) {
         this.additionalData = value;
+    }
+    /**
+     * Sets the conversationId property value. The conversationId property
+     * @param value Value to set for the conversationId property.
+     */
+    public void setConversationId(@jakarta.annotation.Nullable final String value) {
+        this.conversationId = value;
     }
     /**
      * Sets the errorCode property value. Machine-readable delivery failure code.

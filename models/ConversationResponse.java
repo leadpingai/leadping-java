@@ -30,6 +30,10 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      */
     private Integer archiveReason;
     /**
+     * The reason a conversation appears in the priority inbox.
+     */
+    private Integer assignedInboxAction;
+    /**
      * The lead assignee used for inbox audience selection.
      */
     private String assignedToUserId;
@@ -85,6 +89,10 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      * The reason a conversation appears in the priority inbox.
      */
     private Integer inboxAction;
+    /**
+     * The inboxActionAssignedAt property
+     */
+    private OffsetDateTime inboxActionAssignedAt;
     /**
      * Customer reply time, due time, or request time explaining the action.
      */
@@ -242,6 +250,14 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         return this.archiveReason;
     }
     /**
+     * Gets the assignedInboxAction property value. The reason a conversation appears in the priority inbox.
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getAssignedInboxAction() {
+        return this.assignedInboxAction;
+    }
+    /**
      * Gets the assignedToUserId property value. The lead assignee used for inbox audience selection.
      * @return a {@link String}
      */
@@ -335,10 +351,11 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(44);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(46);
         deserializerMap.put("activeOutboundPhoneNumberId", (n) -> { this.setActiveOutboundPhoneNumberId(n.getStringValue()); });
         deserializerMap.put("archivedAt", (n) -> { this.setArchivedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("archiveReason", (n) -> { this.setArchiveReason(n.getIntegerValue()); });
+        deserializerMap.put("assignedInboxAction", (n) -> { this.setAssignedInboxAction(n.getIntegerValue()); });
         deserializerMap.put("assignedToUserId", (n) -> { this.setAssignedToUserId(n.getStringValue()); });
         deserializerMap.put("avatarUrl", (n) -> { this.setAvatarUrl(n.getStringValue()); });
         deserializerMap.put("callRetryAt", (n) -> { this.setCallRetryAt(n.getOffsetDateTimeValue()); });
@@ -353,6 +370,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("firstName", (n) -> { this.setFirstName(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("inboxAction", (n) -> { this.setInboxAction(n.getIntegerValue()); });
+        deserializerMap.put("inboxActionAssignedAt", (n) -> { this.setInboxActionAssignedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("inboxActionAt", (n) -> { this.setInboxActionAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("isArchived", (n) -> { this.setIsArchived(n.getBooleanValue()); });
         deserializerMap.put("isDemo", (n) -> { this.setIsDemo(n.getBooleanValue()); });
@@ -405,6 +423,14 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public Integer getInboxAction() {
         return this.inboxAction;
+    }
+    /**
+     * Gets the inboxActionAssignedAt property value. The inboxActionAssignedAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getInboxActionAssignedAt() {
+        return this.inboxActionAssignedAt;
     }
     /**
      * Gets the inboxActionAt property value. Customer reply time, due time, or request time explaining the action.
@@ -631,6 +657,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("activeOutboundPhoneNumberId", this.getActiveOutboundPhoneNumberId());
         writer.writeOffsetDateTimeValue("archivedAt", this.getArchivedAt());
         writer.writeIntegerValue("archiveReason", this.getArchiveReason());
+        writer.writeIntegerValue("assignedInboxAction", this.getAssignedInboxAction());
         writer.writeStringValue("assignedToUserId", this.getAssignedToUserId());
         writer.writeStringValue("avatarUrl", this.getAvatarUrl());
         writer.writeOffsetDateTimeValue("callRetryAt", this.getCallRetryAt());
@@ -645,6 +672,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("firstName", this.getFirstName());
         writer.writeStringValue("id", this.getId());
         writer.writeIntegerValue("inboxAction", this.getInboxAction());
+        writer.writeOffsetDateTimeValue("inboxActionAssignedAt", this.getInboxActionAssignedAt());
         writer.writeOffsetDateTimeValue("inboxActionAt", this.getInboxActionAt());
         writer.writeBooleanValue("isArchived", this.getIsArchived());
         writer.writeBooleanValue("isDemo", this.getIsDemo());
@@ -701,6 +729,13 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      */
     public void setArchiveReason(@jakarta.annotation.Nullable final Integer value) {
         this.archiveReason = value;
+    }
+    /**
+     * Sets the assignedInboxAction property value. The reason a conversation appears in the priority inbox.
+     * @param value Value to set for the assignedInboxAction property.
+     */
+    public void setAssignedInboxAction(@jakarta.annotation.Nullable final Integer value) {
+        this.assignedInboxAction = value;
     }
     /**
      * Sets the assignedToUserId property value. The lead assignee used for inbox audience selection.
@@ -799,6 +834,13 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      */
     public void setInboxAction(@jakarta.annotation.Nullable final Integer value) {
         this.inboxAction = value;
+    }
+    /**
+     * Sets the inboxActionAssignedAt property value. The inboxActionAssignedAt property
+     * @param value Value to set for the inboxActionAssignedAt property.
+     */
+    public void setInboxActionAssignedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.inboxActionAssignedAt = value;
     }
     /**
      * Sets the inboxActionAt property value. Customer reply time, due time, or request time explaining the action.

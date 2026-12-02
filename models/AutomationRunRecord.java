@@ -30,6 +30,10 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      */
     private AutomationRunRecordAutomationLineage automationLineage;
     /**
+     * The awaitingSmsReply property
+     */
+    private Boolean awaitingSmsReply;
+    /**
      * UTC timestamp when processing completed for this automation run record.
      */
     private OffsetDateTime completedAt;
@@ -65,6 +69,10 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      * Number of processing attempts made for this workflow or delivery request.
      */
     private Integer processingAttempts;
+    /**
+     * The replyConversationId property
+     */
+    private String replyConversationId;
     /**
      * The replyEventId property
      */
@@ -142,6 +150,14 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         return this.automationLineage;
     }
     /**
+     * Gets the awaitingSmsReply property value. The awaitingSmsReply property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getAwaitingSmsReply() {
+        return this.awaitingSmsReply;
+    }
+    /**
      * Gets the completedAt property value. UTC timestamp when processing completed for this automation run record.
      * @return a {@link OffsetDateTime}
      */
@@ -179,10 +195,11 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(19);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(21);
         deserializerMap.put("actions", (n) -> { this.setActions(n.getCollectionOfObjectValues(AutomationActionRunRecord::createFromDiscriminatorValue)); });
         deserializerMap.put("automationId", (n) -> { this.setAutomationId(n.getStringValue()); });
         deserializerMap.put("automationLineage", (n) -> { this.setAutomationLineage(n.getObjectValue(AutomationRunRecordAutomationLineage::createFromDiscriminatorValue)); });
+        deserializerMap.put("awaitingSmsReply", (n) -> { this.setAwaitingSmsReply(n.getBooleanValue()); });
         deserializerMap.put("completedAt", (n) -> { this.setCompletedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("conditionResults", (n) -> { this.setConditionResults(n.getObjectValue(AutomationRunRecordConditionResults::createFromDiscriminatorValue)); });
         deserializerMap.put("executionMode", (n) -> { this.setExecutionMode(n.getStringValue()); });
@@ -192,6 +209,7 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         deserializerMap.put("leadId", (n) -> { this.setLeadId(n.getStringValue()); });
         deserializerMap.put("organizationId", (n) -> { this.setOrganizationId(n.getStringValue()); });
         deserializerMap.put("processingAttempts", (n) -> { this.setProcessingAttempts(n.getIntegerValue()); });
+        deserializerMap.put("replyConversationId", (n) -> { this.setReplyConversationId(n.getStringValue()); });
         deserializerMap.put("replyEventId", (n) -> { this.setReplyEventId(n.getStringValue()); });
         deserializerMap.put("skippedReason", (n) -> { this.setSkippedReason(n.getStringValue()); });
         deserializerMap.put("startedAt", (n) -> { this.setStartedAt(n.getOffsetDateTimeValue()); });
@@ -240,6 +258,14 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public Integer getProcessingAttempts() {
         return this.processingAttempts;
+    }
+    /**
+     * Gets the replyConversationId property value. The replyConversationId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getReplyConversationId() {
+        return this.replyConversationId;
     }
     /**
      * Gets the replyEventId property value. The replyEventId property
@@ -306,6 +332,7 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         writer.writeCollectionOfObjectValues("actions", this.getActions());
         writer.writeStringValue("automationId", this.getAutomationId());
         writer.writeObjectValue("automationLineage", this.getAutomationLineage());
+        writer.writeBooleanValue("awaitingSmsReply", this.getAwaitingSmsReply());
         writer.writeOffsetDateTimeValue("completedAt", this.getCompletedAt());
         writer.writeObjectValue("conditionResults", this.getConditionResults());
         writer.writeStringValue("executionMode", this.getExecutionMode());
@@ -315,6 +342,7 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("leadId", this.getLeadId());
         writer.writeStringValue("organizationId", this.getOrganizationId());
         writer.writeIntegerValue("processingAttempts", this.getProcessingAttempts());
+        writer.writeStringValue("replyConversationId", this.getReplyConversationId());
         writer.writeStringValue("replyEventId", this.getReplyEventId());
         writer.writeStringValue("skippedReason", this.getSkippedReason());
         writer.writeOffsetDateTimeValue("startedAt", this.getStartedAt());
@@ -351,6 +379,13 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      */
     public void setAutomationLineage(@jakarta.annotation.Nullable final AutomationRunRecordAutomationLineage value) {
         this.automationLineage = value;
+    }
+    /**
+     * Sets the awaitingSmsReply property value. The awaitingSmsReply property
+     * @param value Value to set for the awaitingSmsReply property.
+     */
+    public void setAwaitingSmsReply(@jakarta.annotation.Nullable final Boolean value) {
+        this.awaitingSmsReply = value;
     }
     /**
      * Sets the completedAt property value. UTC timestamp when processing completed for this automation run record.
@@ -414,6 +449,13 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      */
     public void setProcessingAttempts(@jakarta.annotation.Nullable final Integer value) {
         this.processingAttempts = value;
+    }
+    /**
+     * Sets the replyConversationId property value. The replyConversationId property
+     * @param value Value to set for the replyConversationId property.
+     */
+    public void setReplyConversationId(@jakarta.annotation.Nullable final String value) {
+        this.replyConversationId = value;
     }
     /**
      * Sets the replyEventId property value. The replyEventId property

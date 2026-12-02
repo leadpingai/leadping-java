@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * UTC calendar usage budgets, settled spend, and pending usage reservations in USD.
+ * Calendar usage budgets, settled spend, and pending usage reservations in USD.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
@@ -34,11 +34,11 @@ public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
      */
     private Double dailyLimit;
     /**
-     * UTC timestamp when the next calendar day begins and daily spending resets.
+     * UTC timestamp when the organizations next local calendar day begins and daily spending resets.
      */
     private OffsetDateTime dailyResetsAt;
     /**
-     * Settled usage spending in USD for the current UTC calendar day.
+     * Settled usage spending in USD for the organizations current local calendar day.
      */
     private Double dailySpent;
     /**
@@ -69,6 +69,14 @@ public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
      * Settled texting charges this period plus pending texting reservations.
      */
     private Double textingUsed;
+    /**
+     * The timeZoneId property
+     */
+    private String timeZoneId;
+    /**
+     * The weeklyResetsAt property
+     */
+    private OffsetDateTime weeklyResetsAt;
     /**
      * Instantiates a new {@link SpendLimitsResponse} and sets the default values.
      */
@@ -126,7 +134,7 @@ public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
         return this.dailyLimit;
     }
     /**
-     * Gets the dailyResetsAt property value. UTC timestamp when the next calendar day begins and daily spending resets.
+     * Gets the dailyResetsAt property value. UTC timestamp when the organizations next local calendar day begins and daily spending resets.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -134,7 +142,7 @@ public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
         return this.dailyResetsAt;
     }
     /**
-     * Gets the dailySpent property value. Settled usage spending in USD for the current UTC calendar day.
+     * Gets the dailySpent property value. Settled usage spending in USD for the organizations current local calendar day.
      * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
@@ -147,7 +155,7 @@ public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(13);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(15);
         deserializerMap.put("callingLimit", (n) -> { this.setCallingLimit(n.getDoubleValue()); });
         deserializerMap.put("callingPeriod", (n) -> { this.setCallingPeriod(n.getEnumValue(SpendPeriod::forValue)); });
         deserializerMap.put("callingUsed", (n) -> { this.setCallingUsed(n.getDoubleValue()); });
@@ -161,6 +169,8 @@ public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("textingLimit", (n) -> { this.setTextingLimit(n.getDoubleValue()); });
         deserializerMap.put("textingPeriod", (n) -> { this.setTextingPeriod(n.getEnumValue(SpendPeriod::forValue)); });
         deserializerMap.put("textingUsed", (n) -> { this.setTextingUsed(n.getDoubleValue()); });
+        deserializerMap.put("timeZoneId", (n) -> { this.setTimeZoneId(n.getStringValue()); });
+        deserializerMap.put("weeklyResetsAt", (n) -> { this.setWeeklyResetsAt(n.getOffsetDateTimeValue()); });
         return deserializerMap;
     }
     /**
@@ -220,6 +230,22 @@ public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
         return this.textingUsed;
     }
     /**
+     * Gets the timeZoneId property value. The timeZoneId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getTimeZoneId() {
+        return this.timeZoneId;
+    }
+    /**
+     * Gets the weeklyResetsAt property value. The weeklyResetsAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getWeeklyResetsAt() {
+        return this.weeklyResetsAt;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -238,6 +264,8 @@ public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
         writer.writeDoubleValue("textingLimit", this.getTextingLimit());
         writer.writeEnumValue("textingPeriod", this.getTextingPeriod());
         writer.writeDoubleValue("textingUsed", this.getTextingUsed());
+        writer.writeStringValue("timeZoneId", this.getTimeZoneId());
+        writer.writeOffsetDateTimeValue("weeklyResetsAt", this.getWeeklyResetsAt());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -276,14 +304,14 @@ public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
         this.dailyLimit = value;
     }
     /**
-     * Sets the dailyResetsAt property value. UTC timestamp when the next calendar day begins and daily spending resets.
+     * Sets the dailyResetsAt property value. UTC timestamp when the organizations next local calendar day begins and daily spending resets.
      * @param value Value to set for the dailyResetsAt property.
      */
     public void setDailyResetsAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.dailyResetsAt = value;
     }
     /**
-     * Sets the dailySpent property value. Settled usage spending in USD for the current UTC calendar day.
+     * Sets the dailySpent property value. Settled usage spending in USD for the organizations current local calendar day.
      * @param value Value to set for the dailySpent property.
      */
     public void setDailySpent(@jakarta.annotation.Nullable final Double value) {
@@ -337,5 +365,19 @@ public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
      */
     public void setTextingUsed(@jakarta.annotation.Nullable final Double value) {
         this.textingUsed = value;
+    }
+    /**
+     * Sets the timeZoneId property value. The timeZoneId property
+     * @param value Value to set for the timeZoneId property.
+     */
+    public void setTimeZoneId(@jakarta.annotation.Nullable final String value) {
+        this.timeZoneId = value;
+    }
+    /**
+     * Sets the weeklyResetsAt property value. The weeklyResetsAt property
+     * @param value Value to set for the weeklyResetsAt property.
+     */
+    public void setWeeklyResetsAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.weeklyResetsAt = value;
     }
 }
