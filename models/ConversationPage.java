@@ -21,6 +21,10 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
      */
     private String continuationToken;
     /**
+     * Time until a scheduled eligibility change, excluding periodic score re-ranking.
+     */
+    private String eligibilityRefreshAfter;
+    /**
      * The items property
      */
     private java.util.List<ConversationResponse> items;
@@ -28,6 +32,10 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
      * Visible unanswered conversations, capped at ReplyCountDisplayLimit + 1. Included on request.
      */
     private Integer needsReplyCount;
+    /**
+     * The authorized conversation IDs included in the capped reply count.
+     */
+    private java.util.List<String> needsReplyIds;
     /**
      * The pageSize property
      */
@@ -77,15 +85,25 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
         return this.continuationToken;
     }
     /**
+     * Gets the eligibilityRefreshAfter property value. Time until a scheduled eligibility change, excluding periodic score re-ranking.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getEligibilityRefreshAfter() {
+        return this.eligibilityRefreshAfter;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
         deserializerMap.put("continuationToken", (n) -> { this.setContinuationToken(n.getStringValue()); });
+        deserializerMap.put("eligibilityRefreshAfter", (n) -> { this.setEligibilityRefreshAfter(n.getStringValue()); });
         deserializerMap.put("items", (n) -> { this.setItems(n.getCollectionOfObjectValues(ConversationResponse::createFromDiscriminatorValue)); });
         deserializerMap.put("needsReplyCount", (n) -> { this.setNeedsReplyCount(n.getIntegerValue()); });
+        deserializerMap.put("needsReplyIds", (n) -> { this.setNeedsReplyIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("pageSize", (n) -> { this.setPageSize(n.getIntegerValue()); });
         deserializerMap.put("refreshAfter", (n) -> { this.setRefreshAfter(n.getStringValue()); });
         deserializerMap.put("selectedConversation", (n) -> { this.setSelectedConversation(n.getObjectValue(ConversationPageSelectedConversation::createFromDiscriminatorValue)); });
@@ -107,6 +125,14 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public Integer getNeedsReplyCount() {
         return this.needsReplyCount;
+    }
+    /**
+     * Gets the needsReplyIds property value. The authorized conversation IDs included in the capped reply count.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getNeedsReplyIds() {
+        return this.needsReplyIds;
     }
     /**
      * Gets the pageSize property value. The pageSize property
@@ -147,8 +173,10 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeStringValue("continuationToken", this.getContinuationToken());
+        writer.writeStringValue("eligibilityRefreshAfter", this.getEligibilityRefreshAfter());
         writer.writeCollectionOfObjectValues("items", this.getItems());
         writer.writeIntegerValue("needsReplyCount", this.getNeedsReplyCount());
+        writer.writeCollectionOfPrimitiveValues("needsReplyIds", this.getNeedsReplyIds());
         writer.writeIntegerValue("pageSize", this.getPageSize());
         writer.writeStringValue("refreshAfter", this.getRefreshAfter());
         writer.writeObjectValue("selectedConversation", this.getSelectedConversation());
@@ -170,6 +198,13 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
         this.continuationToken = value;
     }
     /**
+     * Sets the eligibilityRefreshAfter property value. Time until a scheduled eligibility change, excluding periodic score re-ranking.
+     * @param value Value to set for the eligibilityRefreshAfter property.
+     */
+    public void setEligibilityRefreshAfter(@jakarta.annotation.Nullable final String value) {
+        this.eligibilityRefreshAfter = value;
+    }
+    /**
      * Sets the items property value. The items property
      * @param value Value to set for the items property.
      */
@@ -182,6 +217,13 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
      */
     public void setNeedsReplyCount(@jakarta.annotation.Nullable final Integer value) {
         this.needsReplyCount = value;
+    }
+    /**
+     * Sets the needsReplyIds property value. The authorized conversation IDs included in the capped reply count.
+     * @param value Value to set for the needsReplyIds property.
+     */
+    public void setNeedsReplyIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.needsReplyIds = value;
     }
     /**
      * Sets the pageSize property value. The pageSize property

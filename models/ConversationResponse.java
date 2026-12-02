@@ -4,6 +4,7 @@ import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
 import com.microsoft.kiota.serialization.SerializationWriter;
+import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -57,6 +58,14 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      * Summary schema for Leadping API current lead status change summary data used in dashboards and reports.
      */
     private ConversationResponseCurrentLeadStatus currentLeadStatus;
+    /**
+     * Next scheduled change requiring fresh server eligibility for this live row.
+     */
+    private OffsetDateTime eligibilityChangesAt;
+    /**
+     * Call filters satisfied by this live row regardless of its winning priority action.
+     */
+    private UntypedNode eligibleCallActions;
     /**
      * Email address used to resolve the lead&apos;s avatar when available.
      */
@@ -157,6 +166,14 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      * Extends an identifier-and-name resource reference with an optional string value used for display or selection metadata.
      */
     private ConversationResponsePhoneNumber phoneNumber;
+    /**
+     * The reason a conversation appears in the priority inbox.
+     */
+    private Integer priorityCallAction;
+    /**
+     * The priorityCallAt property
+     */
+    private OffsetDateTime priorityCallAt;
     /**
      * The priorityLabel property
      */
@@ -282,6 +299,22 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         return this.currentLeadStatus;
     }
     /**
+     * Gets the eligibilityChangesAt property value. Next scheduled change requiring fresh server eligibility for this live row.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getEligibilityChangesAt() {
+        return this.eligibilityChangesAt;
+    }
+    /**
+     * Gets the eligibleCallActions property value. Call filters satisfied by this live row regardless of its winning priority action.
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getEligibleCallActions() {
+        return this.eligibleCallActions;
+    }
+    /**
      * Gets the email property value. Email address used to resolve the lead&apos;s avatar when available.
      * @return a {@link String}
      */
@@ -303,7 +336,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(40);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(44);
         deserializerMap.put("activeOutboundPhoneNumberId", (n) -> { this.setActiveOutboundPhoneNumberId(n.getStringValue()); });
         deserializerMap.put("archivedAt", (n) -> { this.setArchivedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("archiveReason", (n) -> { this.setArchiveReason(n.getIntegerValue()); });
@@ -314,6 +347,8 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("canTextNow", (n) -> { this.setCanTextNow(n.getBooleanValue()); });
         deserializerMap.put("complianceStatus", (n) -> { this.setComplianceStatus(n.getStringValue()); });
         deserializerMap.put("currentLeadStatus", (n) -> { this.setCurrentLeadStatus(n.getObjectValue(ConversationResponseCurrentLeadStatus::createFromDiscriminatorValue)); });
+        deserializerMap.put("eligibilityChangesAt", (n) -> { this.setEligibilityChangesAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("eligibleCallActions", (n) -> { this.setEligibleCallActions(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getStringValue()); });
         deserializerMap.put("eventVersion", (n) -> { this.setEventVersion(n.getLongValue()); });
         deserializerMap.put("firstName", (n) -> { this.setFirstName(n.getStringValue()); });
@@ -339,6 +374,8 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("nextStep", (n) -> { this.setNextStep(n.getStringValue()); });
         deserializerMap.put("outboundPhoneNumberOverrideId", (n) -> { this.setOutboundPhoneNumberOverrideId(n.getStringValue()); });
         deserializerMap.put("phoneNumber", (n) -> { this.setPhoneNumber(n.getObjectValue(ConversationResponsePhoneNumber::createFromDiscriminatorValue)); });
+        deserializerMap.put("priorityCallAction", (n) -> { this.setPriorityCallAction(n.getIntegerValue()); });
+        deserializerMap.put("priorityCallAt", (n) -> { this.setPriorityCallAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("priorityLabel", (n) -> { this.setPriorityLabel(n.getStringValue()); });
         deserializerMap.put("priorityPreview", (n) -> { this.setPriorityPreview(n.getStringValue()); });
         deserializerMap.put("replyVersion", (n) -> { this.setReplyVersion(n.getLongValue()); });
@@ -531,6 +568,22 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         return this.phoneNumber;
     }
     /**
+     * Gets the priorityCallAction property value. The reason a conversation appears in the priority inbox.
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getPriorityCallAction() {
+        return this.priorityCallAction;
+    }
+    /**
+     * Gets the priorityCallAt property value. The priorityCallAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getPriorityCallAt() {
+        return this.priorityCallAt;
+    }
+    /**
      * Gets the priorityLabel property value. The priorityLabel property
      * @return a {@link String}
      */
@@ -586,6 +639,8 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         writer.writeBooleanValue("canTextNow", this.getCanTextNow());
         writer.writeStringValue("complianceStatus", this.getComplianceStatus());
         writer.writeObjectValue("currentLeadStatus", this.getCurrentLeadStatus());
+        writer.writeOffsetDateTimeValue("eligibilityChangesAt", this.getEligibilityChangesAt());
+        writer.writeObjectValue("eligibleCallActions", this.getEligibleCallActions());
         writer.writeStringValue("email", this.getEmail());
         writer.writeLongValue("eventVersion", this.getEventVersion());
         writer.writeStringValue("firstName", this.getFirstName());
@@ -611,6 +666,8 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("nextStep", this.getNextStep());
         writer.writeStringValue("outboundPhoneNumberOverrideId", this.getOutboundPhoneNumberOverrideId());
         writer.writeObjectValue("phoneNumber", this.getPhoneNumber());
+        writer.writeIntegerValue("priorityCallAction", this.getPriorityCallAction());
+        writer.writeOffsetDateTimeValue("priorityCallAt", this.getPriorityCallAt());
         writer.writeStringValue("priorityLabel", this.getPriorityLabel());
         writer.writeStringValue("priorityPreview", this.getPriorityPreview());
         writer.writeLongValue("replyVersion", this.getReplyVersion());
@@ -694,6 +751,20 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      */
     public void setCurrentLeadStatus(@jakarta.annotation.Nullable final ConversationResponseCurrentLeadStatus value) {
         this.currentLeadStatus = value;
+    }
+    /**
+     * Sets the eligibilityChangesAt property value. Next scheduled change requiring fresh server eligibility for this live row.
+     * @param value Value to set for the eligibilityChangesAt property.
+     */
+    public void setEligibilityChangesAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.eligibilityChangesAt = value;
+    }
+    /**
+     * Sets the eligibleCallActions property value. Call filters satisfied by this live row regardless of its winning priority action.
+     * @param value Value to set for the eligibleCallActions property.
+     */
+    public void setEligibleCallActions(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.eligibleCallActions = value;
     }
     /**
      * Sets the email property value. Email address used to resolve the lead&apos;s avatar when available.
@@ -869,6 +940,20 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      */
     public void setPhoneNumber(@jakarta.annotation.Nullable final ConversationResponsePhoneNumber value) {
         this.phoneNumber = value;
+    }
+    /**
+     * Sets the priorityCallAction property value. The reason a conversation appears in the priority inbox.
+     * @param value Value to set for the priorityCallAction property.
+     */
+    public void setPriorityCallAction(@jakarta.annotation.Nullable final Integer value) {
+        this.priorityCallAction = value;
+    }
+    /**
+     * Sets the priorityCallAt property value. The priorityCallAt property
+     * @param value Value to set for the priorityCallAt property.
+     */
+    public void setPriorityCallAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.priorityCallAt = value;
     }
     /**
      * Sets the priorityLabel property value. The priorityLabel property

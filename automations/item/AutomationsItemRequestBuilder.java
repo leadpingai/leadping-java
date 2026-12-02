@@ -2,6 +2,7 @@ package ai.leadping.openapi.automations.item;
 
 import ai.leadping.openapi.automations.item.clone.CloneRequestBuilder;
 import ai.leadping.openapi.automations.item.leads.LeadsRequestBuilder;
+import ai.leadping.openapi.automations.item.metrics.MetricsRequestBuilder;
 import ai.leadping.openapi.automations.item.run.RunRequestBuilder;
 import ai.leadping.openapi.automations.item.runforaudience.RunForAudienceRequestBuilder;
 import ai.leadping.openapi.automations.item.runs.RunsRequestBuilder;
@@ -40,6 +41,14 @@ public class AutomationsItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public LeadsRequestBuilder leads() {
         return new LeadsRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The metrics property
+     * @return a {@link MetricsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public MetricsRequestBuilder metrics() {
+        return new MetricsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The run property
