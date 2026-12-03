@@ -22,6 +22,10 @@ public class AutomationTableRow implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
+     * Whether the caller can manage this automation&apos;s enrollments.
+     */
+    private Boolean canManageEnrollments;
+    /**
      * Whether the current user can start this automation for a selected inbox lead.
      */
     private Boolean canRunForLead;
@@ -150,6 +154,14 @@ public class AutomationTableRow implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
+     * Gets the canManageEnrollments property value. Whether the caller can manage this automation&apos;s enrollments.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getCanManageEnrollments() {
+        return this.canManageEnrollments;
+    }
+    /**
      * Gets the canRunForLead property value. Whether the current user can start this automation for a selected inbox lead.
      * @return a {@link Boolean}
      */
@@ -203,8 +215,9 @@ public class AutomationTableRow implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(25);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(26);
         deserializerMap.put("actionSummary", (n) -> { this.setActionSummary(n.getStringValue()); });
+        deserializerMap.put("canManageEnrollments", (n) -> { this.setCanManageEnrollments(n.getBooleanValue()); });
         deserializerMap.put("canRunForLead", (n) -> { this.setCanRunForLead(n.getBooleanValue()); });
         deserializerMap.put("conditionSummary", (n) -> { this.setConditionSummary(n.getStringValue()); });
         deserializerMap.put("createdByUserId", (n) -> { this.setCreatedByUserId(n.getStringValue()); });
@@ -382,6 +395,7 @@ public class AutomationTableRow implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeStringValue("actionSummary", this.getActionSummary());
+        writer.writeBooleanValue("canManageEnrollments", this.getCanManageEnrollments());
         writer.writeBooleanValue("canRunForLead", this.getCanRunForLead());
         writer.writeStringValue("conditionSummary", this.getConditionSummary());
         writer.writeStringValue("createdByUserId", this.getCreatedByUserId());
@@ -421,6 +435,13 @@ public class AutomationTableRow implements AdditionalDataHolder, Parsable {
      */
     public void setAdditionalData(@jakarta.annotation.Nullable final Map<String, Object> value) {
         this.additionalData = value;
+    }
+    /**
+     * Sets the canManageEnrollments property value. Whether the caller can manage this automation&apos;s enrollments.
+     * @param value Value to set for the canManageEnrollments property.
+     */
+    public void setCanManageEnrollments(@jakarta.annotation.Nullable final Boolean value) {
+        this.canManageEnrollments = value;
     }
     /**
      * Sets the canRunForLead property value. Whether the current user can start this automation for a selected inbox lead.
