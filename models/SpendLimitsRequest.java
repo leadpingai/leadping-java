@@ -29,6 +29,14 @@ public class SpendLimitsRequest implements AdditionalDataHolder, Parsable {
      */
     private Double dailyLimit;
     /**
+     * Optional phone identity lookup budget in USD.
+     */
+    private Double identityLookupLimit;
+    /**
+     * Calendar period for an organization channel budget, in UTC.
+     */
+    private SpendPeriod identityLookupPeriod;
+    /**
      * Monthly usage budget in USD for the UTC calendar month. Null removes the limit; zero stops new paid usage.
      */
     private Double monthlyLimit;
@@ -94,14 +102,32 @@ public class SpendLimitsRequest implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
         deserializerMap.put("callingLimit", (n) -> { this.setCallingLimit(n.getDoubleValue()); });
         deserializerMap.put("callingPeriod", (n) -> { this.setCallingPeriod(n.getEnumValue(SpendPeriod::forValue)); });
         deserializerMap.put("dailyLimit", (n) -> { this.setDailyLimit(n.getDoubleValue()); });
+        deserializerMap.put("identityLookupLimit", (n) -> { this.setIdentityLookupLimit(n.getDoubleValue()); });
+        deserializerMap.put("identityLookupPeriod", (n) -> { this.setIdentityLookupPeriod(n.getEnumValue(SpendPeriod::forValue)); });
         deserializerMap.put("monthlyLimit", (n) -> { this.setMonthlyLimit(n.getDoubleValue()); });
         deserializerMap.put("textingLimit", (n) -> { this.setTextingLimit(n.getDoubleValue()); });
         deserializerMap.put("textingPeriod", (n) -> { this.setTextingPeriod(n.getEnumValue(SpendPeriod::forValue)); });
         return deserializerMap;
+    }
+    /**
+     * Gets the identityLookupLimit property value. Optional phone identity lookup budget in USD.
+     * @return a {@link Double}
+     */
+    @jakarta.annotation.Nullable
+    public Double getIdentityLookupLimit() {
+        return this.identityLookupLimit;
+    }
+    /**
+     * Gets the identityLookupPeriod property value. Calendar period for an organization channel budget, in UTC.
+     * @return a {@link SpendPeriod}
+     */
+    @jakarta.annotation.Nullable
+    public SpendPeriod getIdentityLookupPeriod() {
+        return this.identityLookupPeriod;
     }
     /**
      * Gets the monthlyLimit property value. Monthly usage budget in USD for the UTC calendar month. Null removes the limit; zero stops new paid usage.
@@ -136,6 +162,8 @@ public class SpendLimitsRequest implements AdditionalDataHolder, Parsable {
         writer.writeDoubleValue("callingLimit", this.getCallingLimit());
         writer.writeEnumValue("callingPeriod", this.getCallingPeriod());
         writer.writeDoubleValue("dailyLimit", this.getDailyLimit());
+        writer.writeDoubleValue("identityLookupLimit", this.getIdentityLookupLimit());
+        writer.writeEnumValue("identityLookupPeriod", this.getIdentityLookupPeriod());
         writer.writeDoubleValue("monthlyLimit", this.getMonthlyLimit());
         writer.writeDoubleValue("textingLimit", this.getTextingLimit());
         writer.writeEnumValue("textingPeriod", this.getTextingPeriod());
@@ -168,6 +196,20 @@ public class SpendLimitsRequest implements AdditionalDataHolder, Parsable {
      */
     public void setDailyLimit(@jakarta.annotation.Nullable final Double value) {
         this.dailyLimit = value;
+    }
+    /**
+     * Sets the identityLookupLimit property value. Optional phone identity lookup budget in USD.
+     * @param value Value to set for the identityLookupLimit property.
+     */
+    public void setIdentityLookupLimit(@jakarta.annotation.Nullable final Double value) {
+        this.identityLookupLimit = value;
+    }
+    /**
+     * Sets the identityLookupPeriod property value. Calendar period for an organization channel budget, in UTC.
+     * @param value Value to set for the identityLookupPeriod property.
+     */
+    public void setIdentityLookupPeriod(@jakarta.annotation.Nullable final SpendPeriod value) {
+        this.identityLookupPeriod = value;
     }
     /**
      * Sets the monthlyLimit property value. Monthly usage budget in USD for the UTC calendar month. Null removes the limit; zero stops new paid usage.
