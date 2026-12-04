@@ -1,5 +1,6 @@
 package ai.leadping.openapi.conversations.item;
 
+import ai.leadping.openapi.conversations.item.inboxaction.InboxActionRequestBuilder;
 import ai.leadping.openapi.conversations.item.markhandled.MarkHandledRequestBuilder;
 import ai.leadping.openapi.conversations.item.markread.MarkReadRequestBuilder;
 import ai.leadping.openapi.conversations.item.markreplyneeded.MarkReplyNeededRequestBuilder;
@@ -24,6 +25,14 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ConversationItemRequestBuilder extends BaseRequestBuilder {
+    /**
+     * The inboxAction property
+     * @return a {@link InboxActionRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public InboxActionRequestBuilder inboxAction() {
+        return new InboxActionRequestBuilder(pathParameters, requestAdapter);
+    }
     /**
      * The markHandled property
      * @return a {@link MarkHandledRequestBuilder}

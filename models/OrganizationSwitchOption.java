@@ -30,6 +30,10 @@ public class OrganizationSwitchOption implements AdditionalDataHolder, Parsable 
      */
     private Boolean hasPaymentMethod;
     /**
+     * Whether this organization has an assigned phone number.
+     */
+    private Boolean hasPhoneNumbers;
+    /**
      * Unique Leadping identifier for this organization switch option.
      */
     private String id;
@@ -123,10 +127,11 @@ public class OrganizationSwitchOption implements AdditionalDataHolder, Parsable 
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(15);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(16);
         deserializerMap.put("activationStatus", (n) -> { this.setActivationStatus(n.getEnumValue(OrganizationSwitchOptionActivationStatus::forValue)); });
         deserializerMap.put("activationSummary", (n) -> { this.setActivationSummary(n.getStringValue()); });
         deserializerMap.put("hasPaymentMethod", (n) -> { this.setHasPaymentMethod(n.getBooleanValue()); });
+        deserializerMap.put("hasPhoneNumbers", (n) -> { this.setHasPhoneNumbers(n.getBooleanValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("isCurrent", (n) -> { this.setIsCurrent(n.getBooleanValue()); });
         deserializerMap.put("isDemo", (n) -> { this.setIsDemo(n.getBooleanValue()); });
@@ -148,6 +153,14 @@ public class OrganizationSwitchOption implements AdditionalDataHolder, Parsable 
     @jakarta.annotation.Nullable
     public Boolean getHasPaymentMethod() {
         return this.hasPaymentMethod;
+    }
+    /**
+     * Gets the hasPhoneNumbers property value. Whether this organization has an assigned phone number.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getHasPhoneNumbers() {
+        return this.hasPhoneNumbers;
     }
     /**
      * Gets the id property value. Unique Leadping identifier for this organization switch option.
@@ -254,6 +267,7 @@ public class OrganizationSwitchOption implements AdditionalDataHolder, Parsable 
         writer.writeEnumValue("activationStatus", this.getActivationStatus());
         writer.writeStringValue("activationSummary", this.getActivationSummary());
         writer.writeBooleanValue("hasPaymentMethod", this.getHasPaymentMethod());
+        writer.writeBooleanValue("hasPhoneNumbers", this.getHasPhoneNumbers());
         writer.writeStringValue("id", this.getId());
         writer.writeBooleanValue("isCurrent", this.getIsCurrent());
         writer.writeBooleanValue("isDemo", this.getIsDemo());
@@ -295,6 +309,13 @@ public class OrganizationSwitchOption implements AdditionalDataHolder, Parsable 
      */
     public void setHasPaymentMethod(@jakarta.annotation.Nullable final Boolean value) {
         this.hasPaymentMethod = value;
+    }
+    /**
+     * Sets the hasPhoneNumbers property value. Whether this organization has an assigned phone number.
+     * @param value Value to set for the hasPhoneNumbers property.
+     */
+    public void setHasPhoneNumbers(@jakarta.annotation.Nullable final Boolean value) {
+        this.hasPhoneNumbers = value;
     }
     /**
      * Sets the id property value. Unique Leadping identifier for this organization switch option.
