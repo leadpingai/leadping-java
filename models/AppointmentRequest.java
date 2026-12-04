@@ -8,6 +8,7 @@ import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 /**
  * Creates or reschedules an agent&apos;s callback appointment.
  */
@@ -21,6 +22,10 @@ public class AppointmentRequest implements AdditionalDataHolder, Parsable {
      * The assignedToUserId property
      */
     private String assignedToUserId;
+    /**
+     * Reuse this identifier when retrying the same booking. It applies only to creation.
+     */
+    private UUID creationId;
     /**
      * The endAt property
      */
@@ -82,6 +87,14 @@ public class AppointmentRequest implements AdditionalDataHolder, Parsable {
         return this.assignedToUserId;
     }
     /**
+     * Gets the creationId property value. Reuse this identifier when retrying the same booking. It applies only to creation.
+     * @return a {@link UUID}
+     */
+    @jakarta.annotation.Nullable
+    public UUID getCreationId() {
+        return this.creationId;
+    }
+    /**
      * Gets the endAt property value. The endAt property
      * @return a {@link OffsetDateTime}
      */
@@ -103,8 +116,9 @@ public class AppointmentRequest implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
         deserializerMap.put("assignedToUserId", (n) -> { this.setAssignedToUserId(n.getStringValue()); });
+        deserializerMap.put("creationId", (n) -> { this.setCreationId(n.getUUIDValue()); });
         deserializerMap.put("endAt", (n) -> { this.setEndAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("expectedRevision", (n) -> { this.setExpectedRevision(n.getLongValue()); });
         deserializerMap.put("leadId", (n) -> { this.setLeadId(n.getStringValue()); });
@@ -161,6 +175,7 @@ public class AppointmentRequest implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeStringValue("assignedToUserId", this.getAssignedToUserId());
+        writer.writeUUIDValue("creationId", this.getCreationId());
         writer.writeOffsetDateTimeValue("endAt", this.getEndAt());
         writer.writeLongValue("expectedRevision", this.getExpectedRevision());
         writer.writeStringValue("leadId", this.getLeadId());
@@ -183,6 +198,13 @@ public class AppointmentRequest implements AdditionalDataHolder, Parsable {
      */
     public void setAssignedToUserId(@jakarta.annotation.Nullable final String value) {
         this.assignedToUserId = value;
+    }
+    /**
+     * Sets the creationId property value. Reuse this identifier when retrying the same booking. It applies only to creation.
+     * @param value Value to set for the creationId property.
+     */
+    public void setCreationId(@jakarta.annotation.Nullable final UUID value) {
+        this.creationId = value;
     }
     /**
      * Sets the endAt property value. The endAt property

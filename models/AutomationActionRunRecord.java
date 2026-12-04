@@ -70,6 +70,10 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
      */
     private AutomationActionRunRecordSmsDelivery smsDelivery;
     /**
+     * Last instant at which an SMS reply can resume this action.
+     */
+    private OffsetDateTime smsReplyDeadline;
+    /**
      * UTC timestamp when processing started for this automation action run record.
      */
     private OffsetDateTime startedAt;
@@ -155,7 +159,7 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(15);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(16);
         deserializerMap.put("actionId", (n) -> { this.setActionId(n.getStringValue()); });
         deserializerMap.put("actionType", (n) -> { this.setActionType(n.getStringValue()); });
         deserializerMap.put("automationRunId", (n) -> { this.setAutomationRunId(n.getStringValue()); });
@@ -169,6 +173,7 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
         deserializerMap.put("scheduledAt", (n) -> { this.setScheduledAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("selectedConnectionId", (n) -> { this.setSelectedConnectionId(n.getStringValue()); });
         deserializerMap.put("smsDelivery", (n) -> { this.setSmsDelivery(n.getObjectValue(AutomationActionRunRecordSmsDelivery::createFromDiscriminatorValue)); });
+        deserializerMap.put("smsReplyDeadline", (n) -> { this.setSmsReplyDeadline(n.getOffsetDateTimeValue()); });
         deserializerMap.put("startedAt", (n) -> { this.setStartedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getStringValue()); });
         return deserializerMap;
@@ -230,6 +235,14 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
         return this.smsDelivery;
     }
     /**
+     * Gets the smsReplyDeadline property value. Last instant at which an SMS reply can resume this action.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getSmsReplyDeadline() {
+        return this.smsReplyDeadline;
+    }
+    /**
      * Gets the startedAt property value. UTC timestamp when processing started for this automation action run record.
      * @return a {@link OffsetDateTime}
      */
@@ -264,6 +277,7 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
         writer.writeOffsetDateTimeValue("scheduledAt", this.getScheduledAt());
         writer.writeStringValue("selectedConnectionId", this.getSelectedConnectionId());
         writer.writeObjectValue("smsDelivery", this.getSmsDelivery());
+        writer.writeOffsetDateTimeValue("smsReplyDeadline", this.getSmsReplyDeadline());
         writer.writeOffsetDateTimeValue("startedAt", this.getStartedAt());
         writer.writeStringValue("status", this.getStatus());
         writer.writeAdditionalData(this.getAdditionalData());
@@ -365,6 +379,13 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
      */
     public void setSmsDelivery(@jakarta.annotation.Nullable final AutomationActionRunRecordSmsDelivery value) {
         this.smsDelivery = value;
+    }
+    /**
+     * Sets the smsReplyDeadline property value. Last instant at which an SMS reply can resume this action.
+     * @param value Value to set for the smsReplyDeadline property.
+     */
+    public void setSmsReplyDeadline(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.smsReplyDeadline = value;
     }
     /**
      * Sets the startedAt property value. UTC timestamp when processing started for this automation action run record.
