@@ -118,6 +118,10 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     private Boolean enabled;
     /**
+     * Contact-address states excluded from new lead intake across this organization.
+     */
+    private java.util.List<String> excludedStates;
+    /**
      * Stable unique identifier of the resource.
      */
     private String id;
@@ -426,12 +430,20 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         return this.enabled;
     }
     /**
+     * Gets the excludedStates property value. Contact-address states excluded from new lead intake across this organization.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getExcludedStates() {
+        return this.excludedStates;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(46);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(47);
         deserializerMap.put("accountBalance", (n) -> { this.setAccountBalance(n.getDoubleValue()); });
         deserializerMap.put("activation", (n) -> { this.setActivation(n.getObjectValue(OrganizationResponseActivation::createFromDiscriminatorValue)); });
         deserializerMap.put("address", (n) -> { this.setAddress(n.getObjectValue(OrganizationResponseAddress::createFromDiscriminatorValue)); });
@@ -457,6 +469,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("ein", (n) -> { this.setEin(n.getStringValue()); });
         deserializerMap.put("einDocument", (n) -> { this.setEinDocument(n.getObjectValue(OrganizationResponseEinDocument::createFromDiscriminatorValue)); });
         deserializerMap.put("enabled", (n) -> { this.setEnabled(n.getBooleanValue()); });
+        deserializerMap.put("excludedStates", (n) -> { this.setExcludedStates(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("isDemo", (n) -> { this.setIsDemo(n.getBooleanValue()); });
         deserializerMap.put("lowBalanceWarningThreshold", (n) -> { this.setLowBalanceWarningThreshold(n.getDoubleValue()); });
@@ -679,6 +692,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("ein", this.getEin());
         writer.writeObjectValue("einDocument", this.getEinDocument());
         writer.writeBooleanValue("enabled", this.getEnabled());
+        writer.writeCollectionOfPrimitiveValues("excludedStates", this.getExcludedStates());
         writer.writeStringValue("id", this.getId());
         writer.writeBooleanValue("isDemo", this.getIsDemo());
         writer.writeDoubleValue("lowBalanceWarningThreshold", this.getLowBalanceWarningThreshold());
@@ -883,6 +897,13 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     public void setEnabled(@jakarta.annotation.Nullable final Boolean value) {
         this.enabled = value;
+    }
+    /**
+     * Sets the excludedStates property value. Contact-address states excluded from new lead intake across this organization.
+     * @param value Value to set for the excludedStates property.
+     */
+    public void setExcludedStates(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.excludedStates = value;
     }
     /**
      * Sets the id property value. Stable unique identifier of the resource.

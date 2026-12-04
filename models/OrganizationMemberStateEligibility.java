@@ -25,6 +25,10 @@ public class OrganizationMemberStateEligibility implements AdditionalDataHolder,
      */
     private Boolean allStates;
     /**
+     * Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+     */
+    private java.util.List<String> excludedStates;
+    /**
      * Instantiates a new {@link OrganizationMemberStateEligibility} and sets the default values.
      */
     public OrganizationMemberStateEligibility() {
@@ -65,14 +69,23 @@ public class OrganizationMemberStateEligibility implements AdditionalDataHolder,
         return this.allStates;
     }
     /**
+     * Gets the excludedStates property value. Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getExcludedStates() {
+        return this.excludedStates;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
         deserializerMap.put("allowedStates", (n) -> { this.setAllowedStates(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("allStates", (n) -> { this.setAllStates(n.getBooleanValue()); });
+        deserializerMap.put("excludedStates", (n) -> { this.setExcludedStates(n.getCollectionOfPrimitiveValues(String.class)); });
         return deserializerMap;
     }
     /**
@@ -83,6 +96,7 @@ public class OrganizationMemberStateEligibility implements AdditionalDataHolder,
         Objects.requireNonNull(writer);
         writer.writeCollectionOfPrimitiveValues("allowedStates", this.getAllowedStates());
         writer.writeBooleanValue("allStates", this.getAllStates());
+        writer.writeCollectionOfPrimitiveValues("excludedStates", this.getExcludedStates());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -105,5 +119,12 @@ public class OrganizationMemberStateEligibility implements AdditionalDataHolder,
      */
     public void setAllStates(@jakarta.annotation.Nullable final Boolean value) {
         this.allStates = value;
+    }
+    /**
+     * Sets the excludedStates property value. Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+     * @param value Value to set for the excludedStates property.
+     */
+    public void setExcludedStates(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.excludedStates = value;
     }
 }

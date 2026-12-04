@@ -53,6 +53,10 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
      */
     private String ein;
     /**
+     * Contact-address states excluded from new lead intake across this organization.
+     */
+    private java.util.List<String> excludedStates;
+    /**
      * Whether the organization was formed less than 90 days ago.
      */
     private Boolean isYoungerThan90;
@@ -205,12 +209,20 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
         return this.ein;
     }
     /**
+     * Gets the excludedStates property value. Contact-address states excluded from new lead intake across this organization.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getExcludedStates() {
+        return this.excludedStates;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(23);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(24);
         deserializerMap.put("address", (n) -> { this.setAddress(n.getObjectValue(OrganizationRequestAddress::createFromDiscriminatorValue)); });
         deserializerMap.put("automaticallyClearAppointmentSet", (n) -> { this.setAutomaticallyClearAppointmentSet(n.getBooleanValue()); });
         deserializerMap.put("automaticallyMarkAppointmentSet", (n) -> { this.setAutomaticallyMarkAppointmentSet(n.getBooleanValue()); });
@@ -220,6 +232,7 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("duplicateLeadLookbackDays", (n) -> { this.setDuplicateLeadLookbackDays(n.getIntegerValue()); });
         deserializerMap.put("ein", (n) -> { this.setEin(n.getStringValue()); });
+        deserializerMap.put("excludedStates", (n) -> { this.setExcludedStates(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("isYoungerThan90", (n) -> { this.setIsYoungerThan90(n.getBooleanValue()); });
         deserializerMap.put("lowBalanceWarningThreshold", (n) -> { this.setLowBalanceWarningThreshold(n.getDoubleValue()); });
         deserializerMap.put("messagedLeadStatusId", (n) -> { this.setMessagedLeadStatusId(n.getStringValue()); });
@@ -363,6 +376,7 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("description", this.getDescription());
         writer.writeIntegerValue("duplicateLeadLookbackDays", this.getDuplicateLeadLookbackDays());
         writer.writeStringValue("ein", this.getEin());
+        writer.writeCollectionOfPrimitiveValues("excludedStates", this.getExcludedStates());
         writer.writeBooleanValue("isYoungerThan90", this.getIsYoungerThan90());
         writer.writeDoubleValue("lowBalanceWarningThreshold", this.getLowBalanceWarningThreshold());
         writer.writeStringValue("messagedLeadStatusId", this.getMessagedLeadStatusId());
@@ -448,6 +462,13 @@ public class OrganizationRequest implements AdditionalDataHolder, Parsable {
      */
     public void setEin(@jakarta.annotation.Nullable final String value) {
         this.ein = value;
+    }
+    /**
+     * Sets the excludedStates property value. Contact-address states excluded from new lead intake across this organization.
+     * @param value Value to set for the excludedStates property.
+     */
+    public void setExcludedStates(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.excludedStates = value;
     }
     /**
      * Sets the isYoungerThan90 property value. Whether the organization was formed less than 90 days ago.

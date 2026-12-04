@@ -41,6 +41,10 @@ public class SourceRequest implements AdditionalDataHolder, Parsable {
      */
     private String description;
     /**
+     * US contact-address states rejected during source intake.
+     */
+    private java.util.List<String> excludedStates;
+    /**
      * Human-readable source name.
      */
     private String name;
@@ -125,18 +129,27 @@ public class SourceRequest implements AdditionalDataHolder, Parsable {
         return this.description;
     }
     /**
+     * Gets the excludedStates property value. US contact-address states rejected during source intake.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getExcludedStates() {
+        return this.excludedStates;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
         deserializerMap.put("automaticConsentValidation", (n) -> { this.setAutomaticConsentValidation(n.getBooleanValue()); });
         deserializerMap.put("automaticPhoneLookup", (n) -> { this.setAutomaticPhoneLookup(n.getBooleanValue()); });
         deserializerMap.put("dailyLeadLimit", (n) -> { this.setDailyLeadLimit(n.getIntegerValue()); });
         deserializerMap.put("defaultTagIds", (n) -> { this.setDefaultTagIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("defaultTagNames", (n) -> { this.setDefaultTagNames(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
+        deserializerMap.put("excludedStates", (n) -> { this.setExcludedStates(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("normalizeIncomingData", (n) -> { this.setNormalizeIncomingData(n.getBooleanValue()); });
         deserializerMap.put("requiresTrustedForm", (n) -> { this.setRequiresTrustedForm(n.getBooleanValue()); });
@@ -178,6 +191,7 @@ public class SourceRequest implements AdditionalDataHolder, Parsable {
         writer.writeCollectionOfPrimitiveValues("defaultTagIds", this.getDefaultTagIds());
         writer.writeCollectionOfPrimitiveValues("defaultTagNames", this.getDefaultTagNames());
         writer.writeStringValue("description", this.getDescription());
+        writer.writeCollectionOfPrimitiveValues("excludedStates", this.getExcludedStates());
         writer.writeStringValue("name", this.getName());
         writer.writeBooleanValue("normalizeIncomingData", this.getNormalizeIncomingData());
         writer.writeBooleanValue("requiresTrustedForm", this.getRequiresTrustedForm());
@@ -231,6 +245,13 @@ public class SourceRequest implements AdditionalDataHolder, Parsable {
      */
     public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
+    }
+    /**
+     * Sets the excludedStates property value. US contact-address states rejected during source intake.
+     * @param value Value to set for the excludedStates property.
+     */
+    public void setExcludedStates(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.excludedStates = value;
     }
     /**
      * Sets the name property value. Human-readable source name.

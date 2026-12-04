@@ -74,6 +74,10 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
      */
     private Boolean enabled;
     /**
+     * US contact-address states rejected during source intake.
+     */
+    private java.util.List<String> excludedStates;
+    /**
      * UTC timestamp when this source first delivered a lead to Leadping.
      */
     private OffsetDateTime firstLeadReceivedAt;
@@ -109,6 +113,10 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
      * Provides a compact API reference to another resource using its stable identifier and human-readable display name.
      */
     private SourceResponseOrganization organization;
+    /**
+     * Read-only intake exclusions inherited from the organization that owns this source.
+     */
+    private java.util.List<String> organizationExcludedStates;
     /**
      * Indicates whether leads from this source must include a TrustedForm or Leadping Consent certificate for consent proof.
      */
@@ -254,12 +262,20 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
         return this.enabled;
     }
     /**
+     * Gets the excludedStates property value. US contact-address states rejected during source intake.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getExcludedStates() {
+        return this.excludedStates;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(25);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(27);
         deserializerMap.put("apiKeyPreview", (n) -> { this.setApiKeyPreview(n.getStringValue()); });
         deserializerMap.put("apiKeyRotatedAt", (n) -> { this.setApiKeyRotatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("automaticConsentValidation", (n) -> { this.setAutomaticConsentValidation(n.getBooleanValue()); });
@@ -274,6 +290,7 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("defaultTags", (n) -> { this.setDefaultTags(n.getCollectionOfObjectValues(TagSummary::createFromDiscriminatorValue)); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("enabled", (n) -> { this.setEnabled(n.getBooleanValue()); });
+        deserializerMap.put("excludedStates", (n) -> { this.setExcludedStates(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("firstLeadReceivedAt", (n) -> { this.setFirstLeadReceivedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("isDemo", (n) -> { this.setIsDemo(n.getBooleanValue()); });
@@ -283,6 +300,7 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("normalizeIncomingData", (n) -> { this.setNormalizeIncomingData(n.getBooleanValue()); });
         deserializerMap.put("organization", (n) -> { this.setOrganization(n.getObjectValue(SourceResponseOrganization::createFromDiscriminatorValue)); });
+        deserializerMap.put("organizationExcludedStates", (n) -> { this.setOrganizationExcludedStates(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("requiresTrustedForm", (n) -> { this.setRequiresTrustedForm(n.getBooleanValue()); });
         deserializerMap.put("user", (n) -> { this.setUser(n.getObjectValue(SourceResponseUser::createFromDiscriminatorValue)); });
         return deserializerMap;
@@ -360,6 +378,14 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
         return this.organization;
     }
     /**
+     * Gets the organizationExcludedStates property value. Read-only intake exclusions inherited from the organization that owns this source.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getOrganizationExcludedStates() {
+        return this.organizationExcludedStates;
+    }
+    /**
      * Gets the requiresTrustedForm property value. Indicates whether leads from this source must include a TrustedForm or Leadping Consent certificate for consent proof.
      * @return a {@link Boolean}
      */
@@ -395,6 +421,7 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
         writer.writeCollectionOfObjectValues("defaultTags", this.getDefaultTags());
         writer.writeStringValue("description", this.getDescription());
         writer.writeBooleanValue("enabled", this.getEnabled());
+        writer.writeCollectionOfPrimitiveValues("excludedStates", this.getExcludedStates());
         writer.writeOffsetDateTimeValue("firstLeadReceivedAt", this.getFirstLeadReceivedAt());
         writer.writeStringValue("id", this.getId());
         writer.writeBooleanValue("isDemo", this.getIsDemo());
@@ -404,6 +431,7 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("name", this.getName());
         writer.writeBooleanValue("normalizeIncomingData", this.getNormalizeIncomingData());
         writer.writeObjectValue("organization", this.getOrganization());
+        writer.writeCollectionOfPrimitiveValues("organizationExcludedStates", this.getOrganizationExcludedStates());
         writer.writeBooleanValue("requiresTrustedForm", this.getRequiresTrustedForm());
         writer.writeObjectValue("user", this.getUser());
         writer.writeAdditionalData(this.getAdditionalData());
@@ -514,6 +542,13 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
         this.enabled = value;
     }
     /**
+     * Sets the excludedStates property value. US contact-address states rejected during source intake.
+     * @param value Value to set for the excludedStates property.
+     */
+    public void setExcludedStates(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.excludedStates = value;
+    }
+    /**
      * Sets the firstLeadReceivedAt property value. UTC timestamp when this source first delivered a lead to Leadping.
      * @param value Value to set for the firstLeadReceivedAt property.
      */
@@ -575,6 +610,13 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
      */
     public void setOrganization(@jakarta.annotation.Nullable final SourceResponseOrganization value) {
         this.organization = value;
+    }
+    /**
+     * Sets the organizationExcludedStates property value. Read-only intake exclusions inherited from the organization that owns this source.
+     * @param value Value to set for the organizationExcludedStates property.
+     */
+    public void setOrganizationExcludedStates(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.organizationExcludedStates = value;
     }
     /**
      * Sets the requiresTrustedForm property value. Indicates whether leads from this source must include a TrustedForm or Leadping Consent certificate for consent proof.
