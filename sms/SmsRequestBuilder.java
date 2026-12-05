@@ -2,6 +2,7 @@ package ai.leadping.openapi.sms;
 
 import ai.leadping.openapi.sms.files.FilesRequestBuilder;
 import ai.leadping.openapi.sms.item.WithSmsEventItemRequestBuilder;
+import ai.leadping.openapi.sms.organizations.OrganizationsRequestBuilder;
 import ai.leadping.openapi.sms.send.SendRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.RequestAdapter;
@@ -19,6 +20,14 @@ public class SmsRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public FilesRequestBuilder files() {
         return new FilesRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The organizations property
+     * @return a {@link OrganizationsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public OrganizationsRequestBuilder organizations() {
+        return new OrganizationsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The send property
