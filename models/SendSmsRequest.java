@@ -30,7 +30,7 @@ public class SendSmsRequest implements AdditionalDataHolder, Parsable {
      */
     private String fromPhoneNumberId;
     /**
-     * Public HTTPS media URLs to attach. Supplying at least one URL sends the message as MMS.
+     * HTTPS media URLs to send. Single-page PDFs are delivered as JPEG attachments and multi-page PDFs as expiring links in the message body.
      */
     private java.util.List<String> mediaUrls;
     /**
@@ -130,7 +130,7 @@ public class SendSmsRequest implements AdditionalDataHolder, Parsable {
         return this.fromPhoneNumberId;
     }
     /**
-     * Gets the mediaUrls property value. Public HTTPS media URLs to attach. Supplying at least one URL sends the message as MMS.
+     * Gets the mediaUrls property value. HTTPS media URLs to send. Single-page PDFs are delivered as JPEG attachments and multi-page PDFs as expiring links in the message body.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -241,7 +241,7 @@ public class SendSmsRequest implements AdditionalDataHolder, Parsable {
         this.fromPhoneNumberId = value;
     }
     /**
-     * Sets the mediaUrls property value. Public HTTPS media URLs to attach. Supplying at least one URL sends the message as MMS.
+     * Sets the mediaUrls property value. HTTPS media URLs to send. Single-page PDFs are delivered as JPEG attachments and multi-page PDFs as expiring links in the message body.
      * @param value Value to set for the mediaUrls property.
      */
     public void setMediaUrls(@jakarta.annotation.Nullable final java.util.List<String> value) {
