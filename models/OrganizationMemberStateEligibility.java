@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Defines the states an organization member can work; this is not verification of professional licensing.
+ * Defines the contact-address states excluded for an organization member.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class OrganizationMemberStateEligibility implements AdditionalDataHolder, Parsable {
@@ -17,15 +17,7 @@ public class OrganizationMemberStateEligibility implements AdditionalDataHolder,
      */
     private Map<String, Object> additionalData;
     /**
-     * Allowed state abbreviations when all states is false. An empty list permits no states.
-     */
-    private java.util.List<String> allowedStates;
-    /**
-     * Whether all states are eligible, subject to organization and source restrictions.
-     */
-    private Boolean allStates;
-    /**
-     * Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+     * Members cannot be assigned or contact leads in these states. An empty list excludes no states.
      */
     private java.util.List<String> excludedStates;
     /**
@@ -53,23 +45,7 @@ public class OrganizationMemberStateEligibility implements AdditionalDataHolder,
         return this.additionalData;
     }
     /**
-     * Gets the allowedStates property value. Allowed state abbreviations when all states is false. An empty list permits no states.
-     * @return a {@link java.util.List<String>}
-     */
-    @jakarta.annotation.Nullable
-    public java.util.List<String> getAllowedStates() {
-        return this.allowedStates;
-    }
-    /**
-     * Gets the allStates property value. Whether all states are eligible, subject to organization and source restrictions.
-     * @return a {@link Boolean}
-     */
-    @jakarta.annotation.Nullable
-    public Boolean getAllStates() {
-        return this.allStates;
-    }
-    /**
-     * Gets the excludedStates property value. Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+     * Gets the excludedStates property value. Members cannot be assigned or contact leads in these states. An empty list excludes no states.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -82,9 +58,7 @@ public class OrganizationMemberStateEligibility implements AdditionalDataHolder,
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
-        deserializerMap.put("allowedStates", (n) -> { this.setAllowedStates(n.getCollectionOfPrimitiveValues(String.class)); });
-        deserializerMap.put("allStates", (n) -> { this.setAllStates(n.getBooleanValue()); });
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(1);
         deserializerMap.put("excludedStates", (n) -> { this.setExcludedStates(n.getCollectionOfPrimitiveValues(String.class)); });
         return deserializerMap;
     }
@@ -94,8 +68,6 @@ public class OrganizationMemberStateEligibility implements AdditionalDataHolder,
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeCollectionOfPrimitiveValues("allowedStates", this.getAllowedStates());
-        writer.writeBooleanValue("allStates", this.getAllStates());
         writer.writeCollectionOfPrimitiveValues("excludedStates", this.getExcludedStates());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -107,21 +79,7 @@ public class OrganizationMemberStateEligibility implements AdditionalDataHolder,
         this.additionalData = value;
     }
     /**
-     * Sets the allowedStates property value. Allowed state abbreviations when all states is false. An empty list permits no states.
-     * @param value Value to set for the allowedStates property.
-     */
-    public void setAllowedStates(@jakarta.annotation.Nullable final java.util.List<String> value) {
-        this.allowedStates = value;
-    }
-    /**
-     * Sets the allStates property value. Whether all states are eligible, subject to organization and source restrictions.
-     * @param value Value to set for the allStates property.
-     */
-    public void setAllStates(@jakarta.annotation.Nullable final Boolean value) {
-        this.allStates = value;
-    }
-    /**
-     * Sets the excludedStates property value. Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+     * Sets the excludedStates property value. Members cannot be assigned or contact leads in these states. An empty list excludes no states.
      * @param value Value to set for the excludedStates property.
      */
     public void setExcludedStates(@jakarta.annotation.Nullable final java.util.List<String> value) {

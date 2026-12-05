@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Defines the states an organization member can work; this is not verification of professional licensing.
+ * Defines the contact-address states excluded for an organization member.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class OrganizationMemberRequestStateEligibility extends OrganizationMemberStateEligibility implements Parsable {

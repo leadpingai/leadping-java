@@ -25,7 +25,7 @@ public class OrganizationMemberRequest implements AdditionalDataHolder, Parsable
      */
     private OrganizationMemberRole role;
     /**
-     * Defines the states an organization member can work; this is not verification of professional licensing.
+     * Defines the contact-address states excluded for an organization member.
      */
     private OrganizationMemberRequestStateEligibility stateEligibility;
     /**
@@ -86,7 +86,7 @@ public class OrganizationMemberRequest implements AdditionalDataHolder, Parsable
         return this.role;
     }
     /**
-     * Gets the stateEligibility property value. Defines the states an organization member can work; this is not verification of professional licensing.
+     * Gets the stateEligibility property value. Defines the contact-address states excluded for an organization member.
      * @return a {@link OrganizationMemberRequestStateEligibility}
      */
     @jakarta.annotation.Nullable
@@ -135,7 +135,7 @@ public class OrganizationMemberRequest implements AdditionalDataHolder, Parsable
         this.role = value;
     }
     /**
-     * Sets the stateEligibility property value. Defines the states an organization member can work; this is not verification of professional licensing.
+     * Sets the stateEligibility property value. Defines the contact-address states excluded for an organization member.
      * @param value Value to set for the stateEligibility property.
      */
     public void setStateEligibility(@jakarta.annotation.Nullable final OrganizationMemberRequestStateEligibility value) {
