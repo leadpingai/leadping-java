@@ -126,6 +126,10 @@ public class SmsEventTableRow implements AdditionalDataHolder, Parsable {
      */
     private java.util.List<MessageMediaAttachment> media;
     /**
+     * Last persisted revision of this message.
+     */
+    private OffsetDateTime modifiedAt;
+    /**
      * Organization summary connected to this SMS event table row.
      */
     private String organization;
@@ -375,7 +379,7 @@ public class SmsEventTableRow implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(46);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(47);
         deserializerMap.put("actorDisplayName", (n) -> { this.setActorDisplayName(n.getStringValue()); });
         deserializerMap.put("actorLeadId", (n) -> { this.setActorLeadId(n.getStringValue()); });
         deserializerMap.put("actorUserId", (n) -> { this.setActorUserId(n.getStringValue()); });
@@ -403,6 +407,7 @@ public class SmsEventTableRow implements AdditionalDataHolder, Parsable {
         deserializerMap.put("lead", (n) -> { this.setLead(n.getObjectValue(IdNamePair::createFromDiscriminatorValue)); });
         deserializerMap.put("leadAvatarUrl", (n) -> { this.setLeadAvatarUrl(n.getStringValue()); });
         deserializerMap.put("media", (n) -> { this.setMedia(n.getCollectionOfObjectValues(MessageMediaAttachment::createFromDiscriminatorValue)); });
+        deserializerMap.put("modifiedAt", (n) -> { this.setModifiedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("organization", (n) -> { this.setOrganization(n.getStringValue()); });
         deserializerMap.put("organizationName", (n) -> { this.setOrganizationName(n.getStringValue()); });
         deserializerMap.put("outboundPhoneNumberId", (n) -> { this.setOutboundPhoneNumberId(n.getStringValue()); });
@@ -495,6 +500,14 @@ public class SmsEventTableRow implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public java.util.List<MessageMediaAttachment> getMedia() {
         return this.media;
+    }
+    /**
+     * Gets the modifiedAt property value. Last persisted revision of this message.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getModifiedAt() {
+        return this.modifiedAt;
     }
     /**
      * Gets the organization property value. Organization summary connected to this SMS event table row.
@@ -681,6 +694,7 @@ public class SmsEventTableRow implements AdditionalDataHolder, Parsable {
         writer.writeObjectValue("lead", this.getLead());
         writer.writeStringValue("leadAvatarUrl", this.getLeadAvatarUrl());
         writer.writeCollectionOfObjectValues("media", this.getMedia());
+        writer.writeOffsetDateTimeValue("modifiedAt", this.getModifiedAt());
         writer.writeStringValue("organization", this.getOrganization());
         writer.writeStringValue("organizationName", this.getOrganizationName());
         writer.writeStringValue("outboundPhoneNumberId", this.getOutboundPhoneNumberId());
@@ -897,6 +911,13 @@ public class SmsEventTableRow implements AdditionalDataHolder, Parsable {
      */
     public void setMedia(@jakarta.annotation.Nullable final java.util.List<MessageMediaAttachment> value) {
         this.media = value;
+    }
+    /**
+     * Sets the modifiedAt property value. Last persisted revision of this message.
+     * @param value Value to set for the modifiedAt property.
+     */
+    public void setModifiedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.modifiedAt = value;
     }
     /**
      * Sets the organization property value. Organization summary connected to this SMS event table row.

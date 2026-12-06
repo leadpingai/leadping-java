@@ -130,6 +130,10 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      */
     private OffsetDateTime lastInboundAt;
     /**
+     * Identifier of the latest inbound activity when the source supplies one.
+     */
+    private String lastInboundEventId;
+    /**
      * Preview of the latest inbound customer activity, preserved across outbound updates.
      */
     private String lastInboundSnippet;
@@ -363,7 +367,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(47);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(48);
         deserializerMap.put("activeOutboundPhoneNumberId", (n) -> { this.setActiveOutboundPhoneNumberId(n.getStringValue()); });
         deserializerMap.put("archivedAt", (n) -> { this.setArchivedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("archiveReason", (n) -> { this.setArchiveReason(n.getIntegerValue()); });
@@ -392,6 +396,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("lastEventAt", (n) -> { this.setLastEventAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("lastEventIsInternalNote", (n) -> { this.setLastEventIsInternalNote(n.getBooleanValue()); });
         deserializerMap.put("lastInboundAt", (n) -> { this.setLastInboundAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("lastInboundEventId", (n) -> { this.setLastInboundEventId(n.getStringValue()); });
         deserializerMap.put("lastInboundSnippet", (n) -> { this.setLastInboundSnippet(n.getStringValue()); });
         deserializerMap.put("lastName", (n) -> { this.setLastName(n.getStringValue()); });
         deserializerMap.put("lastSnippet", (n) -> { this.setLastSnippet(n.getStringValue()); });
@@ -508,6 +513,14 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public OffsetDateTime getLastInboundAt() {
         return this.lastInboundAt;
+    }
+    /**
+     * Gets the lastInboundEventId property value. Identifier of the latest inbound activity when the source supplies one.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getLastInboundEventId() {
+        return this.lastInboundEventId;
     }
     /**
      * Gets the lastInboundSnippet property value. Preview of the latest inbound customer activity, preserved across outbound updates.
@@ -695,6 +708,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         writer.writeOffsetDateTimeValue("lastEventAt", this.getLastEventAt());
         writer.writeBooleanValue("lastEventIsInternalNote", this.getLastEventIsInternalNote());
         writer.writeOffsetDateTimeValue("lastInboundAt", this.getLastInboundAt());
+        writer.writeStringValue("lastInboundEventId", this.getLastInboundEventId());
         writer.writeStringValue("lastInboundSnippet", this.getLastInboundSnippet());
         writer.writeStringValue("lastName", this.getLastName());
         writer.writeStringValue("lastSnippet", this.getLastSnippet());
@@ -918,6 +932,13 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      */
     public void setLastInboundAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.lastInboundAt = value;
+    }
+    /**
+     * Sets the lastInboundEventId property value. Identifier of the latest inbound activity when the source supplies one.
+     * @param value Value to set for the lastInboundEventId property.
+     */
+    public void setLastInboundEventId(@jakarta.annotation.Nullable final String value) {
+        this.lastInboundEventId = value;
     }
     /**
      * Sets the lastInboundSnippet property value. Preview of the latest inbound customer activity, preserved across outbound updates.
