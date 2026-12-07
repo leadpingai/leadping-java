@@ -18,6 +18,10 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
      */
     private Map<String, Object> additionalData;
     /**
+     * Time at which the sender&apos;s usage and next slots were evaluated.
+     */
+    private OffsetDateTime calculatedAt;
+    /**
      * Indicates whether Leadping successfully calculated capacity for this phone number.
      */
     private Boolean capacityAvailable;
@@ -190,6 +194,14 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
         return this.additionalData;
     }
     /**
+     * Gets the calculatedAt property value. Time at which the sender&apos;s usage and next slots were evaluated.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getCalculatedAt() {
+        return this.calculatedAt;
+    }
+    /**
      * Gets the capacityAvailable property value. Indicates whether Leadping successfully calculated capacity for this phone number.
      * @return a {@link Boolean}
      */
@@ -203,7 +215,8 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(37);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(38);
+        deserializerMap.put("calculatedAt", (n) -> { this.setCalculatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("capacityAvailable", (n) -> { this.setCapacityAvailable(n.getBooleanValue()); });
         deserializerMap.put("healthReason", (n) -> { this.setHealthReason(n.getStringValue()); });
         deserializerMap.put("healthStatus", (n) -> { this.setHealthStatus(n.getEnumValue(PhoneNumberOutboundHealthStatus::forValue)); });
@@ -537,6 +550,7 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeOffsetDateTimeValue("calculatedAt", this.getCalculatedAt());
         writer.writeBooleanValue("capacityAvailable", this.getCapacityAvailable());
         writer.writeStringValue("healthReason", this.getHealthReason());
         writer.writeEnumValue("healthStatus", this.getHealthStatus());
@@ -582,6 +596,13 @@ public class OutboundPhoneNumberCapacity implements AdditionalDataHolder, Parsab
      */
     public void setAdditionalData(@jakarta.annotation.Nullable final Map<String, Object> value) {
         this.additionalData = value;
+    }
+    /**
+     * Sets the calculatedAt property value. Time at which the sender&apos;s usage and next slots were evaluated.
+     * @param value Value to set for the calculatedAt property.
+     */
+    public void setCalculatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.calculatedAt = value;
     }
     /**
      * Sets the capacityAvailable property value. Indicates whether Leadping successfully calculated capacity for this phone number.
