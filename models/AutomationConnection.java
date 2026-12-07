@@ -21,6 +21,10 @@ public class AutomationConnection implements AdditionalDataHolder, Parsable {
      */
     private String id;
     /**
+     * Follow this connection only when the source step&apos;s reply window expires.
+     */
+    private Boolean onTimeout;
+    /**
      * Graph node identifier where the connection begins.
      */
     private String sourceNodeId;
@@ -62,8 +66,9 @@ public class AutomationConnection implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
+        deserializerMap.put("onTimeout", (n) -> { this.setOnTimeout(n.getBooleanValue()); });
         deserializerMap.put("sourceNodeId", (n) -> { this.setSourceNodeId(n.getStringValue()); });
         deserializerMap.put("targetNodeId", (n) -> { this.setTargetNodeId(n.getStringValue()); });
         deserializerMap.put("weight", (n) -> { this.setWeight(n.getIntegerValue()); });
@@ -76,6 +81,14 @@ public class AutomationConnection implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public String getId() {
         return this.id;
+    }
+    /**
+     * Gets the onTimeout property value. Follow this connection only when the source step&apos;s reply window expires.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getOnTimeout() {
+        return this.onTimeout;
     }
     /**
      * Gets the sourceNodeId property value. Graph node identifier where the connection begins.
@@ -108,6 +121,7 @@ public class AutomationConnection implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeStringValue("id", this.getId());
+        writer.writeBooleanValue("onTimeout", this.getOnTimeout());
         writer.writeStringValue("sourceNodeId", this.getSourceNodeId());
         writer.writeStringValue("targetNodeId", this.getTargetNodeId());
         writer.writeIntegerValue("weight", this.getWeight());
@@ -126,6 +140,13 @@ public class AutomationConnection implements AdditionalDataHolder, Parsable {
      */
     public void setId(@jakarta.annotation.Nullable final String value) {
         this.id = value;
+    }
+    /**
+     * Sets the onTimeout property value. Follow this connection only when the source step&apos;s reply window expires.
+     * @param value Value to set for the onTimeout property.
+     */
+    public void setOnTimeout(@jakarta.annotation.Nullable final Boolean value) {
+        this.onTimeout = value;
     }
     /**
      * Sets the sourceNodeId property value. Graph node identifier where the connection begins.

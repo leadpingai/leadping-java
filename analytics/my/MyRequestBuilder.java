@@ -1,6 +1,7 @@
 package ai.leadping.openapi.analytics.my;
 
 import ai.leadping.openapi.analytics.my.export.ExportRequestBuilder;
+import ai.leadping.openapi.analytics.my.sources.SourcesRequestBuilder;
 import ai.leadping.openapi.models.CustomerAnalyticsResponse;
 import ai.leadping.openapi.models.ProblemDetails;
 import com.microsoft.kiota.BaseRequestBuilder;
@@ -29,6 +30,14 @@ public class MyRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public ExportRequestBuilder export() {
         return new ExportRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The sources property
+     * @return a {@link SourcesRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public SourcesRequestBuilder sources() {
+        return new SourcesRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Instantiates a new {@link MyRequestBuilder} and sets the default values.

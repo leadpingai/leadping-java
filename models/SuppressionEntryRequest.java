@@ -37,6 +37,10 @@ public class SuppressionEntryRequest implements AdditionalDataHolder, Parsable {
      */
     private String recipientIdentifier;
     /**
+     * The specific suppression entry selected for administrative release.
+     */
+    private String suppressionEntryId;
+    /**
      * Instantiates a new {@link SuppressionEntryRequest} and sets the default values.
      */
     public SuppressionEntryRequest() {
@@ -82,12 +86,13 @@ public class SuppressionEntryRequest implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
         deserializerMap.put("channel", (n) -> { this.setChannel(n.getStringValue()); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getStringValue()); });
         deserializerMap.put("phoneNumber", (n) -> { this.setPhoneNumber(n.getStringValue()); });
         deserializerMap.put("reason", (n) -> { this.setReason(n.getStringValue()); });
         deserializerMap.put("recipientIdentifier", (n) -> { this.setRecipientIdentifier(n.getStringValue()); });
+        deserializerMap.put("suppressionEntryId", (n) -> { this.setSuppressionEntryId(n.getStringValue()); });
         return deserializerMap;
     }
     /**
@@ -115,6 +120,14 @@ public class SuppressionEntryRequest implements AdditionalDataHolder, Parsable {
         return this.recipientIdentifier;
     }
     /**
+     * Gets the suppressionEntryId property value. The specific suppression entry selected for administrative release.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getSuppressionEntryId() {
+        return this.suppressionEntryId;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -125,6 +138,7 @@ public class SuppressionEntryRequest implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("phoneNumber", this.getPhoneNumber());
         writer.writeStringValue("reason", this.getReason());
         writer.writeStringValue("recipientIdentifier", this.getRecipientIdentifier());
+        writer.writeStringValue("suppressionEntryId", this.getSuppressionEntryId());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -168,5 +182,12 @@ public class SuppressionEntryRequest implements AdditionalDataHolder, Parsable {
      */
     public void setRecipientIdentifier(@jakarta.annotation.Nullable final String value) {
         this.recipientIdentifier = value;
+    }
+    /**
+     * Sets the suppressionEntryId property value. The specific suppression entry selected for administrative release.
+     * @param value Value to set for the suppressionEntryId property.
+     */
+    public void setSuppressionEntryId(@jakarta.annotation.Nullable final String value) {
+        this.suppressionEntryId = value;
     }
 }

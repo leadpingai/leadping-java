@@ -58,6 +58,10 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
      */
     private Integer processingAttempts;
     /**
+     * The replyTimedOut property
+     */
+    private Boolean replyTimedOut;
+    /**
      * UTC timestamp when this automation action run record was scheduled.
      */
     private OffsetDateTime scheduledAt;
@@ -159,7 +163,7 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(16);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(17);
         deserializerMap.put("actionId", (n) -> { this.setActionId(n.getStringValue()); });
         deserializerMap.put("actionType", (n) -> { this.setActionType(n.getStringValue()); });
         deserializerMap.put("automationRunId", (n) -> { this.setAutomationRunId(n.getStringValue()); });
@@ -170,6 +174,7 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
         deserializerMap.put("nextRetryAt", (n) -> { this.setNextRetryAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("order", (n) -> { this.setOrder(n.getIntegerValue()); });
         deserializerMap.put("processingAttempts", (n) -> { this.setProcessingAttempts(n.getIntegerValue()); });
+        deserializerMap.put("replyTimedOut", (n) -> { this.setReplyTimedOut(n.getBooleanValue()); });
         deserializerMap.put("scheduledAt", (n) -> { this.setScheduledAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("selectedConnectionId", (n) -> { this.setSelectedConnectionId(n.getStringValue()); });
         deserializerMap.put("smsDelivery", (n) -> { this.setSmsDelivery(n.getObjectValue(AutomationActionRunRecordSmsDelivery::createFromDiscriminatorValue)); });
@@ -209,6 +214,14 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
     @jakarta.annotation.Nullable
     public Integer getProcessingAttempts() {
         return this.processingAttempts;
+    }
+    /**
+     * Gets the replyTimedOut property value. The replyTimedOut property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getReplyTimedOut() {
+        return this.replyTimedOut;
     }
     /**
      * Gets the scheduledAt property value. UTC timestamp when this automation action run record was scheduled.
@@ -274,6 +287,7 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
         writer.writeOffsetDateTimeValue("nextRetryAt", this.getNextRetryAt());
         writer.writeIntegerValue("order", this.getOrder());
         writer.writeIntegerValue("processingAttempts", this.getProcessingAttempts());
+        writer.writeBooleanValue("replyTimedOut", this.getReplyTimedOut());
         writer.writeOffsetDateTimeValue("scheduledAt", this.getScheduledAt());
         writer.writeStringValue("selectedConnectionId", this.getSelectedConnectionId());
         writer.writeObjectValue("smsDelivery", this.getSmsDelivery());
@@ -358,6 +372,13 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
      */
     public void setProcessingAttempts(@jakarta.annotation.Nullable final Integer value) {
         this.processingAttempts = value;
+    }
+    /**
+     * Sets the replyTimedOut property value. The replyTimedOut property
+     * @param value Value to set for the replyTimedOut property.
+     */
+    public void setReplyTimedOut(@jakarta.annotation.Nullable final Boolean value) {
+        this.replyTimedOut = value;
     }
     /**
      * Sets the scheduledAt property value. UTC timestamp when this automation action run record was scheduled.

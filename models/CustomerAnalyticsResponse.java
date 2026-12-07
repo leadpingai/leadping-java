@@ -62,6 +62,14 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
      */
     private CustomerResponseMetrics responseMetrics;
     /**
+     * Lead intake and conversions for each configured source.
+     */
+    private java.util.List<SourceMetricsRow> sourceMetrics;
+    /**
+     * Name of the source when the report covers a single source.
+     */
+    private String sourceName;
+    /**
      * Summarizes an organization&apos;s primary lead, response, communication, and conversion KPIs for the selected period.
      */
     private CustomerAnalyticsSummary summary;
@@ -119,7 +127,7 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
         deserializerMap.put("activationHealth", (n) -> { this.setActivationHealth(n.getObjectValue(CustomerActivationHealth::createFromDiscriminatorValue)); });
         deserializerMap.put("automationHealth", (n) -> { this.setAutomationHealth(n.getObjectValue(CustomerAutomationHealth::createFromDiscriminatorValue)); });
         deserializerMap.put("communicationUsage", (n) -> { this.setCommunicationUsage(n.getObjectValue(CustomerCommunicationUsage::createFromDiscriminatorValue)); });
@@ -131,6 +139,8 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
         deserializerMap.put("needsAttention", (n) -> { this.setNeedsAttention(n.getCollectionOfObjectValues(CustomerNeedsAttentionItem::createFromDiscriminatorValue)); });
         deserializerMap.put("range", (n) -> { this.setRange(n.getObjectValue(AnalyticsDateRange::createFromDiscriminatorValue)); });
         deserializerMap.put("responseMetrics", (n) -> { this.setResponseMetrics(n.getObjectValue(CustomerResponseMetrics::createFromDiscriminatorValue)); });
+        deserializerMap.put("sourceMetrics", (n) -> { this.setSourceMetrics(n.getCollectionOfObjectValues(SourceMetricsRow::createFromDiscriminatorValue)); });
+        deserializerMap.put("sourceName", (n) -> { this.setSourceName(n.getStringValue()); });
         deserializerMap.put("summary", (n) -> { this.setSummary(n.getObjectValue(CustomerAnalyticsSummary::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
@@ -199,6 +209,22 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
         return this.responseMetrics;
     }
     /**
+     * Gets the sourceMetrics property value. Lead intake and conversions for each configured source.
+     * @return a {@link java.util.List<SourceMetricsRow>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<SourceMetricsRow> getSourceMetrics() {
+        return this.sourceMetrics;
+    }
+    /**
+     * Gets the sourceName property value. Name of the source when the report covers a single source.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getSourceName() {
+        return this.sourceName;
+    }
+    /**
      * Gets the summary property value. Summarizes an organization&apos;s primary lead, response, communication, and conversion KPIs for the selected period.
      * @return a {@link CustomerAnalyticsSummary}
      */
@@ -223,6 +249,8 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
         writer.writeCollectionOfObjectValues("needsAttention", this.getNeedsAttention());
         writer.writeObjectValue("range", this.getRange());
         writer.writeObjectValue("responseMetrics", this.getResponseMetrics());
+        writer.writeCollectionOfObjectValues("sourceMetrics", this.getSourceMetrics());
+        writer.writeStringValue("sourceName", this.getSourceName());
         writer.writeObjectValue("summary", this.getSummary());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -309,6 +337,20 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
      */
     public void setResponseMetrics(@jakarta.annotation.Nullable final CustomerResponseMetrics value) {
         this.responseMetrics = value;
+    }
+    /**
+     * Sets the sourceMetrics property value. Lead intake and conversions for each configured source.
+     * @param value Value to set for the sourceMetrics property.
+     */
+    public void setSourceMetrics(@jakarta.annotation.Nullable final java.util.List<SourceMetricsRow> value) {
+        this.sourceMetrics = value;
+    }
+    /**
+     * Sets the sourceName property value. Name of the source when the report covers a single source.
+     * @param value Value to set for the sourceName property.
+     */
+    public void setSourceName(@jakarta.annotation.Nullable final String value) {
+        this.sourceName = value;
     }
     /**
      * Sets the summary property value. Summarizes an organization&apos;s primary lead, response, communication, and conversion KPIs for the selected period.
