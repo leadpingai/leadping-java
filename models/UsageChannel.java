@@ -21,7 +21,8 @@ public enum UsageChannel implements ValuedEnum {
     OneZerodlc("10dlc"),
     Payment("payment"),
     Connection("connection"),
-    Automation("automation");
+    Automation("automation"),
+    Markets("markets");
     public final String value;
     UsageChannel(final String value) {
         this.value = value;
@@ -46,6 +47,7 @@ public enum UsageChannel implements ValuedEnum {
             case "payment": return Payment;
             case "connection": return Connection;
             case "automation": return Automation;
+            case "markets": return Markets;
             default: return null;
         }
     }

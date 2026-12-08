@@ -102,7 +102,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     private String domain;
     /**
-     * Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     * Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.
      */
     private Integer duplicateLeadLookbackDays;
     /**
@@ -398,7 +398,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         return this.domain;
     }
     /**
-     * Gets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     * Gets the duplicateLeadLookbackDays property value. Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -871,7 +871,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         this.domain = value;
     }
     /**
-     * Sets the duplicateLeadLookbackDays property value. Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     * Sets the duplicateLeadLookbackDays property value. Days to look back when rejecting duplicate submissions across the organization. Zero allows duplicates.
      * @param value Value to set for the duplicateLeadLookbackDays property.
      */
     public void setDuplicateLeadLookbackDays(@jakarta.annotation.Nullable final Integer value) {

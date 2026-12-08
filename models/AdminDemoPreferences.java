@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Controls demo presentation for an individual platform admin.
+ * Controls display preferences for an individual platform admin.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AdminDemoPreferences implements AdditionalDataHolder, Parsable {
@@ -24,6 +24,10 @@ public class AdminDemoPreferences implements AdditionalDataHolder, Parsable {
      * Whether demo records display a demo indicator.
      */
     private Boolean showDemoMarkers;
+    /**
+     * Whether platform admin controls appear when viewing an organization.
+     */
+    private Boolean showOrganizationAdminControls;
     /**
      * Instantiates a new {@link AdminDemoPreferences} and sets the default values.
      */
@@ -54,9 +58,10 @@ public class AdminDemoPreferences implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
         deserializerMap.put("showDemoData", (n) -> { this.setShowDemoData(n.getBooleanValue()); });
         deserializerMap.put("showDemoMarkers", (n) -> { this.setShowDemoMarkers(n.getBooleanValue()); });
+        deserializerMap.put("showOrganizationAdminControls", (n) -> { this.setShowOrganizationAdminControls(n.getBooleanValue()); });
         return deserializerMap;
     }
     /**
@@ -76,6 +81,14 @@ public class AdminDemoPreferences implements AdditionalDataHolder, Parsable {
         return this.showDemoMarkers;
     }
     /**
+     * Gets the showOrganizationAdminControls property value. Whether platform admin controls appear when viewing an organization.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getShowOrganizationAdminControls() {
+        return this.showOrganizationAdminControls;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -83,6 +96,7 @@ public class AdminDemoPreferences implements AdditionalDataHolder, Parsable {
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("showDemoData", this.getShowDemoData());
         writer.writeBooleanValue("showDemoMarkers", this.getShowDemoMarkers());
+        writer.writeBooleanValue("showOrganizationAdminControls", this.getShowOrganizationAdminControls());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -105,5 +119,12 @@ public class AdminDemoPreferences implements AdditionalDataHolder, Parsable {
      */
     public void setShowDemoMarkers(@jakarta.annotation.Nullable final Boolean value) {
         this.showDemoMarkers = value;
+    }
+    /**
+     * Sets the showOrganizationAdminControls property value. Whether platform admin controls appear when viewing an organization.
+     * @param value Value to set for the showOrganizationAdminControls property.
+     */
+    public void setShowOrganizationAdminControls(@jakarta.annotation.Nullable final Boolean value) {
+        this.showOrganizationAdminControls = value;
     }
 }

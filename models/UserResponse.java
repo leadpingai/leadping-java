@@ -18,7 +18,7 @@ public class UserResponse implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * Controls demo presentation for an individual platform admin.
+     * Controls display preferences for an individual platform admin.
      */
     private UserResponseAdminDemoPreferences adminDemoPreferences;
     /**
@@ -142,7 +142,7 @@ public class UserResponse implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the adminDemoPreferences property value. Controls demo presentation for an individual platform admin.
+     * Gets the adminDemoPreferences property value. Controls display preferences for an individual platform admin.
      * @return a {@link UserResponseAdminDemoPreferences}
      */
     @jakarta.annotation.Nullable
@@ -416,7 +416,7 @@ public class UserResponse implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the adminDemoPreferences property value. Controls demo presentation for an individual platform admin.
+     * Sets the adminDemoPreferences property value. Controls display preferences for an individual platform admin.
      * @param value Value to set for the adminDemoPreferences property.
      */
     public void setAdminDemoPreferences(@jakarta.annotation.Nullable final UserResponseAdminDemoPreferences value) {

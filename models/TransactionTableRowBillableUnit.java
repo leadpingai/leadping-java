@@ -26,6 +26,7 @@ public enum TransactionTableRowBillableUnit implements ValuedEnum {
     Payment_processing_fee("payment_processing_fee"),
     Connection_action("connection_action"),
     Automation_run("automation_run"),
+    Market_lead("market_lead"),
     Ai_credit("ai_credit");
     public final String value;
     TransactionTableRowBillableUnit(final String value) {
@@ -55,6 +56,7 @@ public enum TransactionTableRowBillableUnit implements ValuedEnum {
             case "payment_processing_fee": return Payment_processing_fee;
             case "connection_action": return Connection_action;
             case "automation_run": return Automation_run;
+            case "market_lead": return Market_lead;
             case "ai_credit": return Ai_credit;
             default: return null;
         }

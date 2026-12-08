@@ -102,6 +102,26 @@ public class LeadMetadata implements AdditionalDataHolder, Parsable {
      */
     private OffsetDateTime leadpingConsentCheckedAt;
     /**
+     * The marketId property
+     */
+    private String marketId;
+    /**
+     * The marketIntakeId property
+     */
+    private String marketIntakeId;
+    /**
+     * The marketName property
+     */
+    private String marketName;
+    /**
+     * The marketPoolId property
+     */
+    private String marketPoolId;
+    /**
+     * The marketPoolName property
+     */
+    private String marketPoolName;
+    /**
      * Organization ID that owns this lead&apos;s attribution metadata.
      */
     private String organizationId;
@@ -367,7 +387,7 @@ public class LeadMetadata implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(50);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(55);
         deserializerMap.put("assignedPhoneNumberId", (n) -> { this.setAssignedPhoneNumberId(n.getStringValue()); });
         deserializerMap.put("capturedAt", (n) -> { this.setCapturedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("captureIpAddress", (n) -> { this.setCaptureIpAddress(n.getStringValue()); });
@@ -389,6 +409,11 @@ public class LeadMetadata implements AdditionalDataHolder, Parsable {
         deserializerMap.put("isImported", (n) -> { this.setIsImported(n.getBooleanValue()); });
         deserializerMap.put("landingPage", (n) -> { this.setLandingPage(n.getStringValue()); });
         deserializerMap.put("leadpingConsentCheckedAt", (n) -> { this.setLeadpingConsentCheckedAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("marketId", (n) -> { this.setMarketId(n.getStringValue()); });
+        deserializerMap.put("marketIntakeId", (n) -> { this.setMarketIntakeId(n.getStringValue()); });
+        deserializerMap.put("marketName", (n) -> { this.setMarketName(n.getStringValue()); });
+        deserializerMap.put("marketPoolId", (n) -> { this.setMarketPoolId(n.getStringValue()); });
+        deserializerMap.put("marketPoolName", (n) -> { this.setMarketPoolName(n.getStringValue()); });
         deserializerMap.put("organizationId", (n) -> { this.setOrganizationId(n.getStringValue()); });
         deserializerMap.put("organizationName", (n) -> { this.setOrganizationName(n.getStringValue()); });
         deserializerMap.put("origin", (n) -> { this.setOrigin(n.getStringValue()); });
@@ -467,6 +492,46 @@ public class LeadMetadata implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public OffsetDateTime getLeadpingConsentCheckedAt() {
         return this.leadpingConsentCheckedAt;
+    }
+    /**
+     * Gets the marketId property value. The marketId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getMarketId() {
+        return this.marketId;
+    }
+    /**
+     * Gets the marketIntakeId property value. The marketIntakeId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getMarketIntakeId() {
+        return this.marketIntakeId;
+    }
+    /**
+     * Gets the marketName property value. The marketName property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getMarketName() {
+        return this.marketName;
+    }
+    /**
+     * Gets the marketPoolId property value. The marketPoolId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getMarketPoolId() {
+        return this.marketPoolId;
+    }
+    /**
+     * Gets the marketPoolName property value. The marketPoolName property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getMarketPoolName() {
+        return this.marketPoolName;
     }
     /**
      * Gets the organizationId property value. Organization ID that owns this lead&apos;s attribution metadata.
@@ -727,6 +792,11 @@ public class LeadMetadata implements AdditionalDataHolder, Parsable {
         writer.writeBooleanValue("isImported", this.getIsImported());
         writer.writeStringValue("landingPage", this.getLandingPage());
         writer.writeOffsetDateTimeValue("leadpingConsentCheckedAt", this.getLeadpingConsentCheckedAt());
+        writer.writeStringValue("marketId", this.getMarketId());
+        writer.writeStringValue("marketIntakeId", this.getMarketIntakeId());
+        writer.writeStringValue("marketName", this.getMarketName());
+        writer.writeStringValue("marketPoolId", this.getMarketPoolId());
+        writer.writeStringValue("marketPoolName", this.getMarketPoolName());
         writer.writeStringValue("organizationId", this.getOrganizationId());
         writer.writeStringValue("organizationName", this.getOrganizationName());
         writer.writeStringValue("origin", this.getOrigin());
@@ -911,6 +981,41 @@ public class LeadMetadata implements AdditionalDataHolder, Parsable {
      */
     public void setLeadpingConsentCheckedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.leadpingConsentCheckedAt = value;
+    }
+    /**
+     * Sets the marketId property value. The marketId property
+     * @param value Value to set for the marketId property.
+     */
+    public void setMarketId(@jakarta.annotation.Nullable final String value) {
+        this.marketId = value;
+    }
+    /**
+     * Sets the marketIntakeId property value. The marketIntakeId property
+     * @param value Value to set for the marketIntakeId property.
+     */
+    public void setMarketIntakeId(@jakarta.annotation.Nullable final String value) {
+        this.marketIntakeId = value;
+    }
+    /**
+     * Sets the marketName property value. The marketName property
+     * @param value Value to set for the marketName property.
+     */
+    public void setMarketName(@jakarta.annotation.Nullable final String value) {
+        this.marketName = value;
+    }
+    /**
+     * Sets the marketPoolId property value. The marketPoolId property
+     * @param value Value to set for the marketPoolId property.
+     */
+    public void setMarketPoolId(@jakarta.annotation.Nullable final String value) {
+        this.marketPoolId = value;
+    }
+    /**
+     * Sets the marketPoolName property value. The marketPoolName property
+     * @param value Value to set for the marketPoolName property.
+     */
+    public void setMarketPoolName(@jakarta.annotation.Nullable final String value) {
+        this.marketPoolName = value;
     }
     /**
      * Sets the organizationId property value. Organization ID that owns this lead&apos;s attribution metadata.

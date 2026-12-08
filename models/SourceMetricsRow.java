@@ -33,6 +33,10 @@ public class SourceMetricsRow implements AdditionalDataHolder, Parsable {
      */
     private String name;
     /**
+     * Current outcomes for non-deleted, non-demo leads created in the selected period.
+     */
+    private CustomerLeadOutcomes outcomes;
+    /**
      * The sourceId property
      */
     private String sourceId;
@@ -82,11 +86,12 @@ public class SourceMetricsRow implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
         deserializerMap.put("converted", (n) -> { this.setConverted(n.getIntegerValue()); });
         deserializerMap.put("errors", (n) -> { this.setErrors(n.getIntegerValue()); });
         deserializerMap.put("leads", (n) -> { this.setLeads(n.getIntegerValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
+        deserializerMap.put("outcomes", (n) -> { this.setOutcomes(n.getObjectValue(CustomerLeadOutcomes::createFromDiscriminatorValue)); });
         deserializerMap.put("sourceId", (n) -> { this.setSourceId(n.getStringValue()); });
         return deserializerMap;
     }
@@ -107,6 +112,14 @@ public class SourceMetricsRow implements AdditionalDataHolder, Parsable {
         return this.name;
     }
     /**
+     * Gets the outcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+     * @return a {@link CustomerLeadOutcomes}
+     */
+    @jakarta.annotation.Nullable
+    public CustomerLeadOutcomes getOutcomes() {
+        return this.outcomes;
+    }
+    /**
      * Gets the sourceId property value. The sourceId property
      * @return a {@link String}
      */
@@ -124,6 +137,7 @@ public class SourceMetricsRow implements AdditionalDataHolder, Parsable {
         writer.writeIntegerValue("errors", this.getErrors());
         writer.writeIntegerValue("leads", this.getLeads());
         writer.writeStringValue("name", this.getName());
+        writer.writeObjectValue("outcomes", this.getOutcomes());
         writer.writeStringValue("sourceId", this.getSourceId());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -161,6 +175,13 @@ public class SourceMetricsRow implements AdditionalDataHolder, Parsable {
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
         this.name = value;
+    }
+    /**
+     * Sets the outcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+     * @param value Value to set for the outcomes property.
+     */
+    public void setOutcomes(@jakarta.annotation.Nullable final CustomerLeadOutcomes value) {
+        this.outcomes = value;
     }
     /**
      * Sets the sourceId property value. The sourceId property

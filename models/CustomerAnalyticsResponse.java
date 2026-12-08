@@ -54,6 +54,10 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
      */
     private java.util.List<CustomerNeedsAttentionItem> needsAttention;
     /**
+     * Period totals and daily or weekly communication trends.
+     */
+    private CommunicationPerformance performance;
+    /**
      * Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
      */
     private AnalyticsDateRange range;
@@ -73,6 +77,10 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
      * Summarizes an organization&apos;s primary lead, response, communication, and conversion KPIs for the selected period.
      */
     private CustomerAnalyticsSummary summary;
+    /**
+     * Selected-period lead outcomes by current assignee for each organization user.
+     */
+    private java.util.List<UserMetricsRow> userMetrics;
     /**
      * Instantiates a new {@link CustomerAnalyticsResponse} and sets the default values.
      */
@@ -127,7 +135,7 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(16);
         deserializerMap.put("activationHealth", (n) -> { this.setActivationHealth(n.getObjectValue(CustomerActivationHealth::createFromDiscriminatorValue)); });
         deserializerMap.put("automationHealth", (n) -> { this.setAutomationHealth(n.getObjectValue(CustomerAutomationHealth::createFromDiscriminatorValue)); });
         deserializerMap.put("communicationUsage", (n) -> { this.setCommunicationUsage(n.getObjectValue(CustomerCommunicationUsage::createFromDiscriminatorValue)); });
@@ -137,11 +145,13 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
         deserializerMap.put("leadSources", (n) -> { this.setLeadSources(n.getCollectionOfObjectValues(CustomerLeadSourceBreakdown::createFromDiscriminatorValue)); });
         deserializerMap.put("leadTrend", (n) -> { this.setLeadTrend(n.getObjectValue(CustomerLeadTrend::createFromDiscriminatorValue)); });
         deserializerMap.put("needsAttention", (n) -> { this.setNeedsAttention(n.getCollectionOfObjectValues(CustomerNeedsAttentionItem::createFromDiscriminatorValue)); });
+        deserializerMap.put("performance", (n) -> { this.setPerformance(n.getObjectValue(CommunicationPerformance::createFromDiscriminatorValue)); });
         deserializerMap.put("range", (n) -> { this.setRange(n.getObjectValue(AnalyticsDateRange::createFromDiscriminatorValue)); });
         deserializerMap.put("responseMetrics", (n) -> { this.setResponseMetrics(n.getObjectValue(CustomerResponseMetrics::createFromDiscriminatorValue)); });
         deserializerMap.put("sourceMetrics", (n) -> { this.setSourceMetrics(n.getCollectionOfObjectValues(SourceMetricsRow::createFromDiscriminatorValue)); });
         deserializerMap.put("sourceName", (n) -> { this.setSourceName(n.getStringValue()); });
         deserializerMap.put("summary", (n) -> { this.setSummary(n.getObjectValue(CustomerAnalyticsSummary::createFromDiscriminatorValue)); });
+        deserializerMap.put("userMetrics", (n) -> { this.setUserMetrics(n.getCollectionOfObjectValues(UserMetricsRow::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
@@ -193,6 +203,14 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
         return this.needsAttention;
     }
     /**
+     * Gets the performance property value. Period totals and daily or weekly communication trends.
+     * @return a {@link CommunicationPerformance}
+     */
+    @jakarta.annotation.Nullable
+    public CommunicationPerformance getPerformance() {
+        return this.performance;
+    }
+    /**
      * Gets the range property value. Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
      * @return a {@link AnalyticsDateRange}
      */
@@ -233,6 +251,14 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
         return this.summary;
     }
     /**
+     * Gets the userMetrics property value. Selected-period lead outcomes by current assignee for each organization user.
+     * @return a {@link java.util.List<UserMetricsRow>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<UserMetricsRow> getUserMetrics() {
+        return this.userMetrics;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -247,11 +273,13 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
         writer.writeCollectionOfObjectValues("leadSources", this.getLeadSources());
         writer.writeObjectValue("leadTrend", this.getLeadTrend());
         writer.writeCollectionOfObjectValues("needsAttention", this.getNeedsAttention());
+        writer.writeObjectValue("performance", this.getPerformance());
         writer.writeObjectValue("range", this.getRange());
         writer.writeObjectValue("responseMetrics", this.getResponseMetrics());
         writer.writeCollectionOfObjectValues("sourceMetrics", this.getSourceMetrics());
         writer.writeStringValue("sourceName", this.getSourceName());
         writer.writeObjectValue("summary", this.getSummary());
+        writer.writeCollectionOfObjectValues("userMetrics", this.getUserMetrics());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -325,6 +353,13 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
         this.needsAttention = value;
     }
     /**
+     * Sets the performance property value. Period totals and daily or weekly communication trends.
+     * @param value Value to set for the performance property.
+     */
+    public void setPerformance(@jakarta.annotation.Nullable final CommunicationPerformance value) {
+        this.performance = value;
+    }
+    /**
      * Sets the range property value. Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
      * @param value Value to set for the range property.
      */
@@ -358,5 +393,12 @@ public class CustomerAnalyticsResponse implements AdditionalDataHolder, Parsable
      */
     public void setSummary(@jakarta.annotation.Nullable final CustomerAnalyticsSummary value) {
         this.summary = value;
+    }
+    /**
+     * Sets the userMetrics property value. Selected-period lead outcomes by current assignee for each organization user.
+     * @param value Value to set for the userMetrics property.
+     */
+    public void setUserMetrics(@jakarta.annotation.Nullable final java.util.List<UserMetricsRow> value) {
+        this.userMetrics = value;
     }
 }

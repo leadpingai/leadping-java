@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Controls demo presentation for an individual platform admin.
+ * Controls display preferences for an individual platform admin.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class UserResponseAdminDemoPreferences extends AdminDemoPreferences implements Parsable {
