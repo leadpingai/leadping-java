@@ -102,23 +102,23 @@ public class LeadMetadata implements AdditionalDataHolder, Parsable {
      */
     private OffsetDateTime leadpingConsentCheckedAt;
     /**
-     * The marketId property
+     * Identifier of the market.
      */
     private String marketId;
     /**
-     * The marketIntakeId property
+     * Identifier of the market intake.
      */
     private String marketIntakeId;
     /**
-     * The marketName property
+     * Market name.
      */
     private String marketName;
     /**
-     * The marketPoolId property
+     * Identifier of the market pool.
      */
     private String marketPoolId;
     /**
-     * The marketPoolName property
+     * Market pool name.
      */
     private String marketPoolName;
     /**
@@ -494,7 +494,7 @@ public class LeadMetadata implements AdditionalDataHolder, Parsable {
         return this.leadpingConsentCheckedAt;
     }
     /**
-     * Gets the marketId property value. The marketId property
+     * Gets the marketId property value. Identifier of the market.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -502,7 +502,7 @@ public class LeadMetadata implements AdditionalDataHolder, Parsable {
         return this.marketId;
     }
     /**
-     * Gets the marketIntakeId property value. The marketIntakeId property
+     * Gets the marketIntakeId property value. Identifier of the market intake.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -510,7 +510,7 @@ public class LeadMetadata implements AdditionalDataHolder, Parsable {
         return this.marketIntakeId;
     }
     /**
-     * Gets the marketName property value. The marketName property
+     * Gets the marketName property value. Market name.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -518,7 +518,7 @@ public class LeadMetadata implements AdditionalDataHolder, Parsable {
         return this.marketName;
     }
     /**
-     * Gets the marketPoolId property value. The marketPoolId property
+     * Gets the marketPoolId property value. Identifier of the market pool.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -526,7 +526,7 @@ public class LeadMetadata implements AdditionalDataHolder, Parsable {
         return this.marketPoolId;
     }
     /**
-     * Gets the marketPoolName property value. The marketPoolName property
+     * Gets the marketPoolName property value. Market pool name.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -983,35 +983,35 @@ public class LeadMetadata implements AdditionalDataHolder, Parsable {
         this.leadpingConsentCheckedAt = value;
     }
     /**
-     * Sets the marketId property value. The marketId property
+     * Sets the marketId property value. Identifier of the market.
      * @param value Value to set for the marketId property.
      */
     public void setMarketId(@jakarta.annotation.Nullable final String value) {
         this.marketId = value;
     }
     /**
-     * Sets the marketIntakeId property value. The marketIntakeId property
+     * Sets the marketIntakeId property value. Identifier of the market intake.
      * @param value Value to set for the marketIntakeId property.
      */
     public void setMarketIntakeId(@jakarta.annotation.Nullable final String value) {
         this.marketIntakeId = value;
     }
     /**
-     * Sets the marketName property value. The marketName property
+     * Sets the marketName property value. Market name.
      * @param value Value to set for the marketName property.
      */
     public void setMarketName(@jakarta.annotation.Nullable final String value) {
         this.marketName = value;
     }
     /**
-     * Sets the marketPoolId property value. The marketPoolId property
+     * Sets the marketPoolId property value. Identifier of the market pool.
      * @param value Value to set for the marketPoolId property.
      */
     public void setMarketPoolId(@jakarta.annotation.Nullable final String value) {
         this.marketPoolId = value;
     }
     /**
-     * Sets the marketPoolName property value. The marketPoolName property
+     * Sets the marketPoolName property value. Market pool name.
      * @param value Value to set for the marketPoolName property.
      */
     public void setMarketPoolName(@jakarta.annotation.Nullable final String value) {

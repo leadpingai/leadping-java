@@ -18,7 +18,7 @@ public class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsab
      */
     private Map<String, Object> additionalData;
     /**
-     * The conversationId property
+     * Identifier of the conversation.
      */
     private String conversationId;
     /**
@@ -74,7 +74,7 @@ public class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsab
         return this.additionalData;
     }
     /**
-     * Gets the conversationId property value. The conversationId property
+     * Gets the conversationId property value. Identifier of the conversation.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -178,7 +178,7 @@ public class AutomationSmsDeliveryRecord implements AdditionalDataHolder, Parsab
         this.additionalData = value;
     }
     /**
-     * Sets the conversationId property value. The conversationId property
+     * Sets the conversationId property value. Identifier of the conversation.
      * @param value Value to set for the conversationId property.
      */
     public void setConversationId(@jakarta.annotation.Nullable final String value) {

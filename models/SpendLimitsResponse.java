@@ -82,11 +82,11 @@ public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
      */
     private Double textingUsed;
     /**
-     * The timeZoneId property
+     * Time zone identifier used to interpret local times.
      */
     private String timeZoneId;
     /**
-     * The weeklyResetsAt property
+     * Timestamp for weekly resets on the spend limits.
      */
     private OffsetDateTime weeklyResetsAt;
     /**
@@ -269,7 +269,7 @@ public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
         return this.textingUsed;
     }
     /**
-     * Gets the timeZoneId property value. The timeZoneId property
+     * Gets the timeZoneId property value. Time zone identifier used to interpret local times.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -277,7 +277,7 @@ public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
         return this.timeZoneId;
     }
     /**
-     * Gets the weeklyResetsAt property value. The weeklyResetsAt property
+     * Gets the weeklyResetsAt property value. Timestamp for weekly resets on the spend limits.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -430,14 +430,14 @@ public class SpendLimitsResponse implements AdditionalDataHolder, Parsable {
         this.textingUsed = value;
     }
     /**
-     * Sets the timeZoneId property value. The timeZoneId property
+     * Sets the timeZoneId property value. Time zone identifier used to interpret local times.
      * @param value Value to set for the timeZoneId property.
      */
     public void setTimeZoneId(@jakarta.annotation.Nullable final String value) {
         this.timeZoneId = value;
     }
     /**
-     * Sets the weeklyResetsAt property value. The weeklyResetsAt property
+     * Sets the weeklyResetsAt property value. Timestamp for weekly resets on the spend limits.
      * @param value Value to set for the weeklyResetsAt property.
      */
     public void setWeeklyResetsAt(@jakarta.annotation.Nullable final OffsetDateTime value) {

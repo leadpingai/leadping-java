@@ -21,7 +21,7 @@ public class CommunicationPerformance implements AdditionalDataHolder, Parsable 
      */
     private CommunicationPerformancePoint total;
     /**
-     * The trend property
+     * Trend.
      */
     private java.util.List<CommunicationPerformancePoint> trend;
     /**
@@ -68,7 +68,7 @@ public class CommunicationPerformance implements AdditionalDataHolder, Parsable 
         return this.total;
     }
     /**
-     * Gets the trend property value. The trend property
+     * Gets the trend property value. Trend.
      * @return a {@link java.util.List<CommunicationPerformancePoint>}
      */
     @jakarta.annotation.Nullable
@@ -100,7 +100,7 @@ public class CommunicationPerformance implements AdditionalDataHolder, Parsable 
         this.total = value;
     }
     /**
-     * Sets the trend property value. The trend property
+     * Sets the trend property value. Trend.
      * @param value Value to set for the trend property.
      */
     public void setTrend(@jakarta.annotation.Nullable final java.util.List<CommunicationPerformancePoint> value) {

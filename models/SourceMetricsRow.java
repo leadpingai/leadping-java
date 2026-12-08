@@ -17,19 +17,19 @@ public class SourceMetricsRow implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The converted property
+     * Converted.
      */
     private Integer converted;
     /**
-     * The errors property
+     * Errors.
      */
     private Integer errors;
     /**
-     * The leads property
+     * Leads.
      */
     private Integer leads;
     /**
-     * The name property
+     * Name for the lead metrics row.
      */
     private String name;
     /**
@@ -37,7 +37,7 @@ public class SourceMetricsRow implements AdditionalDataHolder, Parsable {
      */
     private CustomerLeadOutcomes outcomes;
     /**
-     * The sourceId property
+     * Identifier of the source.
      */
     private String sourceId;
     /**
@@ -65,7 +65,7 @@ public class SourceMetricsRow implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the converted property value. The converted property
+     * Gets the converted property value. Converted.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -73,7 +73,7 @@ public class SourceMetricsRow implements AdditionalDataHolder, Parsable {
         return this.converted;
     }
     /**
-     * Gets the errors property value. The errors property
+     * Gets the errors property value. Errors.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -96,7 +96,7 @@ public class SourceMetricsRow implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the leads property value. The leads property
+     * Gets the leads property value. Leads.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -104,7 +104,7 @@ public class SourceMetricsRow implements AdditionalDataHolder, Parsable {
         return this.leads;
     }
     /**
-     * Gets the name property value. The name property
+     * Gets the name property value. Name for the lead metrics row.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -120,7 +120,7 @@ public class SourceMetricsRow implements AdditionalDataHolder, Parsable {
         return this.outcomes;
     }
     /**
-     * Gets the sourceId property value. The sourceId property
+     * Gets the sourceId property value. Identifier of the source.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -149,28 +149,28 @@ public class SourceMetricsRow implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the converted property value. The converted property
+     * Sets the converted property value. Converted.
      * @param value Value to set for the converted property.
      */
     public void setConverted(@jakarta.annotation.Nullable final Integer value) {
         this.converted = value;
     }
     /**
-     * Sets the errors property value. The errors property
+     * Sets the errors property value. Errors.
      * @param value Value to set for the errors property.
      */
     public void setErrors(@jakarta.annotation.Nullable final Integer value) {
         this.errors = value;
     }
     /**
-     * Sets the leads property value. The leads property
+     * Sets the leads property value. Leads.
      * @param value Value to set for the leads property.
      */
     public void setLeads(@jakarta.annotation.Nullable final Integer value) {
         this.leads = value;
     }
     /**
-     * Sets the name property value. The name property
+     * Sets the name property value. Name for the lead metrics row.
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
@@ -184,7 +184,7 @@ public class SourceMetricsRow implements AdditionalDataHolder, Parsable {
         this.outcomes = value;
     }
     /**
-     * Sets the sourceId property value. The sourceId property
+     * Sets the sourceId property value. Identifier of the source.
      * @param value Value to set for the sourceId property.
      */
     public void setSourceId(@jakarta.annotation.Nullable final String value) {

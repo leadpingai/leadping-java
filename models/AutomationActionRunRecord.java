@@ -58,7 +58,7 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
      */
     private Integer processingAttempts;
     /**
-     * The replyTimedOut property
+     * Indicates reply timed out for the automation action run record.
      */
     private Boolean replyTimedOut;
     /**
@@ -216,7 +216,7 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
         return this.processingAttempts;
     }
     /**
-     * Gets the replyTimedOut property value. The replyTimedOut property
+     * Gets the replyTimedOut property value. Indicates reply timed out for the automation action run record.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -374,7 +374,7 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
         this.processingAttempts = value;
     }
     /**
-     * Sets the replyTimedOut property value. The replyTimedOut property
+     * Sets the replyTimedOut property value. Indicates reply timed out for the automation action run record.
      * @param value Value to set for the replyTimedOut property.
      */
     public void setReplyTimedOut(@jakarta.annotation.Nullable final Boolean value) {

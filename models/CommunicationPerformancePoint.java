@@ -18,39 +18,39 @@ public class CommunicationPerformancePoint implements AdditionalDataHolder, Pars
      */
     private Map<String, Object> additionalData;
     /**
-     * The answeredCalls property
+     * Answered calls.
      */
     private Integer answeredCalls;
     /**
-     * The automatedOptOuts property
+     * Automated opt outs.
      */
     private Integer automatedOptOuts;
     /**
-     * The averageCallSeconds property
+     * Average call seconds.
      */
     private Double averageCallSeconds;
     /**
-     * The averageResponseSeconds property
+     * Average response seconds.
      */
     private Double averageResponseSeconds;
     /**
-     * The optedOutLeads property
+     * Opted out leads.
      */
     private Integer optedOutLeads;
     /**
-     * The optOutPercent property
+     * Opt out percent.
      */
     private Double optOutPercent;
     /**
-     * The replies property
+     * Replies.
      */
     private Integer replies;
     /**
-     * The startAt property
+     * Timestamp for start on the communication performance point.
      */
     private OffsetDateTime startAt;
     /**
-     * The textedLeads property
+     * Texted leads.
      */
     private Integer textedLeads;
     /**
@@ -78,7 +78,7 @@ public class CommunicationPerformancePoint implements AdditionalDataHolder, Pars
         return this.additionalData;
     }
     /**
-     * Gets the answeredCalls property value. The answeredCalls property
+     * Gets the answeredCalls property value. Answered calls.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -86,7 +86,7 @@ public class CommunicationPerformancePoint implements AdditionalDataHolder, Pars
         return this.answeredCalls;
     }
     /**
-     * Gets the automatedOptOuts property value. The automatedOptOuts property
+     * Gets the automatedOptOuts property value. Automated opt outs.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -94,7 +94,7 @@ public class CommunicationPerformancePoint implements AdditionalDataHolder, Pars
         return this.automatedOptOuts;
     }
     /**
-     * Gets the averageCallSeconds property value. The averageCallSeconds property
+     * Gets the averageCallSeconds property value. Average call seconds.
      * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
@@ -102,7 +102,7 @@ public class CommunicationPerformancePoint implements AdditionalDataHolder, Pars
         return this.averageCallSeconds;
     }
     /**
-     * Gets the averageResponseSeconds property value. The averageResponseSeconds property
+     * Gets the averageResponseSeconds property value. Average response seconds.
      * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
@@ -128,7 +128,7 @@ public class CommunicationPerformancePoint implements AdditionalDataHolder, Pars
         return deserializerMap;
     }
     /**
-     * Gets the optedOutLeads property value. The optedOutLeads property
+     * Gets the optedOutLeads property value. Opted out leads.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -136,7 +136,7 @@ public class CommunicationPerformancePoint implements AdditionalDataHolder, Pars
         return this.optedOutLeads;
     }
     /**
-     * Gets the optOutPercent property value. The optOutPercent property
+     * Gets the optOutPercent property value. Opt out percent.
      * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
@@ -144,7 +144,7 @@ public class CommunicationPerformancePoint implements AdditionalDataHolder, Pars
         return this.optOutPercent;
     }
     /**
-     * Gets the replies property value. The replies property
+     * Gets the replies property value. Replies.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -152,7 +152,7 @@ public class CommunicationPerformancePoint implements AdditionalDataHolder, Pars
         return this.replies;
     }
     /**
-     * Gets the startAt property value. The startAt property
+     * Gets the startAt property value. Timestamp for start on the communication performance point.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -160,7 +160,7 @@ public class CommunicationPerformancePoint implements AdditionalDataHolder, Pars
         return this.startAt;
     }
     /**
-     * Gets the textedLeads property value. The textedLeads property
+     * Gets the textedLeads property value. Texted leads.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -192,63 +192,63 @@ public class CommunicationPerformancePoint implements AdditionalDataHolder, Pars
         this.additionalData = value;
     }
     /**
-     * Sets the answeredCalls property value. The answeredCalls property
+     * Sets the answeredCalls property value. Answered calls.
      * @param value Value to set for the answeredCalls property.
      */
     public void setAnsweredCalls(@jakarta.annotation.Nullable final Integer value) {
         this.answeredCalls = value;
     }
     /**
-     * Sets the automatedOptOuts property value. The automatedOptOuts property
+     * Sets the automatedOptOuts property value. Automated opt outs.
      * @param value Value to set for the automatedOptOuts property.
      */
     public void setAutomatedOptOuts(@jakarta.annotation.Nullable final Integer value) {
         this.automatedOptOuts = value;
     }
     /**
-     * Sets the averageCallSeconds property value. The averageCallSeconds property
+     * Sets the averageCallSeconds property value. Average call seconds.
      * @param value Value to set for the averageCallSeconds property.
      */
     public void setAverageCallSeconds(@jakarta.annotation.Nullable final Double value) {
         this.averageCallSeconds = value;
     }
     /**
-     * Sets the averageResponseSeconds property value. The averageResponseSeconds property
+     * Sets the averageResponseSeconds property value. Average response seconds.
      * @param value Value to set for the averageResponseSeconds property.
      */
     public void setAverageResponseSeconds(@jakarta.annotation.Nullable final Double value) {
         this.averageResponseSeconds = value;
     }
     /**
-     * Sets the optedOutLeads property value. The optedOutLeads property
+     * Sets the optedOutLeads property value. Opted out leads.
      * @param value Value to set for the optedOutLeads property.
      */
     public void setOptedOutLeads(@jakarta.annotation.Nullable final Integer value) {
         this.optedOutLeads = value;
     }
     /**
-     * Sets the optOutPercent property value. The optOutPercent property
+     * Sets the optOutPercent property value. Opt out percent.
      * @param value Value to set for the optOutPercent property.
      */
     public void setOptOutPercent(@jakarta.annotation.Nullable final Double value) {
         this.optOutPercent = value;
     }
     /**
-     * Sets the replies property value. The replies property
+     * Sets the replies property value. Replies.
      * @param value Value to set for the replies property.
      */
     public void setReplies(@jakarta.annotation.Nullable final Integer value) {
         this.replies = value;
     }
     /**
-     * Sets the startAt property value. The startAt property
+     * Sets the startAt property value. Timestamp for start on the communication performance point.
      * @param value Value to set for the startAt property.
      */
     public void setStartAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.startAt = value;
     }
     /**
-     * Sets the textedLeads property value. The textedLeads property
+     * Sets the textedLeads property value. Texted leads.
      * @param value Value to set for the textedLeads property.
      */
     public void setTextedLeads(@jakarta.annotation.Nullable final Integer value) {

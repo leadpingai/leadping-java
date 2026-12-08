@@ -94,7 +94,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      */
     private Integer inboxAction;
     /**
-     * The inboxActionAssignedAt property
+     * Timestamp for inbox action assigned on the conversation.
      */
     private OffsetDateTime inboxActionAssignedAt;
     /**
@@ -114,7 +114,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      */
     private Boolean isUnread;
     /**
-     * The lastAgentReplyAt property
+     * Timestamp for last agent reply on the conversation.
      */
     private OffsetDateTime lastAgentReplyAt;
     /**
@@ -186,15 +186,15 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
      */
     private Integer priorityCallAction;
     /**
-     * The priorityCallAt property
+     * Timestamp for priority call on the conversation.
      */
     private OffsetDateTime priorityCallAt;
     /**
-     * The priorityLabel property
+     * Priority label.
      */
     private String priorityLabel;
     /**
-     * The priorityPreview property
+     * Priority preview.
      */
     private String priorityPreview;
     /**
@@ -443,7 +443,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         return this.inboxAction;
     }
     /**
-     * Gets the inboxActionAssignedAt property value. The inboxActionAssignedAt property
+     * Gets the inboxActionAssignedAt property value. Timestamp for inbox action assigned on the conversation.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -483,7 +483,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         return this.isUnread;
     }
     /**
-     * Gets the lastAgentReplyAt property value. The lastAgentReplyAt property
+     * Gets the lastAgentReplyAt property value. Timestamp for last agent reply on the conversation.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -627,7 +627,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         return this.priorityCallAction;
     }
     /**
-     * Gets the priorityCallAt property value. The priorityCallAt property
+     * Gets the priorityCallAt property value. Timestamp for priority call on the conversation.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -635,7 +635,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         return this.priorityCallAt;
     }
     /**
-     * Gets the priorityLabel property value. The priorityLabel property
+     * Gets the priorityLabel property value. Priority label.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -643,7 +643,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         return this.priorityLabel;
     }
     /**
-     * Gets the priorityPreview property value. The priorityPreview property
+     * Gets the priorityPreview property value. Priority preview.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -871,7 +871,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         this.inboxAction = value;
     }
     /**
-     * Sets the inboxActionAssignedAt property value. The inboxActionAssignedAt property
+     * Sets the inboxActionAssignedAt property value. Timestamp for inbox action assigned on the conversation.
      * @param value Value to set for the inboxActionAssignedAt property.
      */
     public void setInboxActionAssignedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
@@ -906,7 +906,7 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         this.isUnread = value;
     }
     /**
-     * Sets the lastAgentReplyAt property value. The lastAgentReplyAt property
+     * Sets the lastAgentReplyAt property value. Timestamp for last agent reply on the conversation.
      * @param value Value to set for the lastAgentReplyAt property.
      */
     public void setLastAgentReplyAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
@@ -1032,21 +1032,21 @@ public class ConversationResponse implements AdditionalDataHolder, Parsable {
         this.priorityCallAction = value;
     }
     /**
-     * Sets the priorityCallAt property value. The priorityCallAt property
+     * Sets the priorityCallAt property value. Timestamp for priority call on the conversation.
      * @param value Value to set for the priorityCallAt property.
      */
     public void setPriorityCallAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.priorityCallAt = value;
     }
     /**
-     * Sets the priorityLabel property value. The priorityLabel property
+     * Sets the priorityLabel property value. Priority label.
      * @param value Value to set for the priorityLabel property.
      */
     public void setPriorityLabel(@jakarta.annotation.Nullable final String value) {
         this.priorityLabel = value;
     }
     /**
-     * Sets the priorityPreview property value. The priorityPreview property
+     * Sets the priorityPreview property value. Priority preview.
      * @param value Value to set for the priorityPreview property.
      */
     public void setPriorityPreview(@jakarta.annotation.Nullable final String value) {

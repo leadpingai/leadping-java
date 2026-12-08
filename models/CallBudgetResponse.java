@@ -18,11 +18,11 @@ public class CallBudgetResponse implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The reason property
+     * Reason for the call budget.
      */
     private String reason;
     /**
-     * The resetsAt property
+     * Timestamp for resets on the call budget.
      */
     private OffsetDateTime resetsAt;
     /**
@@ -61,7 +61,7 @@ public class CallBudgetResponse implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the reason property value. The reason property
+     * Gets the reason property value. Reason for the call budget.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -69,7 +69,7 @@ public class CallBudgetResponse implements AdditionalDataHolder, Parsable {
         return this.reason;
     }
     /**
-     * Gets the resetsAt property value. The resetsAt property
+     * Gets the resetsAt property value. Timestamp for resets on the call budget.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -94,14 +94,14 @@ public class CallBudgetResponse implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the reason property value. The reason property
+     * Sets the reason property value. Reason for the call budget.
      * @param value Value to set for the reason property.
      */
     public void setReason(@jakarta.annotation.Nullable final String value) {
         this.reason = value;
     }
     /**
-     * Sets the resetsAt property value. The resetsAt property
+     * Sets the resetsAt property value. Timestamp for resets on the call budget.
      * @param value Value to set for the resetsAt property.
      */
     public void setResetsAt(@jakarta.annotation.Nullable final OffsetDateTime value) {

@@ -17,7 +17,7 @@ public class OrganizationInvitationTokenRequest implements AdditionalDataHolder,
      */
     private Map<String, Object> additionalData;
     /**
-     * The token property
+     * Token.
      */
     private String token;
     /**
@@ -55,7 +55,7 @@ public class OrganizationInvitationTokenRequest implements AdditionalDataHolder,
         return deserializerMap;
     }
     /**
-     * Gets the token property value. The token property
+     * Gets the token property value. Token.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -79,7 +79,7 @@ public class OrganizationInvitationTokenRequest implements AdditionalDataHolder,
         this.additionalData = value;
     }
     /**
-     * Sets the token property value. The token property
+     * Sets the token property value. Token.
      * @param value Value to set for the token property.
      */
     public void setToken(@jakarta.annotation.Nullable final String value) {

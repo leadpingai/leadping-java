@@ -18,11 +18,11 @@ public class AppointmentInterval implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The endAt property
+     * Timestamp for end on the appointment interval.
      */
     private OffsetDateTime endAt;
     /**
-     * The startAt property
+     * Timestamp for start on the appointment interval.
      */
     private OffsetDateTime startAt;
     /**
@@ -50,7 +50,7 @@ public class AppointmentInterval implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the endAt property value. The endAt property
+     * Gets the endAt property value. Timestamp for end on the appointment interval.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -69,7 +69,7 @@ public class AppointmentInterval implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the startAt property value. The startAt property
+     * Gets the startAt property value. Timestamp for start on the appointment interval.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -94,14 +94,14 @@ public class AppointmentInterval implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the endAt property value. The endAt property
+     * Sets the endAt property value. Timestamp for end on the appointment interval.
      * @param value Value to set for the endAt property.
      */
     public void setEndAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.endAt = value;
     }
     /**
-     * Sets the startAt property value. The startAt property
+     * Sets the startAt property value. Timestamp for start on the appointment interval.
      * @param value Value to set for the startAt property.
      */
     public void setStartAt(@jakarta.annotation.Nullable final OffsetDateTime value) {

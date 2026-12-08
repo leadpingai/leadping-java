@@ -15,7 +15,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class UserNotificationPreferences implements AdditionalDataHolder, Parsable {
     /**
-     * The accountSmsAlertsEnabled property
+     * Indicates account SMS alerts enabled for the user notification preferences.
      */
     private Boolean accountSmsAlertsEnabled;
     /**
@@ -203,7 +203,7 @@ public class UserNotificationPreferences implements AdditionalDataHolder, Parsab
         return new UserNotificationPreferences();
     }
     /**
-     * Gets the accountSmsAlertsEnabled property value. The accountSmsAlertsEnabled property
+     * Gets the accountSmsAlertsEnabled property value. Indicates account SMS alerts enabled for the user notification preferences.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -648,7 +648,7 @@ public class UserNotificationPreferences implements AdditionalDataHolder, Parsab
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
-     * Sets the accountSmsAlertsEnabled property value. The accountSmsAlertsEnabled property
+     * Sets the accountSmsAlertsEnabled property value. Indicates account SMS alerts enabled for the user notification preferences.
      * @param value Value to set for the accountSmsAlertsEnabled property.
      */
     public void setAccountSmsAlertsEnabled(@jakarta.annotation.Nullable final Boolean value) {

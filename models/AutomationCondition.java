@@ -29,7 +29,7 @@ public class AutomationCondition implements AdditionalDataHolder, Parsable {
      */
     private String operator;
     /**
-     * The priority property
+     * Priority.
      */
     private Integer priority;
     /**
@@ -104,7 +104,7 @@ public class AutomationCondition implements AdditionalDataHolder, Parsable {
         return this.operator;
     }
     /**
-     * Gets the priority property value. The priority property
+     * Gets the priority property value. Priority.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -170,7 +170,7 @@ public class AutomationCondition implements AdditionalDataHolder, Parsable {
         this.operator = value;
     }
     /**
-     * Sets the priority property value. The priority property
+     * Sets the priority property value. Priority.
      * @param value Value to set for the priority property.
      */
     public void setPriority(@jakarta.annotation.Nullable final Integer value) {

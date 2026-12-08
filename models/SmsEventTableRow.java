@@ -118,7 +118,7 @@ public class SmsEventTableRow implements AdditionalDataHolder, Parsable {
      */
     private IdNamePair lead;
     /**
-     * The leadAvatarUrl property
+     * Lead avatar URL.
      */
     private String leadAvatarUrl;
     /**
@@ -486,7 +486,7 @@ public class SmsEventTableRow implements AdditionalDataHolder, Parsable {
         return this.lead;
     }
     /**
-     * Gets the leadAvatarUrl property value. The leadAvatarUrl property
+     * Gets the leadAvatarUrl property value. Lead avatar URL.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -899,7 +899,7 @@ public class SmsEventTableRow implements AdditionalDataHolder, Parsable {
         this.lead = value;
     }
     /**
-     * Sets the leadAvatarUrl property value. The leadAvatarUrl property
+     * Sets the leadAvatarUrl property value. Lead avatar URL.
      * @param value Value to set for the leadAvatarUrl property.
      */
     public void setLeadAvatarUrl(@jakarta.annotation.Nullable final String value) {

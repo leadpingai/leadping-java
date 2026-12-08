@@ -21,15 +21,15 @@ public class AutomationPreviewRequest implements AdditionalDataHolder, Parsable 
      */
     private AutomationRequestSnapshot automation;
     /**
-     * The decisionActionId property
+     * Identifier of the decision action.
      */
     private String decisionActionId;
     /**
-     * The exampleReply property
+     * Example reply.
      */
     private String exampleReply;
     /**
-     * The previousMessage property
+     * Previous message.
      */
     private String previousMessage;
     /**
@@ -69,7 +69,7 @@ public class AutomationPreviewRequest implements AdditionalDataHolder, Parsable 
         return this.automation;
     }
     /**
-     * Gets the decisionActionId property value. The decisionActionId property
+     * Gets the decisionActionId property value. Identifier of the decision action.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -77,7 +77,7 @@ public class AutomationPreviewRequest implements AdditionalDataHolder, Parsable 
         return this.decisionActionId;
     }
     /**
-     * Gets the exampleReply property value. The exampleReply property
+     * Gets the exampleReply property value. Example reply.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -99,7 +99,7 @@ public class AutomationPreviewRequest implements AdditionalDataHolder, Parsable 
         return deserializerMap;
     }
     /**
-     * Gets the previousMessage property value. The previousMessage property
+     * Gets the previousMessage property value. Previous message.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -142,21 +142,21 @@ public class AutomationPreviewRequest implements AdditionalDataHolder, Parsable 
         this.automation = value;
     }
     /**
-     * Sets the decisionActionId property value. The decisionActionId property
+     * Sets the decisionActionId property value. Identifier of the decision action.
      * @param value Value to set for the decisionActionId property.
      */
     public void setDecisionActionId(@jakarta.annotation.Nullable final String value) {
         this.decisionActionId = value;
     }
     /**
-     * Sets the exampleReply property value. The exampleReply property
+     * Sets the exampleReply property value. Example reply.
      * @param value Value to set for the exampleReply property.
      */
     public void setExampleReply(@jakarta.annotation.Nullable final String value) {
         this.exampleReply = value;
     }
     /**
-     * Sets the previousMessage property value. The previousMessage property
+     * Sets the previousMessage property value. Previous message.
      * @param value Value to set for the previousMessage property.
      */
     public void setPreviousMessage(@jakarta.annotation.Nullable final String value) {

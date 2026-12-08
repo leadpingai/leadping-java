@@ -14,11 +14,11 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AppointmentActivity implements AdditionalDataHolder, Parsable {
     /**
-     * The actorId property
+     * Identifier of the actor.
      */
     private String actorId;
     /**
-     * The actorName property
+     * Actor name.
      */
     private String actorName;
     /**
@@ -26,39 +26,39 @@ public class AppointmentActivity implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The assignedToName property
+     * Assigned to name.
      */
     private String assignedToName;
     /**
-     * The at property
+     * Timestamp for on the appointment activity.
      */
     private OffsetDateTime at;
     /**
-     * The endAt property
+     * Timestamp for end on the appointment activity.
      */
     private OffsetDateTime endAt;
     /**
-     * The notes property
+     * Notes.
      */
     private String notes;
     /**
-     * The reminderAt property
+     * Timestamp for reminder on the appointment activity.
      */
     private OffsetDateTime reminderAt;
     /**
-     * The revision property
+     * Revision.
      */
     private Long revision;
     /**
-     * The startAt property
+     * Timestamp for start on the appointment activity.
      */
     private OffsetDateTime startAt;
     /**
-     * The title property
+     * Title for the appointment activity.
      */
     private String title;
     /**
-     * The type property
+     * Type for the appointment activity.
      */
     private String type;
     /**
@@ -78,7 +78,7 @@ public class AppointmentActivity implements AdditionalDataHolder, Parsable {
         return new AppointmentActivity();
     }
     /**
-     * Gets the actorId property value. The actorId property
+     * Gets the actorId property value. Identifier of the actor.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -86,7 +86,7 @@ public class AppointmentActivity implements AdditionalDataHolder, Parsable {
         return this.actorId;
     }
     /**
-     * Gets the actorName property value. The actorName property
+     * Gets the actorName property value. Actor name.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -102,7 +102,7 @@ public class AppointmentActivity implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the assignedToName property value. The assignedToName property
+     * Gets the assignedToName property value. Assigned to name.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -110,7 +110,7 @@ public class AppointmentActivity implements AdditionalDataHolder, Parsable {
         return this.assignedToName;
     }
     /**
-     * Gets the at property value. The at property
+     * Gets the at property value. Timestamp for on the appointment activity.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -118,7 +118,7 @@ public class AppointmentActivity implements AdditionalDataHolder, Parsable {
         return this.at;
     }
     /**
-     * Gets the endAt property value. The endAt property
+     * Gets the endAt property value. Timestamp for end on the appointment activity.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -146,7 +146,7 @@ public class AppointmentActivity implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the notes property value. The notes property
+     * Gets the notes property value. Notes.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -154,7 +154,7 @@ public class AppointmentActivity implements AdditionalDataHolder, Parsable {
         return this.notes;
     }
     /**
-     * Gets the reminderAt property value. The reminderAt property
+     * Gets the reminderAt property value. Timestamp for reminder on the appointment activity.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -162,7 +162,7 @@ public class AppointmentActivity implements AdditionalDataHolder, Parsable {
         return this.reminderAt;
     }
     /**
-     * Gets the revision property value. The revision property
+     * Gets the revision property value. Revision.
      * @return a {@link Long}
      */
     @jakarta.annotation.Nullable
@@ -170,7 +170,7 @@ public class AppointmentActivity implements AdditionalDataHolder, Parsable {
         return this.revision;
     }
     /**
-     * Gets the startAt property value. The startAt property
+     * Gets the startAt property value. Timestamp for start on the appointment activity.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -178,7 +178,7 @@ public class AppointmentActivity implements AdditionalDataHolder, Parsable {
         return this.startAt;
     }
     /**
-     * Gets the title property value. The title property
+     * Gets the title property value. Title for the appointment activity.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -186,7 +186,7 @@ public class AppointmentActivity implements AdditionalDataHolder, Parsable {
         return this.title;
     }
     /**
-     * Gets the type property value. The type property
+     * Gets the type property value. Type for the appointment activity.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -213,14 +213,14 @@ public class AppointmentActivity implements AdditionalDataHolder, Parsable {
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
-     * Sets the actorId property value. The actorId property
+     * Sets the actorId property value. Identifier of the actor.
      * @param value Value to set for the actorId property.
      */
     public void setActorId(@jakarta.annotation.Nullable final String value) {
         this.actorId = value;
     }
     /**
-     * Sets the actorName property value. The actorName property
+     * Sets the actorName property value. Actor name.
      * @param value Value to set for the actorName property.
      */
     public void setActorName(@jakarta.annotation.Nullable final String value) {
@@ -234,63 +234,63 @@ public class AppointmentActivity implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the assignedToName property value. The assignedToName property
+     * Sets the assignedToName property value. Assigned to name.
      * @param value Value to set for the assignedToName property.
      */
     public void setAssignedToName(@jakarta.annotation.Nullable final String value) {
         this.assignedToName = value;
     }
     /**
-     * Sets the at property value. The at property
+     * Sets the at property value. Timestamp for on the appointment activity.
      * @param value Value to set for the at property.
      */
     public void setAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.at = value;
     }
     /**
-     * Sets the endAt property value. The endAt property
+     * Sets the endAt property value. Timestamp for end on the appointment activity.
      * @param value Value to set for the endAt property.
      */
     public void setEndAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.endAt = value;
     }
     /**
-     * Sets the notes property value. The notes property
+     * Sets the notes property value. Notes.
      * @param value Value to set for the notes property.
      */
     public void setNotes(@jakarta.annotation.Nullable final String value) {
         this.notes = value;
     }
     /**
-     * Sets the reminderAt property value. The reminderAt property
+     * Sets the reminderAt property value. Timestamp for reminder on the appointment activity.
      * @param value Value to set for the reminderAt property.
      */
     public void setReminderAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.reminderAt = value;
     }
     /**
-     * Sets the revision property value. The revision property
+     * Sets the revision property value. Revision.
      * @param value Value to set for the revision property.
      */
     public void setRevision(@jakarta.annotation.Nullable final Long value) {
         this.revision = value;
     }
     /**
-     * Sets the startAt property value. The startAt property
+     * Sets the startAt property value. Timestamp for start on the appointment activity.
      * @param value Value to set for the startAt property.
      */
     public void setStartAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.startAt = value;
     }
     /**
-     * Sets the title property value. The title property
+     * Sets the title property value. Title for the appointment activity.
      * @param value Value to set for the title property.
      */
     public void setTitle(@jakarta.annotation.Nullable final String value) {
         this.title = value;
     }
     /**
-     * Sets the type property value. The type property
+     * Sets the type property value. Type for the appointment activity.
      * @param value Value to set for the type property.
      */
     public void setType(@jakarta.annotation.Nullable final String value) {

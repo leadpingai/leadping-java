@@ -30,7 +30,7 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      */
     private AutomationRunRecordAutomationLineage automationLineage;
     /**
-     * The awaitingSmsReply property
+     * Indicates awaiting SMS reply for the automation run record.
      */
     private Boolean awaitingSmsReply;
     /**
@@ -70,11 +70,11 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      */
     private Integer processingAttempts;
     /**
-     * The replyConversationId property
+     * Identifier of the reply conversation.
      */
     private String replyConversationId;
     /**
-     * The replyEventId property
+     * Identifier of the reply event.
      */
     private String replyEventId;
     /**
@@ -90,7 +90,7 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      */
     private String status;
     /**
-     * The stopOnReply property
+     * Indicates stop on reply for the automation run record.
      */
     private Boolean stopOnReply;
     /**
@@ -150,7 +150,7 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         return this.automationLineage;
     }
     /**
-     * Gets the awaitingSmsReply property value. The awaitingSmsReply property
+     * Gets the awaitingSmsReply property value. Indicates awaiting SMS reply for the automation run record.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -260,7 +260,7 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         return this.processingAttempts;
     }
     /**
-     * Gets the replyConversationId property value. The replyConversationId property
+     * Gets the replyConversationId property value. Identifier of the reply conversation.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -268,7 +268,7 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         return this.replyConversationId;
     }
     /**
-     * Gets the replyEventId property value. The replyEventId property
+     * Gets the replyEventId property value. Identifier of the reply event.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -300,7 +300,7 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         return this.status;
     }
     /**
-     * Gets the stopOnReply property value. The stopOnReply property
+     * Gets the stopOnReply property value. Indicates stop on reply for the automation run record.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -381,7 +381,7 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         this.automationLineage = value;
     }
     /**
-     * Sets the awaitingSmsReply property value. The awaitingSmsReply property
+     * Sets the awaitingSmsReply property value. Indicates awaiting SMS reply for the automation run record.
      * @param value Value to set for the awaitingSmsReply property.
      */
     public void setAwaitingSmsReply(@jakarta.annotation.Nullable final Boolean value) {
@@ -451,14 +451,14 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         this.processingAttempts = value;
     }
     /**
-     * Sets the replyConversationId property value. The replyConversationId property
+     * Sets the replyConversationId property value. Identifier of the reply conversation.
      * @param value Value to set for the replyConversationId property.
      */
     public void setReplyConversationId(@jakarta.annotation.Nullable final String value) {
         this.replyConversationId = value;
     }
     /**
-     * Sets the replyEventId property value. The replyEventId property
+     * Sets the replyEventId property value. Identifier of the reply event.
      * @param value Value to set for the replyEventId property.
      */
     public void setReplyEventId(@jakarta.annotation.Nullable final String value) {
@@ -486,7 +486,7 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         this.status = value;
     }
     /**
-     * Sets the stopOnReply property value. The stopOnReply property
+     * Sets the stopOnReply property value. Indicates stop on reply for the automation run record.
      * @param value Value to set for the stopOnReply property.
      */
     public void setStopOnReply(@jakarta.annotation.Nullable final Boolean value) {

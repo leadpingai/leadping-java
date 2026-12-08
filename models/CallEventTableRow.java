@@ -90,7 +90,7 @@ public class CallEventTableRow implements AdditionalDataHolder, Parsable {
      */
     private Boolean isDemo;
     /**
-     * The leadAvatarUrl property
+     * Lead avatar URL.
      */
     private String leadAvatarUrl;
     /**
@@ -360,7 +360,7 @@ public class CallEventTableRow implements AdditionalDataHolder, Parsable {
         return this.isDemo;
     }
     /**
-     * Gets the leadAvatarUrl property value. The leadAvatarUrl property
+     * Gets the leadAvatarUrl property value. Lead avatar URL.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -654,7 +654,7 @@ public class CallEventTableRow implements AdditionalDataHolder, Parsable {
         this.isDemo = value;
     }
     /**
-     * Sets the leadAvatarUrl property value. The leadAvatarUrl property
+     * Sets the leadAvatarUrl property value. Lead avatar URL.
      * @param value Value to set for the leadAvatarUrl property.
      */
     public void setLeadAvatarUrl(@jakarta.annotation.Nullable final String value) {

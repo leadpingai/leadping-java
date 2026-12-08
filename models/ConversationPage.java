@@ -17,7 +17,7 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The continuationToken property
+     * Continuation token.
      */
     private String continuationToken;
     /**
@@ -25,7 +25,7 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
      */
     private String eligibilityRefreshAfter;
     /**
-     * The items property
+     * Items.
      */
     private java.util.List<ConversationResponse> items;
     /**
@@ -37,7 +37,7 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
      */
     private java.util.List<String> needsReplyIds;
     /**
-     * The pageSize property
+     * Page size.
      */
     private Integer pageSize;
     /**
@@ -49,7 +49,7 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
      */
     private ConversationPageSelectedConversation selectedConversation;
     /**
-     * The totalCount property
+     * Total count.
      */
     private Integer totalCount;
     /**
@@ -77,7 +77,7 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the continuationToken property value. The continuationToken property
+     * Gets the continuationToken property value. Continuation token.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -111,7 +111,7 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the items property value. The items property
+     * Gets the items property value. Items.
      * @return a {@link java.util.List<ConversationResponse>}
      */
     @jakarta.annotation.Nullable
@@ -135,7 +135,7 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
         return this.needsReplyIds;
     }
     /**
-     * Gets the pageSize property value. The pageSize property
+     * Gets the pageSize property value. Page size.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -159,7 +159,7 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
         return this.selectedConversation;
     }
     /**
-     * Gets the totalCount property value. The totalCount property
+     * Gets the totalCount property value. Total count.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -191,7 +191,7 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the continuationToken property value. The continuationToken property
+     * Sets the continuationToken property value. Continuation token.
      * @param value Value to set for the continuationToken property.
      */
     public void setContinuationToken(@jakarta.annotation.Nullable final String value) {
@@ -205,7 +205,7 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
         this.eligibilityRefreshAfter = value;
     }
     /**
-     * Sets the items property value. The items property
+     * Sets the items property value. Items.
      * @param value Value to set for the items property.
      */
     public void setItems(@jakarta.annotation.Nullable final java.util.List<ConversationResponse> value) {
@@ -226,7 +226,7 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
         this.needsReplyIds = value;
     }
     /**
-     * Sets the pageSize property value. The pageSize property
+     * Sets the pageSize property value. Page size.
      * @param value Value to set for the pageSize property.
      */
     public void setPageSize(@jakarta.annotation.Nullable final Integer value) {
@@ -247,7 +247,7 @@ public class ConversationPage implements AdditionalDataHolder, Parsable {
         this.selectedConversation = value;
     }
     /**
-     * Sets the totalCount property value. The totalCount property
+     * Sets the totalCount property value. Total count.
      * @param value Value to set for the totalCount property.
      */
     public void setTotalCount(@jakarta.annotation.Nullable final Integer value) {

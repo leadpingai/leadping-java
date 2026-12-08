@@ -18,19 +18,19 @@ public class AutomationMetricsDay implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The date property
+     * Date.
      */
     private LocalDate date;
     /**
-     * The measuredRuns property
+     * Measured runs.
      */
     private Integer measuredRuns;
     /**
-     * The runs property
+     * Runs.
      */
     private Integer runs;
     /**
-     * The totalSeconds property
+     * Total seconds.
      */
     private Double totalSeconds;
     /**
@@ -58,7 +58,7 @@ public class AutomationMetricsDay implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the date property value. The date property
+     * Gets the date property value. Date.
      * @return a {@link LocalDate}
      */
     @jakarta.annotation.Nullable
@@ -79,7 +79,7 @@ public class AutomationMetricsDay implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the measuredRuns property value. The measuredRuns property
+     * Gets the measuredRuns property value. Measured runs.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -87,7 +87,7 @@ public class AutomationMetricsDay implements AdditionalDataHolder, Parsable {
         return this.measuredRuns;
     }
     /**
-     * Gets the runs property value. The runs property
+     * Gets the runs property value. Runs.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -95,7 +95,7 @@ public class AutomationMetricsDay implements AdditionalDataHolder, Parsable {
         return this.runs;
     }
     /**
-     * Gets the totalSeconds property value. The totalSeconds property
+     * Gets the totalSeconds property value. Total seconds.
      * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
@@ -122,28 +122,28 @@ public class AutomationMetricsDay implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the date property value. The date property
+     * Sets the date property value. Date.
      * @param value Value to set for the date property.
      */
     public void setDate(@jakarta.annotation.Nullable final LocalDate value) {
         this.date = value;
     }
     /**
-     * Sets the measuredRuns property value. The measuredRuns property
+     * Sets the measuredRuns property value. Measured runs.
      * @param value Value to set for the measuredRuns property.
      */
     public void setMeasuredRuns(@jakarta.annotation.Nullable final Integer value) {
         this.measuredRuns = value;
     }
     /**
-     * Sets the runs property value. The runs property
+     * Sets the runs property value. Runs.
      * @param value Value to set for the runs property.
      */
     public void setRuns(@jakarta.annotation.Nullable final Integer value) {
         this.runs = value;
     }
     /**
-     * Sets the totalSeconds property value. The totalSeconds property
+     * Sets the totalSeconds property value. Total seconds.
      * @param value Value to set for the totalSeconds property.
      */
     public void setTotalSeconds(@jakarta.annotation.Nullable final Double value) {

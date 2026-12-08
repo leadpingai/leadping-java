@@ -18,15 +18,15 @@ public class PossibleDuplicateLead implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The leadId property
+     * Identifier of the lead.
      */
     private String leadId;
     /**
-     * The receivedAt property
+     * When the possible duplicate lead was received.
      */
     private OffsetDateTime receivedAt;
     /**
-     * The sourceName property
+     * Source name.
      */
     private String sourceName;
     /**
@@ -66,7 +66,7 @@ public class PossibleDuplicateLead implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the leadId property value. The leadId property
+     * Gets the leadId property value. Identifier of the lead.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -74,7 +74,7 @@ public class PossibleDuplicateLead implements AdditionalDataHolder, Parsable {
         return this.leadId;
     }
     /**
-     * Gets the receivedAt property value. The receivedAt property
+     * Gets the receivedAt property value. When the possible duplicate lead was received.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -82,7 +82,7 @@ public class PossibleDuplicateLead implements AdditionalDataHolder, Parsable {
         return this.receivedAt;
     }
     /**
-     * Gets the sourceName property value. The sourceName property
+     * Gets the sourceName property value. Source name.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -108,21 +108,21 @@ public class PossibleDuplicateLead implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the leadId property value. The leadId property
+     * Sets the leadId property value. Identifier of the lead.
      * @param value Value to set for the leadId property.
      */
     public void setLeadId(@jakarta.annotation.Nullable final String value) {
         this.leadId = value;
     }
     /**
-     * Sets the receivedAt property value. The receivedAt property
+     * Sets the receivedAt property value. When the possible duplicate lead was received.
      * @param value Value to set for the receivedAt property.
      */
     public void setReceivedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.receivedAt = value;
     }
     /**
-     * Sets the sourceName property value. The sourceName property
+     * Sets the sourceName property value. Source name.
      * @param value Value to set for the sourceName property.
      */
     public void setSourceName(@jakarta.annotation.Nullable final String value) {

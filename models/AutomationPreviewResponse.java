@@ -29,7 +29,7 @@ public class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
      */
     private AutomationPreviewResponseSamplePayload samplePayload;
     /**
-     * The selectedConnectionId property
+     * Identifier of the selected connection.
      */
     private String selectedConnectionId;
     /**
@@ -109,7 +109,7 @@ public class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
         return this.samplePayload;
     }
     /**
-     * Gets the selectedConnectionId property value. The selectedConnectionId property
+     * Gets the selectedConnectionId property value. Identifier of the selected connection.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -184,7 +184,7 @@ public class AutomationPreviewResponse implements AdditionalDataHolder, Parsable
         this.samplePayload = value;
     }
     /**
-     * Sets the selectedConnectionId property value. The selectedConnectionId property
+     * Sets the selectedConnectionId property value. Identifier of the selected connection.
      * @param value Value to set for the selectedConnectionId property.
      */
     public void setSelectedConnectionId(@jakarta.annotation.Nullable final String value) {

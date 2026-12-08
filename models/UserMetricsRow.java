@@ -17,7 +17,7 @@ public class UserMetricsRow implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The name property
+     * Name for the lead metrics row.
      */
     private String name;
     /**
@@ -29,7 +29,7 @@ public class UserMetricsRow implements AdditionalDataHolder, Parsable {
      */
     private CommunicationPerformance performance;
     /**
-     * The userId property
+     * Identifier of the user.
      */
     private String userId;
     /**
@@ -70,7 +70,7 @@ public class UserMetricsRow implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the name property value. The name property
+     * Gets the name property value. Name for the lead metrics row.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -94,7 +94,7 @@ public class UserMetricsRow implements AdditionalDataHolder, Parsable {
         return this.performance;
     }
     /**
-     * Gets the userId property value. The userId property
+     * Gets the userId property value. Identifier of the user.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -121,7 +121,7 @@ public class UserMetricsRow implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the name property value. The name property
+     * Sets the name property value. Name for the lead metrics row.
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
@@ -142,7 +142,7 @@ public class UserMetricsRow implements AdditionalDataHolder, Parsable {
         this.performance = value;
     }
     /**
-     * Sets the userId property value. The userId property
+     * Sets the userId property value. Identifier of the user.
      * @param value Value to set for the userId property.
      */
     public void setUserId(@jakarta.annotation.Nullable final String value) {

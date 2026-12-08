@@ -17,15 +17,15 @@ public class MessageTemplateRequest implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The body property
+     * Body for the message template.
      */
     private String body;
     /**
-     * The enabled property
+     * Whether the message template is enabled.
      */
     private Boolean enabled;
     /**
-     * The name property
+     * Name for the message template.
      */
     private String name;
     /**
@@ -53,7 +53,7 @@ public class MessageTemplateRequest implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the body property value. The body property
+     * Gets the body property value. Body for the message template.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -61,7 +61,7 @@ public class MessageTemplateRequest implements AdditionalDataHolder, Parsable {
         return this.body;
     }
     /**
-     * Gets the enabled property value. The enabled property
+     * Gets the enabled property value. Whether the message template is enabled.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -81,7 +81,7 @@ public class MessageTemplateRequest implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the name property value. The name property
+     * Gets the name property value. Name for the message template.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -107,21 +107,21 @@ public class MessageTemplateRequest implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the body property value. The body property
+     * Sets the body property value. Body for the message template.
      * @param value Value to set for the body property.
      */
     public void setBody(@jakarta.annotation.Nullable final String value) {
         this.body = value;
     }
     /**
-     * Sets the enabled property value. The enabled property
+     * Sets the enabled property value. Whether the message template is enabled.
      * @param value Value to set for the enabled property.
      */
     public void setEnabled(@jakarta.annotation.Nullable final Boolean value) {
         this.enabled = value;
     }
     /**
-     * Sets the name property value. The name property
+     * Sets the name property value. Name for the message template.
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {

@@ -22,11 +22,11 @@ public class AutomationAudienceRequest implements AdditionalDataHolder, Parsable
      */
     private AutomationLeadAudience audience;
     /**
-     * The excludedLeadIds property
+     * Identifiers of the associated excluded lead records.
      */
     private java.util.List<String> excludedLeadIds;
     /**
-     * The requestId property
+     * Identifier of the request.
      */
     private UUID requestId;
     /**
@@ -62,7 +62,7 @@ public class AutomationAudienceRequest implements AdditionalDataHolder, Parsable
         return this.audience;
     }
     /**
-     * Gets the excludedLeadIds property value. The excludedLeadIds property
+     * Gets the excludedLeadIds property value. Identifiers of the associated excluded lead records.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -82,7 +82,7 @@ public class AutomationAudienceRequest implements AdditionalDataHolder, Parsable
         return deserializerMap;
     }
     /**
-     * Gets the requestId property value. The requestId property
+     * Gets the requestId property value. Identifier of the request.
      * @return a {@link UUID}
      */
     @jakarta.annotation.Nullable
@@ -115,14 +115,14 @@ public class AutomationAudienceRequest implements AdditionalDataHolder, Parsable
         this.audience = value;
     }
     /**
-     * Sets the excludedLeadIds property value. The excludedLeadIds property
+     * Sets the excludedLeadIds property value. Identifiers of the associated excluded lead records.
      * @param value Value to set for the excludedLeadIds property.
      */
     public void setExcludedLeadIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
         this.excludedLeadIds = value;
     }
     /**
-     * Sets the requestId property value. The requestId property
+     * Sets the requestId property value. Identifier of the request.
      * @param value Value to set for the requestId property.
      */
     public void setRequestId(@jakarta.annotation.Nullable final UUID value) {

@@ -18,23 +18,23 @@ public class AutomationLeadAudience implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The assignedToUserId property
+     * Identifier of the assigned to user.
      */
     private String assignedToUserId;
     /**
-     * The count property
+     * Count.
      */
     private Integer count;
     /**
-     * The includeDemo property
+     * Whether to include demo.
      */
     private Boolean includeDemo;
     /**
-     * The organizationId property
+     * Identifier of the organization.
      */
     private String organizationId;
     /**
-     * The selectedAt property
+     * Timestamp for selected on the automation lead audience.
      */
     private OffsetDateTime selectedAt;
     /**
@@ -62,7 +62,7 @@ public class AutomationLeadAudience implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the assignedToUserId property value. The assignedToUserId property
+     * Gets the assignedToUserId property value. Identifier of the assigned to user.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -70,7 +70,7 @@ public class AutomationLeadAudience implements AdditionalDataHolder, Parsable {
         return this.assignedToUserId;
     }
     /**
-     * Gets the count property value. The count property
+     * Gets the count property value. Count.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -92,7 +92,7 @@ public class AutomationLeadAudience implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the includeDemo property value. The includeDemo property
+     * Gets the includeDemo property value. Whether to include demo.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -100,7 +100,7 @@ public class AutomationLeadAudience implements AdditionalDataHolder, Parsable {
         return this.includeDemo;
     }
     /**
-     * Gets the organizationId property value. The organizationId property
+     * Gets the organizationId property value. Identifier of the organization.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -108,7 +108,7 @@ public class AutomationLeadAudience implements AdditionalDataHolder, Parsable {
         return this.organizationId;
     }
     /**
-     * Gets the selectedAt property value. The selectedAt property
+     * Gets the selectedAt property value. Timestamp for selected on the automation lead audience.
      * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
@@ -136,35 +136,35 @@ public class AutomationLeadAudience implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the assignedToUserId property value. The assignedToUserId property
+     * Sets the assignedToUserId property value. Identifier of the assigned to user.
      * @param value Value to set for the assignedToUserId property.
      */
     public void setAssignedToUserId(@jakarta.annotation.Nullable final String value) {
         this.assignedToUserId = value;
     }
     /**
-     * Sets the count property value. The count property
+     * Sets the count property value. Count.
      * @param value Value to set for the count property.
      */
     public void setCount(@jakarta.annotation.Nullable final Integer value) {
         this.count = value;
     }
     /**
-     * Sets the includeDemo property value. The includeDemo property
+     * Sets the includeDemo property value. Whether to include demo.
      * @param value Value to set for the includeDemo property.
      */
     public void setIncludeDemo(@jakarta.annotation.Nullable final Boolean value) {
         this.includeDemo = value;
     }
     /**
-     * Sets the organizationId property value. The organizationId property
+     * Sets the organizationId property value. Identifier of the organization.
      * @param value Value to set for the organizationId property.
      */
     public void setOrganizationId(@jakarta.annotation.Nullable final String value) {
         this.organizationId = value;
     }
     /**
-     * Sets the selectedAt property value. The selectedAt property
+     * Sets the selectedAt property value. Timestamp for selected on the automation lead audience.
      * @param value Value to set for the selectedAt property.
      */
     public void setSelectedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {

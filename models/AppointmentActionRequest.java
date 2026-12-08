@@ -17,7 +17,7 @@ public class AppointmentActionRequest implements AdditionalDataHolder, Parsable 
      */
     private Map<String, Object> additionalData;
     /**
-     * The expectedRevision property
+     * Revision the caller expects when applying this change.
      */
     private Long expectedRevision;
     /**
@@ -45,7 +45,7 @@ public class AppointmentActionRequest implements AdditionalDataHolder, Parsable 
         return this.additionalData;
     }
     /**
-     * Gets the expectedRevision property value. The expectedRevision property
+     * Gets the expectedRevision property value. Revision the caller expects when applying this change.
      * @return a {@link Long}
      */
     @jakarta.annotation.Nullable
@@ -79,7 +79,7 @@ public class AppointmentActionRequest implements AdditionalDataHolder, Parsable 
         this.additionalData = value;
     }
     /**
-     * Sets the expectedRevision property value. The expectedRevision property
+     * Sets the expectedRevision property value. Revision the caller expects when applying this change.
      * @param value Value to set for the expectedRevision property.
      */
     public void setExpectedRevision(@jakarta.annotation.Nullable final Long value) {
