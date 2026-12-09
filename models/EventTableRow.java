@@ -42,6 +42,10 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
      */
     private String automationRunId;
     /**
+     * Customer-visible reason a text step failed in the associated automation run.
+     */
+    private String automationTextFailure;
+    /**
      * Monetary amount billed for this Leadping communication or transaction.
      */
     private Double billableAmount;
@@ -322,6 +326,14 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
         return this.automationRunId;
     }
     /**
+     * Gets the automationTextFailure property value. Customer-visible reason a text step failed in the associated automation run.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getAutomationTextFailure() {
+        return this.automationTextFailure;
+    }
+    /**
      * Gets the billableAmount property value. Monetary amount billed for this Leadping communication or transaction.
      * @return a {@link Double}
      */
@@ -479,13 +491,14 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(58);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(59);
         deserializerMap.put("actorDisplayName", (n) -> { this.setActorDisplayName(n.getStringValue()); });
         deserializerMap.put("actorEmail", (n) -> { this.setActorEmail(n.getStringValue()); });
         deserializerMap.put("actorLeadId", (n) -> { this.setActorLeadId(n.getStringValue()); });
         deserializerMap.put("actorUserId", (n) -> { this.setActorUserId(n.getStringValue()); });
         deserializerMap.put("automationName", (n) -> { this.setAutomationName(n.getStringValue()); });
         deserializerMap.put("automationRunId", (n) -> { this.setAutomationRunId(n.getStringValue()); });
+        deserializerMap.put("automationTextFailure", (n) -> { this.setAutomationTextFailure(n.getStringValue()); });
         deserializerMap.put("billableAmount", (n) -> { this.setBillableAmount(n.getDoubleValue()); });
         deserializerMap.put("billingStatus", (n) -> { this.setBillingStatus(n.getStringValue()); });
         deserializerMap.put("blockedAt", (n) -> { this.setBlockedAt(n.getOffsetDateTimeValue()); });
@@ -816,6 +829,7 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("actorUserId", this.getActorUserId());
         writer.writeStringValue("automationName", this.getAutomationName());
         writer.writeStringValue("automationRunId", this.getAutomationRunId());
+        writer.writeStringValue("automationTextFailure", this.getAutomationTextFailure());
         writer.writeDoubleValue("billableAmount", this.getBillableAmount());
         writer.writeStringValue("billingStatus", this.getBillingStatus());
         writer.writeOffsetDateTimeValue("blockedAt", this.getBlockedAt());
@@ -918,6 +932,13 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
      */
     public void setAutomationRunId(@jakarta.annotation.Nullable final String value) {
         this.automationRunId = value;
+    }
+    /**
+     * Sets the automationTextFailure property value. Customer-visible reason a text step failed in the associated automation run.
+     * @param value Value to set for the automationTextFailure property.
+     */
+    public void setAutomationTextFailure(@jakarta.annotation.Nullable final String value) {
+        this.automationTextFailure = value;
     }
     /**
      * Sets the billableAmount property value. Monetary amount billed for this Leadping communication or transaction.

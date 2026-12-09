@@ -22,7 +22,7 @@ import java.util.Objects;
 public class LeadsRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the ai.leadping.openapi.automations.item.leads.item collection
-     * @param leadId The lead identifier.
+     * @param leadId Unique identifier of the item
      * @return a {@link WithLeadItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull
