@@ -43,6 +43,7 @@ public class DeclineRequestBuilder extends BaseRequestBuilder {
      * @throws ProblemDetails When receiving a 404 status code
      * @throws ProblemDetails When receiving a 409 status code
      * @throws ProblemDetails When receiving a 429 status code
+     * @throws ProblemDetails When receiving a 500 status code
      * @throws ProblemDetails When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
@@ -58,6 +59,7 @@ public class DeclineRequestBuilder extends BaseRequestBuilder {
      * @throws ProblemDetails When receiving a 404 status code
      * @throws ProblemDetails When receiving a 409 status code
      * @throws ProblemDetails When receiving a 429 status code
+     * @throws ProblemDetails When receiving a 500 status code
      * @throws ProblemDetails When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
@@ -69,6 +71,7 @@ public class DeclineRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("404", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("409", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
+        errorMapping.put("500", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("503", ProblemDetails::createFromDiscriminatorValue);
         return this.requestAdapter.send(requestInfo, errorMapping, OrganizationInvitationResponse::createFromDiscriminatorValue);
     }

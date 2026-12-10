@@ -47,6 +47,7 @@ public class DismissRequestBuilder extends BaseRequestBuilder {
      * @throws ProblemDetails When receiving a 409 status code
      * @throws ProblemDetails When receiving a 415 status code
      * @throws ProblemDetails When receiving a 429 status code
+     * @throws ProblemDetails When receiving a 500 status code
      */
     @jakarta.annotation.Nullable
     public AppointmentResponse post(@jakarta.annotation.Nonnull final AppointmentActionRequest body) {
@@ -64,6 +65,7 @@ public class DismissRequestBuilder extends BaseRequestBuilder {
      * @throws ProblemDetails When receiving a 409 status code
      * @throws ProblemDetails When receiving a 415 status code
      * @throws ProblemDetails When receiving a 429 status code
+     * @throws ProblemDetails When receiving a 500 status code
      */
     @jakarta.annotation.Nullable
     public AppointmentResponse post(@jakarta.annotation.Nonnull final AppointmentActionRequest body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
@@ -77,6 +79,7 @@ public class DismissRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("409", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("415", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
+        errorMapping.put("500", ProblemDetails::createFromDiscriminatorValue);
         return this.requestAdapter.send(requestInfo, errorMapping, AppointmentResponse::createFromDiscriminatorValue);
     }
     /**

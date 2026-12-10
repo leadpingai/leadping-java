@@ -4,6 +4,7 @@ import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
 import com.microsoft.kiota.serialization.SerializationWriter;
+import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -21,6 +22,10 @@ public class MessageTemplate implements AdditionalDataHolder, Parsable {
      */
     private String body;
     /**
+     * UTC time when this template was created.
+     */
+    private OffsetDateTime createdAt;
+    /**
      * Whether the message template is enabled.
      */
     private Boolean enabled;
@@ -32,6 +37,10 @@ public class MessageTemplate implements AdditionalDataHolder, Parsable {
      * Name for the message template.
      */
     private String name;
+    /**
+     * UTC time of the most recent change to the name, message, or enabled state.
+     */
+    private OffsetDateTime updatedAt;
     /**
      * Instantiates a new {@link MessageTemplate} and sets the default values.
      */
@@ -65,6 +74,14 @@ public class MessageTemplate implements AdditionalDataHolder, Parsable {
         return this.body;
     }
     /**
+     * Gets the createdAt property value. UTC time when this template was created.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getCreatedAt() {
+        return this.createdAt;
+    }
+    /**
      * Gets the enabled property value. Whether the message template is enabled.
      * @return a {@link Boolean}
      */
@@ -78,11 +95,13 @@ public class MessageTemplate implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
         deserializerMap.put("body", (n) -> { this.setBody(n.getStringValue()); });
+        deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("enabled", (n) -> { this.setEnabled(n.getBooleanValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
+        deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         return deserializerMap;
     }
     /**
@@ -102,15 +121,25 @@ public class MessageTemplate implements AdditionalDataHolder, Parsable {
         return this.name;
     }
     /**
+     * Gets the updatedAt property value. UTC time of the most recent change to the name, message, or enabled state.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getUpdatedAt() {
+        return this.updatedAt;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeStringValue("body", this.getBody());
+        writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeBooleanValue("enabled", this.getEnabled());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("name", this.getName());
+        writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -126,6 +155,13 @@ public class MessageTemplate implements AdditionalDataHolder, Parsable {
      */
     public void setBody(@jakarta.annotation.Nullable final String value) {
         this.body = value;
+    }
+    /**
+     * Sets the createdAt property value. UTC time when this template was created.
+     * @param value Value to set for the createdAt property.
+     */
+    public void setCreatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.createdAt = value;
     }
     /**
      * Sets the enabled property value. Whether the message template is enabled.
@@ -147,5 +183,12 @@ public class MessageTemplate implements AdditionalDataHolder, Parsable {
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
         this.name = value;
+    }
+    /**
+     * Sets the updatedAt property value. UTC time of the most recent change to the name, message, or enabled state.
+     * @param value Value to set for the updatedAt property.
+     */
+    public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.updatedAt = value;
     }
 }

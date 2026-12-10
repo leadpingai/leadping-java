@@ -8,6 +8,9 @@ import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+/**
+ * Schedules or clears a call retry for a conversation.
+ */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class CallRetryRequest implements AdditionalDataHolder, Parsable {
     /**

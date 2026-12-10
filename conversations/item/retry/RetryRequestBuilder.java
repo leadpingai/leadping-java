@@ -37,7 +37,7 @@ public class RetryRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Set the next manual call time for a Leadping conversation. The update applies only if the retry time still matches the one you last saw.
-     * @param body The request body
+     * @param body Schedules or clears a call retry for a conversation.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -45,6 +45,7 @@ public class RetryRequestBuilder extends BaseRequestBuilder {
      * @throws ProblemDetails When receiving a 409 status code
      * @throws ProblemDetails When receiving a 415 status code
      * @throws ProblemDetails When receiving a 429 status code
+     * @throws ProblemDetails When receiving a 500 status code
      */
     @jakarta.annotation.Nullable
     public Boolean post(@jakarta.annotation.Nonnull final CallRetryRequest body) {
@@ -52,7 +53,7 @@ public class RetryRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Set the next manual call time for a Leadping conversation. The update applies only if the retry time still matches the one you last saw.
-     * @param body The request body
+     * @param body Schedules or clears a call retry for a conversation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 400 status code
@@ -61,6 +62,7 @@ public class RetryRequestBuilder extends BaseRequestBuilder {
      * @throws ProblemDetails When receiving a 409 status code
      * @throws ProblemDetails When receiving a 415 status code
      * @throws ProblemDetails When receiving a 429 status code
+     * @throws ProblemDetails When receiving a 500 status code
      */
     @jakarta.annotation.Nullable
     public Boolean post(@jakarta.annotation.Nonnull final CallRetryRequest body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
@@ -73,11 +75,12 @@ public class RetryRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("409", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("415", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
+        errorMapping.put("500", ProblemDetails::createFromDiscriminatorValue);
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Boolean.class);
     }
     /**
      * Set the next manual call time for a Leadping conversation. The update applies only if the retry time still matches the one you last saw.
-     * @param body The request body
+     * @param body Schedules or clears a call retry for a conversation.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -86,7 +89,7 @@ public class RetryRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Set the next manual call time for a Leadping conversation. The update applies only if the retry time still matches the one you last saw.
-     * @param body The request body
+     * @param body Schedules or clears a call retry for a conversation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

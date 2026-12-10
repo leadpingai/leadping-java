@@ -1,6 +1,7 @@
 package ai.leadping.openapi.analytics.my;
 
 import ai.leadping.openapi.analytics.my.export.ExportRequestBuilder;
+import ai.leadping.openapi.analytics.my.messagetemplates.MessageTemplatesRequestBuilder;
 import ai.leadping.openapi.analytics.my.sources.SourcesRequestBuilder;
 import ai.leadping.openapi.models.CustomerAnalyticsResponse;
 import ai.leadping.openapi.models.ProblemDetails;
@@ -30,6 +31,14 @@ public class MyRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public ExportRequestBuilder export() {
         return new ExportRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The messageTemplates property
+     * @return a {@link MessageTemplatesRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public MessageTemplatesRequestBuilder messageTemplates() {
+        return new MessageTemplatesRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The sources property

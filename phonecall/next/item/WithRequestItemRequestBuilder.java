@@ -46,6 +46,7 @@ public class WithRequestItemRequestBuilder extends BaseRequestBuilder {
      * @throws ProblemDetails When receiving a 403 status code
      * @throws ProblemDetails When receiving a 415 status code
      * @throws ProblemDetails When receiving a 429 status code
+     * @throws ProblemDetails When receiving a 500 status code
      */
     @jakarta.annotation.Nullable
     public PhoneCallResponse post(@jakarta.annotation.Nonnull final RequestDataOptions body) {
@@ -61,6 +62,7 @@ public class WithRequestItemRequestBuilder extends BaseRequestBuilder {
      * @throws ProblemDetails When receiving a 403 status code
      * @throws ProblemDetails When receiving a 415 status code
      * @throws ProblemDetails When receiving a 429 status code
+     * @throws ProblemDetails When receiving a 500 status code
      */
     @jakarta.annotation.Nullable
     public PhoneCallResponse post(@jakarta.annotation.Nonnull final RequestDataOptions body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
@@ -72,6 +74,7 @@ public class WithRequestItemRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("403", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("415", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
+        errorMapping.put("500", ProblemDetails::createFromDiscriminatorValue);
         return this.requestAdapter.send(requestInfo, errorMapping, PhoneCallResponse::createFromDiscriminatorValue);
     }
     /**

@@ -7,6 +7,9 @@ import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+/**
+ * Supplies the name of the new, disabled copy of an automation.
+ */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class CloneAutomationRequest implements AdditionalDataHolder, Parsable {
     /**

@@ -34,6 +34,10 @@ public class SendSmsRequest implements AdditionalDataHolder, Parsable {
      */
     private java.util.List<String> mediaUrls;
     /**
+     * Last message template inserted into the outgoing draft.
+     */
+    private String messageTemplateId;
+    /**
      * Idempotency key used to prevent duplicate outbound delivery.
      */
     private String outboundIdempotencyKey;
@@ -107,11 +111,12 @@ public class SendSmsRequest implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(11);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
         deserializerMap.put("campaignId", (n) -> { this.setCampaignId(n.getStringValue()); });
         deserializerMap.put("conversationId", (n) -> { this.setConversationId(n.getStringValue()); });
         deserializerMap.put("fromPhoneNumberId", (n) -> { this.setFromPhoneNumberId(n.getStringValue()); });
         deserializerMap.put("mediaUrls", (n) -> { this.setMediaUrls(n.getCollectionOfPrimitiveValues(String.class)); });
+        deserializerMap.put("messageTemplateId", (n) -> { this.setMessageTemplateId(n.getStringValue()); });
         deserializerMap.put("outboundIdempotencyKey", (n) -> { this.setOutboundIdempotencyKey(n.getStringValue()); });
         deserializerMap.put("replyVersion", (n) -> { this.setReplyVersion(n.getLongValue()); });
         deserializerMap.put("scheduledFor", (n) -> { this.setScheduledFor(n.getOffsetDateTimeValue()); });
@@ -136,6 +141,14 @@ public class SendSmsRequest implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public java.util.List<String> getMediaUrls() {
         return this.mediaUrls;
+    }
+    /**
+     * Gets the messageTemplateId property value. Last message template inserted into the outgoing draft.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getMessageTemplateId() {
+        return this.messageTemplateId;
     }
     /**
      * Gets the outboundIdempotencyKey property value. Idempotency key used to prevent duplicate outbound delivery.
@@ -203,6 +216,7 @@ public class SendSmsRequest implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("conversationId", this.getConversationId());
         writer.writeStringValue("fromPhoneNumberId", this.getFromPhoneNumberId());
         writer.writeCollectionOfPrimitiveValues("mediaUrls", this.getMediaUrls());
+        writer.writeStringValue("messageTemplateId", this.getMessageTemplateId());
         writer.writeStringValue("outboundIdempotencyKey", this.getOutboundIdempotencyKey());
         writer.writeLongValue("replyVersion", this.getReplyVersion());
         writer.writeOffsetDateTimeValue("scheduledFor", this.getScheduledFor());
@@ -246,6 +260,13 @@ public class SendSmsRequest implements AdditionalDataHolder, Parsable {
      */
     public void setMediaUrls(@jakarta.annotation.Nullable final java.util.List<String> value) {
         this.mediaUrls = value;
+    }
+    /**
+     * Sets the messageTemplateId property value. Last message template inserted into the outgoing draft.
+     * @param value Value to set for the messageTemplateId property.
+     */
+    public void setMessageTemplateId(@jakarta.annotation.Nullable final String value) {
+        this.messageTemplateId = value;
     }
     /**
      * Sets the outboundIdempotencyKey property value. Idempotency key used to prevent duplicate outbound delivery.

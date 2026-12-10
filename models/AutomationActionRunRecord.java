@@ -46,6 +46,10 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
      */
     private String id;
     /**
+     * Organization message template used for this SMS.
+     */
+    private String messageTemplateId;
+    /**
      * UTC timestamp when Leadping will retry this automation action run record.
      */
     private OffsetDateTime nextRetryAt;
@@ -163,7 +167,7 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(17);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(18);
         deserializerMap.put("actionId", (n) -> { this.setActionId(n.getStringValue()); });
         deserializerMap.put("actionType", (n) -> { this.setActionType(n.getStringValue()); });
         deserializerMap.put("automationRunId", (n) -> { this.setAutomationRunId(n.getStringValue()); });
@@ -171,6 +175,7 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
         deserializerMap.put("failedAt", (n) -> { this.setFailedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("failureCode", (n) -> { this.setFailureCode(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
+        deserializerMap.put("messageTemplateId", (n) -> { this.setMessageTemplateId(n.getStringValue()); });
         deserializerMap.put("nextRetryAt", (n) -> { this.setNextRetryAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("order", (n) -> { this.setOrder(n.getIntegerValue()); });
         deserializerMap.put("processingAttempts", (n) -> { this.setProcessingAttempts(n.getIntegerValue()); });
@@ -190,6 +195,14 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
     @jakarta.annotation.Nullable
     public String getId() {
         return this.id;
+    }
+    /**
+     * Gets the messageTemplateId property value. Organization message template used for this SMS.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getMessageTemplateId() {
+        return this.messageTemplateId;
     }
     /**
      * Gets the nextRetryAt property value. UTC timestamp when Leadping will retry this automation action run record.
@@ -284,6 +297,7 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
         writer.writeOffsetDateTimeValue("failedAt", this.getFailedAt());
         writer.writeStringValue("failureCode", this.getFailureCode());
         writer.writeStringValue("id", this.getId());
+        writer.writeStringValue("messageTemplateId", this.getMessageTemplateId());
         writer.writeOffsetDateTimeValue("nextRetryAt", this.getNextRetryAt());
         writer.writeIntegerValue("order", this.getOrder());
         writer.writeIntegerValue("processingAttempts", this.getProcessingAttempts());
@@ -351,6 +365,13 @@ public class AutomationActionRunRecord implements AdditionalDataHolder, Parsable
      */
     public void setId(@jakarta.annotation.Nullable final String value) {
         this.id = value;
+    }
+    /**
+     * Sets the messageTemplateId property value. Organization message template used for this SMS.
+     * @param value Value to set for the messageTemplateId property.
+     */
+    public void setMessageTemplateId(@jakarta.annotation.Nullable final String value) {
+        this.messageTemplateId = value;
     }
     /**
      * Sets the nextRetryAt property value. UTC timestamp when Leadping will retry this automation action run record.

@@ -37,39 +37,51 @@ public class CloneRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/automations/{id}/clone", rawUrl);
     }
     /**
-     * The newly created, disabled copy of the automation.
-     * @param body The request body
+     * The Location header identifies the new workflow. Enable it separately when it is ready to run.
+     * @param body Supplies the name of the new, disabled copy of an automation.
      * @return a {@link AutomationResponse}
+     * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
+     * @throws ProblemDetails When receiving a 404 status code
+     * @throws ProblemDetails When receiving a 415 status code
      * @throws ProblemDetails When receiving a 429 status code
+     * @throws ProblemDetails When receiving a 500 status code
      */
     @jakarta.annotation.Nullable
     public AutomationResponse post(@jakarta.annotation.Nonnull final CloneAutomationRequest body) {
         return post(body, null);
     }
     /**
-     * The newly created, disabled copy of the automation.
-     * @param body The request body
+     * The Location header identifies the new workflow. Enable it separately when it is ready to run.
+     * @param body Supplies the name of the new, disabled copy of an automation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link AutomationResponse}
+     * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
+     * @throws ProblemDetails When receiving a 404 status code
+     * @throws ProblemDetails When receiving a 415 status code
      * @throws ProblemDetails When receiving a 429 status code
+     * @throws ProblemDetails When receiving a 500 status code
      */
     @jakarta.annotation.Nullable
     public AutomationResponse post(@jakarta.annotation.Nonnull final CloneAutomationRequest body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
         Objects.requireNonNull(body);
         final RequestInformation requestInfo = toPostRequestInformation(body, requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
+        errorMapping.put("400", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("401", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("403", ProblemDetails::createFromDiscriminatorValue);
+        errorMapping.put("404", ProblemDetails::createFromDiscriminatorValue);
+        errorMapping.put("415", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
+        errorMapping.put("500", ProblemDetails::createFromDiscriminatorValue);
         return this.requestAdapter.send(requestInfo, errorMapping, AutomationResponse::createFromDiscriminatorValue);
     }
     /**
-     * The newly created, disabled copy of the automation.
-     * @param body The request body
+     * The Location header identifies the new workflow. Enable it separately when it is ready to run.
+     * @param body Supplies the name of the new, disabled copy of an automation.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -77,8 +89,8 @@ public class CloneRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * The newly created, disabled copy of the automation.
-     * @param body The request body
+     * The Location header identifies the new workflow. Enable it separately when it is ready to run.
+     * @param body Supplies the name of the new, disabled copy of an automation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -87,7 +99,7 @@ public class CloneRequestBuilder extends BaseRequestBuilder {
         Objects.requireNonNull(body);
         final RequestInformation requestInfo = new RequestInformation(HttpMethod.POST, urlTemplate, pathParameters);
         requestInfo.configure(requestConfiguration, PostRequestConfiguration::new);
-        requestInfo.headers.tryAdd("Accept", "text/plain;q=0.9");
+        requestInfo.headers.tryAdd("Accept", "application/json");
         requestInfo.setContentFromParsable(requestAdapter, "application/json", body);
         return requestInfo;
     }

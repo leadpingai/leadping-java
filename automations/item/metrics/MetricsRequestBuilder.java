@@ -38,35 +38,44 @@ public class MetricsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/automations/{id}/metrics?end={end}&start={start}{&timeZoneId*}", rawUrl);
     }
     /**
-     * Daily execution metrics grouped by date in the requested time zone.
+     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
      * @return a {@link java.util.List<AutomationMetricsDay>}
+     * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
+     * @throws ProblemDetails When receiving a 404 status code
      * @throws ProblemDetails When receiving a 429 status code
+     * @throws ProblemDetails When receiving a 500 status code
      */
     @jakarta.annotation.Nullable
     public java.util.List<AutomationMetricsDay> get() {
         return get(null);
     }
     /**
-     * Daily execution metrics grouped by date in the requested time zone.
+     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link java.util.List<AutomationMetricsDay>}
+     * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
+     * @throws ProblemDetails When receiving a 404 status code
      * @throws ProblemDetails When receiving a 429 status code
+     * @throws ProblemDetails When receiving a 500 status code
      */
     @jakarta.annotation.Nullable
     public java.util.List<AutomationMetricsDay> get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = toGetRequestInformation(requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
+        errorMapping.put("400", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("401", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("403", ProblemDetails::createFromDiscriminatorValue);
+        errorMapping.put("404", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
+        errorMapping.put("500", ProblemDetails::createFromDiscriminatorValue);
         return this.requestAdapter.sendCollection(requestInfo, errorMapping, AutomationMetricsDay::createFromDiscriminatorValue);
     }
     /**
-     * Daily execution metrics grouped by date in the requested time zone.
+     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -74,7 +83,7 @@ public class MetricsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Daily execution metrics grouped by date in the requested time zone.
+     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -82,7 +91,7 @@ public class MetricsRequestBuilder extends BaseRequestBuilder {
     public RequestInformation toGetRequestInformation(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = new RequestInformation(HttpMethod.GET, urlTemplate, pathParameters);
         requestInfo.configure(requestConfiguration, GetRequestConfiguration::new, x -> x.queryParameters);
-        requestInfo.headers.tryAdd("Accept", "text/plain;q=0.9");
+        requestInfo.headers.tryAdd("Accept", "application/json");
         return requestInfo;
     }
     /**
@@ -96,14 +105,23 @@ public class MetricsRequestBuilder extends BaseRequestBuilder {
         return new MetricsRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Daily execution metrics grouped by date in the requested time zone.
+     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {
+        /**
+         * The last local reporting date.
+         */
         @jakarta.annotation.Nullable
         public LocalDate end;
+        /**
+         * The first local reporting date.
+         */
         @jakarta.annotation.Nullable
         public LocalDate start;
+        /**
+         * The time zone used to group runs into calendar days.
+         */
         @jakarta.annotation.Nullable
         public String timeZoneId;
         /**
