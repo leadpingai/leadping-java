@@ -1,7 +1,7 @@
 package ai.leadping.openapi.automations.item.leads;
 
 import ai.leadping.openapi.automations.item.leads.item.WithLeadItemRequestBuilder;
-import ai.leadping.openapi.models.IdNamePair;
+import ai.leadping.openapi.models.AutomationEnrolledLead;
 import ai.leadping.openapi.models.ProblemDetails;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.BaseRequestConfiguration;
@@ -83,8 +83,8 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Boolean.class);
     }
     /**
-     * Each entry identifies a lead by ID and display name.
-     * @return a {@link java.util.List<IdNamePair>}
+     * Each entry includes the lead ID, display name, current lead status, phone number, and email address.
+     * @return a {@link java.util.List<AutomationEnrolledLead>}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
      * @throws ProblemDetails When receiving a 404 status code
@@ -92,13 +92,13 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
      * @throws ProblemDetails When receiving a 500 status code
      */
     @jakarta.annotation.Nullable
-    public java.util.List<IdNamePair> get() {
+    public java.util.List<AutomationEnrolledLead> get() {
         return get(null);
     }
     /**
-     * Each entry identifies a lead by ID and display name.
+     * Each entry includes the lead ID, display name, current lead status, phone number, and email address.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link java.util.List<IdNamePair>}
+     * @return a {@link java.util.List<AutomationEnrolledLead>}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
      * @throws ProblemDetails When receiving a 404 status code
@@ -106,7 +106,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
      * @throws ProblemDetails When receiving a 500 status code
      */
     @jakarta.annotation.Nullable
-    public java.util.List<IdNamePair> get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
+    public java.util.List<AutomationEnrolledLead> get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = toGetRequestInformation(requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
         errorMapping.put("401", ProblemDetails::createFromDiscriminatorValue);
@@ -114,7 +114,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("404", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("500", ProblemDetails::createFromDiscriminatorValue);
-        return this.requestAdapter.sendCollection(requestInfo, errorMapping, IdNamePair::createFromDiscriminatorValue);
+        return this.requestAdapter.sendCollection(requestInfo, errorMapping, AutomationEnrolledLead::createFromDiscriminatorValue);
     }
     /**
      * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
@@ -137,7 +137,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Each entry identifies a lead by ID and display name.
+     * Each entry includes the lead ID, display name, current lead status, phone number, and email address.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -145,7 +145,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Each entry identifies a lead by ID and display name.
+     * Each entry includes the lead ID, display name, current lead status, phone number, and email address.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

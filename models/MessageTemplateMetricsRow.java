@@ -17,6 +17,10 @@ public class MessageTemplateMetricsRow implements AdditionalDataHolder, Parsable
      */
     private Map<String, Object> additionalData;
     /**
+     * Median minutes from an accepted send to its first attributed reply, or null for no replies.
+     */
+    private Double medianReplyMinutes;
+    /**
      * The current template name or its recorded name for a deleted template.
      */
     private String name;
@@ -62,12 +66,21 @@ public class MessageTemplateMetricsRow implements AdditionalDataHolder, Parsable
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        deserializerMap.put("medianReplyMinutes", (n) -> { this.setMedianReplyMinutes(n.getDoubleValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("replied", (n) -> { this.setReplied(n.getIntegerValue()); });
         deserializerMap.put("sent", (n) -> { this.setSent(n.getIntegerValue()); });
         deserializerMap.put("templateId", (n) -> { this.setTemplateId(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the medianReplyMinutes property value. Median minutes from an accepted send to its first attributed reply, or null for no replies.
+     * @return a {@link Double}
+     */
+    @jakarta.annotation.Nullable
+    public Double getMedianReplyMinutes() {
+        return this.medianReplyMinutes;
     }
     /**
      * Gets the name property value. The current template name or its recorded name for a deleted template.
@@ -107,6 +120,7 @@ public class MessageTemplateMetricsRow implements AdditionalDataHolder, Parsable
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeDoubleValue("medianReplyMinutes", this.getMedianReplyMinutes());
         writer.writeStringValue("name", this.getName());
         writer.writeIntegerValue("replied", this.getReplied());
         writer.writeIntegerValue("sent", this.getSent());
@@ -119,6 +133,13 @@ public class MessageTemplateMetricsRow implements AdditionalDataHolder, Parsable
      */
     public void setAdditionalData(@jakarta.annotation.Nullable final Map<String, Object> value) {
         this.additionalData = value;
+    }
+    /**
+     * Sets the medianReplyMinutes property value. Median minutes from an accepted send to its first attributed reply, or null for no replies.
+     * @param value Value to set for the medianReplyMinutes property.
+     */
+    public void setMedianReplyMinutes(@jakarta.annotation.Nullable final Double value) {
+        this.medianReplyMinutes = value;
     }
     /**
      * Sets the name property value. The current template name or its recorded name for a deleted template.
