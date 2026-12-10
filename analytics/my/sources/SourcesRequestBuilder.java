@@ -12,7 +12,7 @@ import java.util.Objects;
 public class SourcesRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the ai.leadping.openapi.analytics.my.sources.item collection
-     * @param sourceId Unique identifier of the item
+     * @param sourceId The lead source to report on.
      * @return a {@link WithSourceItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

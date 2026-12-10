@@ -35,7 +35,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/sms/organizations/{organizationId}/scheduled/cancel", rawUrl);
     }
     /**
-     * Cancel all scheduled
+     * Returns the number of scheduled messages cancelled for the specified organization.
      * @return a {@link Integer}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -46,7 +46,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * Cancel all scheduled
+     * Returns the number of scheduled messages cancelled for the specified organization.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Integer}
      * @throws ProblemDetails When receiving a 401 status code
@@ -63,7 +63,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Integer.class);
     }
     /**
-     * Cancel all scheduled
+     * Returns the number of scheduled messages cancelled for the specified organization.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -71,7 +71,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * Cancel all scheduled
+     * Returns the number of scheduled messages cancelled for the specified organization.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

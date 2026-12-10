@@ -44,7 +44,7 @@ public class WithLeadItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/automations/{id}/leads/{leadId}", rawUrl);
     }
     /**
-     * Removes a selected lead from this automation.
+     * Cancels this lead&apos;s open runs for the selected automation.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -55,7 +55,7 @@ public class WithLeadItemRequestBuilder extends BaseRequestBuilder {
         return delete(null);
     }
     /**
-     * Removes a selected lead from this automation.
+     * Cancels this lead&apos;s open runs for the selected automation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 401 status code
@@ -72,7 +72,7 @@ public class WithLeadItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Boolean.class);
     }
     /**
-     * Removes a selected lead from this automation.
+     * Cancels this lead&apos;s open runs for the selected automation.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -80,7 +80,7 @@ public class WithLeadItemRequestBuilder extends BaseRequestBuilder {
         return toDeleteRequestInformation(null);
     }
     /**
-     * Removes a selected lead from this automation.
+     * Cancels this lead&apos;s open runs for the selected automation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

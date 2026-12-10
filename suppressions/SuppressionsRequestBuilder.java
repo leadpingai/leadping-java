@@ -2,7 +2,7 @@ package ai.leadping.openapi.suppressions;
 
 import ai.leadping.openapi.models.ProblemDetails;
 import ai.leadping.openapi.models.SuppressionEntryRequest;
-import ai.leadping.openapi.models.SuppressionEntryResponse;
+import ai.leadping.openapi.models.SuppressionUpsertResponse;
 import ai.leadping.openapi.suppressions.admin.AdminRequestBuilder;
 import ai.leadping.openapi.suppressions.all.AllRequestBuilder;
 import ai.leadping.openapi.suppressions.check.CheckRequestBuilder;
@@ -86,9 +86,9 @@ public class SuppressionsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/suppressions", rawUrl);
     }
     /**
-     * The result reflects the effective compliance state after normalization, organization scoping, and suppression-history checks.
+     * Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
      * @param body Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.
-     * @return a {@link SuppressionEntryResponse}
+     * @return a {@link SuppressionUpsertResponse}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -98,14 +98,14 @@ public class SuppressionsRequestBuilder extends BaseRequestBuilder {
      * @throws ProblemDetails When receiving a 500 status code
      */
     @jakarta.annotation.Nullable
-    public SuppressionEntryResponse post(@jakarta.annotation.Nonnull final SuppressionEntryRequest body) {
+    public SuppressionUpsertResponse post(@jakarta.annotation.Nonnull final SuppressionEntryRequest body) {
         return post(body, null);
     }
     /**
-     * The result reflects the effective compliance state after normalization, organization scoping, and suppression-history checks.
+     * Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
      * @param body Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link SuppressionEntryResponse}
+     * @return a {@link SuppressionUpsertResponse}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -115,7 +115,7 @@ public class SuppressionsRequestBuilder extends BaseRequestBuilder {
      * @throws ProblemDetails When receiving a 500 status code
      */
     @jakarta.annotation.Nullable
-    public SuppressionEntryResponse post(@jakarta.annotation.Nonnull final SuppressionEntryRequest body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
+    public SuppressionUpsertResponse post(@jakarta.annotation.Nonnull final SuppressionEntryRequest body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
         Objects.requireNonNull(body);
         final RequestInformation requestInfo = toPostRequestInformation(body, requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
@@ -126,10 +126,10 @@ public class SuppressionsRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("415", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("500", ProblemDetails::createFromDiscriminatorValue);
-        return this.requestAdapter.send(requestInfo, errorMapping, SuppressionEntryResponse::createFromDiscriminatorValue);
+        return this.requestAdapter.send(requestInfo, errorMapping, SuppressionUpsertResponse::createFromDiscriminatorValue);
     }
     /**
-     * The result reflects the effective compliance state after normalization, organization scoping, and suppression-history checks.
+     * Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
      * @param body Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.
      * @return a {@link RequestInformation}
      */
@@ -138,7 +138,7 @@ public class SuppressionsRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * The result reflects the effective compliance state after normalization, organization scoping, and suppression-history checks.
+     * Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
      * @param body Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

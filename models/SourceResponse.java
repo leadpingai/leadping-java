@@ -94,6 +94,10 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
      */
     private OffsetDateTime lastLeadReceivedAt;
     /**
+     * Destination market for new submissions when attached.
+     */
+    private String marketId;
+    /**
      * UTC timestamp when the resource was last modified, or null when it has not been updated.
      */
     private OffsetDateTime modifiedAt;
@@ -275,7 +279,7 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(27);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(28);
         deserializerMap.put("apiKeyPreview", (n) -> { this.setApiKeyPreview(n.getStringValue()); });
         deserializerMap.put("apiKeyRotatedAt", (n) -> { this.setApiKeyRotatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("automaticConsentValidation", (n) -> { this.setAutomaticConsentValidation(n.getBooleanValue()); });
@@ -295,6 +299,7 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("isDemo", (n) -> { this.setIsDemo(n.getBooleanValue()); });
         deserializerMap.put("lastLeadReceivedAt", (n) -> { this.setLastLeadReceivedAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("marketId", (n) -> { this.setMarketId(n.getStringValue()); });
         deserializerMap.put("modifiedAt", (n) -> { this.setModifiedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("modifiedByUser", (n) -> { this.setModifiedByUser(n.getObjectValue(SourceResponseModifiedByUser::createFromDiscriminatorValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
@@ -336,6 +341,14 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public OffsetDateTime getLastLeadReceivedAt() {
         return this.lastLeadReceivedAt;
+    }
+    /**
+     * Gets the marketId property value. Destination market for new submissions when attached.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getMarketId() {
+        return this.marketId;
     }
     /**
      * Gets the modifiedAt property value. UTC timestamp when the resource was last modified, or null when it has not been updated.
@@ -426,6 +439,7 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("id", this.getId());
         writer.writeBooleanValue("isDemo", this.getIsDemo());
         writer.writeOffsetDateTimeValue("lastLeadReceivedAt", this.getLastLeadReceivedAt());
+        writer.writeStringValue("marketId", this.getMarketId());
         writer.writeOffsetDateTimeValue("modifiedAt", this.getModifiedAt());
         writer.writeObjectValue("modifiedByUser", this.getModifiedByUser());
         writer.writeStringValue("name", this.getName());
@@ -575,6 +589,13 @@ public class SourceResponse implements AdditionalDataHolder, Parsable {
      */
     public void setLastLeadReceivedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.lastLeadReceivedAt = value;
+    }
+    /**
+     * Sets the marketId property value. Destination market for new submissions when attached.
+     * @param value Value to set for the marketId property.
+     */
+    public void setMarketId(@jakarta.annotation.Nullable final String value) {
+        this.marketId = value;
     }
     /**
      * Sets the modifiedAt property value. UTC timestamp when the resource was last modified, or null when it has not been updated.

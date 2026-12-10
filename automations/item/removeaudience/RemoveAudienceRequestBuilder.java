@@ -36,7 +36,7 @@ public class RemoveAudienceRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/automations/{id}/remove-audience", rawUrl);
     }
     /**
-     * Queues removal of a selected audience from this automation.
+     * Returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
      * @param body Runs an automation for a server-resolved audience, omitting leads the user unchecked.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 401 status code
@@ -48,7 +48,7 @@ public class RemoveAudienceRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Queues removal of a selected audience from this automation.
+     * Returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
      * @param body Runs an automation for a server-resolved audience, omitting leads the user unchecked.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Boolean}
@@ -67,7 +67,7 @@ public class RemoveAudienceRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Boolean.class);
     }
     /**
-     * Queues removal of a selected audience from this automation.
+     * Returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
      * @param body Runs an automation for a server-resolved audience, omitting leads the user unchecked.
      * @return a {@link RequestInformation}
      */
@@ -76,7 +76,7 @@ public class RemoveAudienceRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Queues removal of a selected audience from this automation.
+     * Returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
      * @param body Runs an automation for a server-resolved audience, omitting leads the user unchecked.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

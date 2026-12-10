@@ -38,7 +38,7 @@ public class WithSourceItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/analytics/my/sources/{sourceId}{?endAt*,startAt*}", rawUrl);
     }
     /**
-     * Get dashboard metrics for one source in the current organization.
+     * Returns the organization&apos;s dashboard metrics filtered to the selected lead source and date range.
      * @return a {@link MetricsDashboardResponse}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -49,7 +49,7 @@ public class WithSourceItemRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Get dashboard metrics for one source in the current organization.
+     * Returns the organization&apos;s dashboard metrics filtered to the selected lead source and date range.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link MetricsDashboardResponse}
      * @throws ProblemDetails When receiving a 401 status code
@@ -66,7 +66,7 @@ public class WithSourceItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, MetricsDashboardResponse::createFromDiscriminatorValue);
     }
     /**
-     * Get dashboard metrics for one source in the current organization.
+     * Returns the organization&apos;s dashboard metrics filtered to the selected lead source and date range.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -74,7 +74,7 @@ public class WithSourceItemRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Get dashboard metrics for one source in the current organization.
+     * Returns the organization&apos;s dashboard metrics filtered to the selected lead source and date range.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -96,12 +96,18 @@ public class WithSourceItemRequestBuilder extends BaseRequestBuilder {
         return new WithSourceItemRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Get dashboard metrics for one source in the current organization.
+     * Returns the organization&apos;s dashboard metrics filtered to the selected lead source and date range.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {
+        /**
+         * Optional end of the reporting period.
+         */
         @jakarta.annotation.Nullable
         public OffsetDateTime endAt;
+        /**
+         * Optional start of the reporting period.
+         */
         @jakarta.annotation.Nullable
         public OffsetDateTime startAt;
         /**

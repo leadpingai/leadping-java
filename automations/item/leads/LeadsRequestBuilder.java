@@ -22,7 +22,7 @@ import java.util.Objects;
 public class LeadsRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the ai.leadping.openapi.automations.item.leads.item collection
-     * @param leadId Unique identifier of the item
+     * @param leadId The enrolled lead identifier.
      * @return a {@link WithLeadItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull
@@ -49,7 +49,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/automations/{id}/leads", rawUrl);
     }
     /**
-     * Removes all enrolled leads from this automation by cancelling their open runs.
+     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -61,7 +61,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return delete(null);
     }
     /**
-     * Removes all enrolled leads from this automation by cancelling their open runs.
+     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 401 status code
@@ -111,7 +111,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendCollection(requestInfo, errorMapping, IdNamePair::createFromDiscriminatorValue);
     }
     /**
-     * Removes all enrolled leads from this automation by cancelling their open runs.
+     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -119,7 +119,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return toDeleteRequestInformation(null);
     }
     /**
-     * Removes all enrolled leads from this automation by cancelling their open runs.
+     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

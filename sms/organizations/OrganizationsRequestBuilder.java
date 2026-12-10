@@ -12,7 +12,7 @@ import java.util.Objects;
 public class OrganizationsRequestBuilder extends BaseRequestBuilder {
     /**
      * Gets an item from the ai.leadping.openapi.sms.organizations.item collection
-     * @param organizationId Unique identifier of the item
+     * @param organizationId The organization whose scheduled messages should be cancelled.
      * @return a {@link WithOrganizationItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

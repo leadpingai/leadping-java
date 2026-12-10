@@ -36,7 +36,7 @@ public class InboxActionRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/conversations/{conversation%2Did}/inbox-action?action={action}&replyVersion={replyVersion}", rawUrl);
     }
     /**
-     * Assign an inbox action at the observed conversation reply version.
+     * Returns false if the conversation&apos;s reply version has changed since the caller read it.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -47,7 +47,7 @@ public class InboxActionRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * Assign an inbox action at the observed conversation reply version.
+     * Returns false if the conversation&apos;s reply version has changed since the caller read it.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 401 status code
@@ -64,7 +64,7 @@ public class InboxActionRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Boolean.class);
     }
     /**
-     * Assign an inbox action at the observed conversation reply version.
+     * Returns false if the conversation&apos;s reply version has changed since the caller read it.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -72,7 +72,7 @@ public class InboxActionRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * Assign an inbox action at the observed conversation reply version.
+     * Returns false if the conversation&apos;s reply version has changed since the caller read it.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -94,12 +94,18 @@ public class InboxActionRequestBuilder extends BaseRequestBuilder {
         return new InboxActionRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Assign an inbox action at the observed conversation reply version.
+     * Returns false if the conversation&apos;s reply version has changed since the caller read it.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class PostQueryParameters implements QueryParameters {
+        /**
+         * The inbox action to assign.
+         */
         @jakarta.annotation.Nullable
         public String action;
+        /**
+         * The reply version observed when the action was selected.
+         */
         @jakarta.annotation.Nullable
         public Long replyVersion;
         /**
