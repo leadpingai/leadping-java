@@ -14,6 +14,9 @@ public enum TransactionTableRowBillableUnit implements ValuedEnum {
     Mms_message("mms_message"),
     Email_message("email_message"),
     Voice_minute("voice_minute"),
+    Call_analysis("call_analysis"),
+    Call_recording_minute("call_recording_minute"),
+    Call_transcription_minute("call_transcription_minute"),
     Call_attempt("call_attempt"),
     Phone_number_month("phone_number_month"),
     Warmup_sms_segment("warmup_sms_segment"),
@@ -44,6 +47,9 @@ public enum TransactionTableRowBillableUnit implements ValuedEnum {
             case "mms_message": return Mms_message;
             case "email_message": return Email_message;
             case "voice_minute": return Voice_minute;
+            case "call_analysis": return Call_analysis;
+            case "call_recording_minute": return Call_recording_minute;
+            case "call_transcription_minute": return Call_transcription_minute;
             case "call_attempt": return Call_attempt;
             case "phone_number_month": return Phone_number_month;
             case "warmup_sms_segment": return Warmup_sms_segment;

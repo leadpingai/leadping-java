@@ -1,6 +1,7 @@
 package ai.leadping.openapi.organizations;
 
 import ai.leadping.openapi.organizations.apikeys.ApiKeysRequestBuilder;
+import ai.leadping.openapi.organizations.item.OrganizationsItemRequestBuilder;
 import ai.leadping.openapi.organizations.me.MeRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.RequestAdapter;
@@ -26,6 +27,18 @@ public class OrganizationsRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public MeRequestBuilder me() {
         return new MeRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * Gets an item from the ai.leadping.openapi.organizations.item collection
+     * @param id Unique identifier of the item
+     * @return a {@link OrganizationsItemRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public OrganizationsItemRequestBuilder byId(@jakarta.annotation.Nonnull final String id) {
+        Objects.requireNonNull(id);
+        final HashMap<String, Object> urlTplParams = new HashMap<String, Object>(this.pathParameters);
+        urlTplParams.put("id", id);
+        return new OrganizationsItemRequestBuilder(urlTplParams, requestAdapter);
     }
     /**
      * Instantiates a new {@link OrganizationsRequestBuilder} and sets the default values.

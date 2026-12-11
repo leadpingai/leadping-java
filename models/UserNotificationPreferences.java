@@ -139,6 +139,10 @@ public class UserNotificationPreferences implements AdditionalDataHolder, Parsab
      */
     private String quietHoursTimeZoneId;
     /**
+     * Show live captions by default when this user views a transcribed call.
+     */
+    private Boolean showLiveCaptions;
+    /**
      * Describes Leadping Consent certificate data used in Leadping API requests and responses.
      */
     private UserNotificationPreferencesSmsConsentCertificate smsConsentCertificate;
@@ -296,7 +300,7 @@ public class UserNotificationPreferences implements AdditionalDataHolder, Parsab
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(42);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(43);
         deserializerMap.put("accountSmsAlertsEnabled", (n) -> { this.setAccountSmsAlertsEnabled(n.getBooleanValue()); });
         deserializerMap.put("appointmentReminderEmailEnabled", (n) -> { this.setAppointmentReminderEmailEnabled(n.getBooleanValue()); });
         deserializerMap.put("appointmentReminderEnabled", (n) -> { this.setAppointmentReminderEnabled(n.getBooleanValue()); });
@@ -327,6 +331,7 @@ public class UserNotificationPreferences implements AdditionalDataHolder, Parsab
         deserializerMap.put("quietHoursQueueEnabled", (n) -> { this.setQuietHoursQueueEnabled(n.getBooleanValue()); });
         deserializerMap.put("quietHoursStart", (n) -> { this.setQuietHoursStart(n.getLocalTimeValue()); });
         deserializerMap.put("quietHoursTimeZoneId", (n) -> { this.setQuietHoursTimeZoneId(n.getStringValue()); });
+        deserializerMap.put("showLiveCaptions", (n) -> { this.setShowLiveCaptions(n.getBooleanValue()); });
         deserializerMap.put("smsConsentCertificate", (n) -> { this.setSmsConsentCertificate(n.getObjectValue(UserNotificationPreferencesSmsConsentCertificate::createFromDiscriminatorValue)); });
         deserializerMap.put("smsConsentOptedIn", (n) -> { this.setSmsConsentOptedIn(n.getBooleanValue()); });
         deserializerMap.put("smsConsentUpdatedAt", (n) -> { this.setSmsConsentUpdatedAt(n.getOffsetDateTimeValue()); });
@@ -502,6 +507,14 @@ public class UserNotificationPreferences implements AdditionalDataHolder, Parsab
         return this.quietHoursTimeZoneId;
     }
     /**
+     * Gets the showLiveCaptions property value. Show live captions by default when this user views a transcribed call.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getShowLiveCaptions() {
+        return this.showLiveCaptions;
+    }
+    /**
      * Gets the smsConsentCertificate property value. Describes Leadping Consent certificate data used in Leadping API requests and responses.
      * @return a {@link UserNotificationPreferencesSmsConsentCertificate}
      */
@@ -633,6 +646,7 @@ public class UserNotificationPreferences implements AdditionalDataHolder, Parsab
         writer.writeBooleanValue("quietHoursQueueEnabled", this.getQuietHoursQueueEnabled());
         writer.writeLocalTimeValue("quietHoursStart", this.getQuietHoursStart());
         writer.writeStringValue("quietHoursTimeZoneId", this.getQuietHoursTimeZoneId());
+        writer.writeBooleanValue("showLiveCaptions", this.getShowLiveCaptions());
         writer.writeObjectValue("smsConsentCertificate", this.getSmsConsentCertificate());
         writer.writeBooleanValue("smsConsentOptedIn", this.getSmsConsentOptedIn());
         writer.writeOffsetDateTimeValue("smsConsentUpdatedAt", this.getSmsConsentUpdatedAt());
@@ -863,6 +877,13 @@ public class UserNotificationPreferences implements AdditionalDataHolder, Parsab
      */
     public void setQuietHoursTimeZoneId(@jakarta.annotation.Nullable final String value) {
         this.quietHoursTimeZoneId = value;
+    }
+    /**
+     * Sets the showLiveCaptions property value. Show live captions by default when this user views a transcribed call.
+     * @param value Value to set for the showLiveCaptions property.
+     */
+    public void setShowLiveCaptions(@jakarta.annotation.Nullable final Boolean value) {
+        this.showLiveCaptions = value;
     }
     /**
      * Sets the smsConsentCertificate property value. Describes Leadping Consent certificate data used in Leadping API requests and responses.

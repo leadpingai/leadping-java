@@ -1,6 +1,7 @@
 package ai.leadping.openapi.sms.item;
 
 import ai.leadping.openapi.sms.item.cancel.CancelRequestBuilder;
+import ai.leadping.openapi.sms.item.rewrite.RewriteRequestBuilder;
 import com.microsoft.kiota.BaseRequestBuilder;
 import com.microsoft.kiota.RequestAdapter;
 import java.util.HashMap;
@@ -17,6 +18,14 @@ public class WithSmsEventItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public CancelRequestBuilder cancel() {
         return new CancelRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The rewrite property
+     * @return a {@link RewriteRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public RewriteRequestBuilder rewrite() {
+        return new RewriteRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * Instantiates a new {@link WithSmsEventItemRequestBuilder} and sets the default values.

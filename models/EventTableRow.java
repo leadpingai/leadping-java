@@ -58,6 +58,10 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
      */
     private OffsetDateTime blockedAt;
     /**
+     * Archived conversation audio available through the protected files endpoint.
+     */
+    private String callRecordingFileId;
+    /**
      * Messaging campaign identifier associated with this event timeline table row.
      */
     private String campaignId;
@@ -358,6 +362,14 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
         return this.blockedAt;
     }
     /**
+     * Gets the callRecordingFileId property value. Archived conversation audio available through the protected files endpoint.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getCallRecordingFileId() {
+        return this.callRecordingFileId;
+    }
+    /**
      * Gets the campaignId property value. Messaging campaign identifier associated with this event timeline table row.
      * @return a {@link String}
      */
@@ -491,7 +503,7 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(59);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(60);
         deserializerMap.put("actorDisplayName", (n) -> { this.setActorDisplayName(n.getStringValue()); });
         deserializerMap.put("actorEmail", (n) -> { this.setActorEmail(n.getStringValue()); });
         deserializerMap.put("actorLeadId", (n) -> { this.setActorLeadId(n.getStringValue()); });
@@ -502,6 +514,7 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
         deserializerMap.put("billableAmount", (n) -> { this.setBillableAmount(n.getDoubleValue()); });
         deserializerMap.put("billingStatus", (n) -> { this.setBillingStatus(n.getStringValue()); });
         deserializerMap.put("blockedAt", (n) -> { this.setBlockedAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("callRecordingFileId", (n) -> { this.setCallRecordingFileId(n.getStringValue()); });
         deserializerMap.put("campaignId", (n) -> { this.setCampaignId(n.getStringValue()); });
         deserializerMap.put("canceledAt", (n) -> { this.setCanceledAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("cancelReason", (n) -> { this.setCancelReason(n.getStringValue()); });
@@ -833,6 +846,7 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
         writer.writeDoubleValue("billableAmount", this.getBillableAmount());
         writer.writeStringValue("billingStatus", this.getBillingStatus());
         writer.writeOffsetDateTimeValue("blockedAt", this.getBlockedAt());
+        writer.writeStringValue("callRecordingFileId", this.getCallRecordingFileId());
         writer.writeStringValue("campaignId", this.getCampaignId());
         writer.writeOffsetDateTimeValue("canceledAt", this.getCanceledAt());
         writer.writeStringValue("cancelReason", this.getCancelReason());
@@ -960,6 +974,13 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
      */
     public void setBlockedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.blockedAt = value;
+    }
+    /**
+     * Sets the callRecordingFileId property value. Archived conversation audio available through the protected files endpoint.
+     * @param value Value to set for the callRecordingFileId property.
+     */
+    public void setCallRecordingFileId(@jakarta.annotation.Nullable final String value) {
+        this.callRecordingFileId = value;
     }
     /**
      * Sets the campaignId property value. Messaging campaign identifier associated with this event timeline table row.

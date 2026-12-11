@@ -42,9 +42,21 @@ public class CallEventTableRow implements AdditionalDataHolder, Parsable {
      */
     private String billingStatus;
     /**
+     * The callAnalysis property
+     */
+    private String callAnalysis;
+    /**
      * Caller ID phone number presented during the outbound call.
      */
     private String callerId;
+    /**
+     * The callRecordingFileId property
+     */
+    private String callRecordingFileId;
+    /**
+     * The callTranscriptionEnabled property
+     */
+    private Boolean callTranscriptionEnabled;
     /**
      * Ordered diagnostic entries recorded while Leadping processed this call.
      */
@@ -129,6 +141,18 @@ public class CallEventTableRow implements AdditionalDataHolder, Parsable {
      * Recipient phone number used for this communication.
      */
     private String toPhoneNumber;
+    /**
+     * The transcript property
+     */
+    private String transcript;
+    /**
+     * The transcriptTurns property
+     */
+    private java.util.List<CallTranscriptTurn> transcriptTurns;
+    /**
+     * The transcriptUnavailable property
+     */
+    private Boolean transcriptUnavailable;
     /**
      * User summary connected to this call event table row.
      */
@@ -222,12 +246,36 @@ public class CallEventTableRow implements AdditionalDataHolder, Parsable {
         return this.billingStatus;
     }
     /**
+     * Gets the callAnalysis property value. The callAnalysis property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getCallAnalysis() {
+        return this.callAnalysis;
+    }
+    /**
      * Gets the callerId property value. Caller ID phone number presented during the outbound call.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
     public String getCallerId() {
         return this.callerId;
+    }
+    /**
+     * Gets the callRecordingFileId property value. The callRecordingFileId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getCallRecordingFileId() {
+        return this.callRecordingFileId;
+    }
+    /**
+     * Gets the callTranscriptionEnabled property value. The callTranscriptionEnabled property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getCallTranscriptionEnabled() {
+        return this.callTranscriptionEnabled;
     }
     /**
      * Gets the consoleEntries property value. Ordered diagnostic entries recorded while Leadping processed this call.
@@ -291,14 +339,17 @@ public class CallEventTableRow implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(33);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(39);
         deserializerMap.put("actorDisplayName", (n) -> { this.setActorDisplayName(n.getStringValue()); });
         deserializerMap.put("actorUserId", (n) -> { this.setActorUserId(n.getStringValue()); });
         deserializerMap.put("answeredAt", (n) -> { this.setAnsweredAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("billableAmount", (n) -> { this.setBillableAmount(n.getDoubleValue()); });
         deserializerMap.put("billableSeconds", (n) -> { this.setBillableSeconds(n.getIntegerValue()); });
         deserializerMap.put("billingStatus", (n) -> { this.setBillingStatus(n.getStringValue()); });
+        deserializerMap.put("callAnalysis", (n) -> { this.setCallAnalysis(n.getStringValue()); });
         deserializerMap.put("callerId", (n) -> { this.setCallerId(n.getStringValue()); });
+        deserializerMap.put("callRecordingFileId", (n) -> { this.setCallRecordingFileId(n.getStringValue()); });
+        deserializerMap.put("callTranscriptionEnabled", (n) -> { this.setCallTranscriptionEnabled(n.getBooleanValue()); });
         deserializerMap.put("consoleEntries", (n) -> { this.setConsoleEntries(n.getCollectionOfObjectValues(CommunicationConsoleEntry::createFromDiscriminatorValue)); });
         deserializerMap.put("conversationId", (n) -> { this.setConversationId(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
@@ -320,6 +371,9 @@ public class CallEventTableRow implements AdditionalDataHolder, Parsable {
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(CallEventTableRowStatus::forValue)); });
         deserializerMap.put("statusReason", (n) -> { this.setStatusReason(n.getStringValue()); });
         deserializerMap.put("toPhoneNumber", (n) -> { this.setToPhoneNumber(n.getStringValue()); });
+        deserializerMap.put("transcript", (n) -> { this.setTranscript(n.getStringValue()); });
+        deserializerMap.put("transcriptTurns", (n) -> { this.setTranscriptTurns(n.getCollectionOfObjectValues(CallTranscriptTurn::createFromDiscriminatorValue)); });
+        deserializerMap.put("transcriptUnavailable", (n) -> { this.setTranscriptUnavailable(n.getBooleanValue()); });
         deserializerMap.put("user", (n) -> { this.setUser(n.getStringValue()); });
         deserializerMap.put("userEmail", (n) -> { this.setUserEmail(n.getStringValue()); });
         deserializerMap.put("userId", (n) -> { this.setUserId(n.getStringValue()); });
@@ -440,6 +494,30 @@ public class CallEventTableRow implements AdditionalDataHolder, Parsable {
         return this.toPhoneNumber;
     }
     /**
+     * Gets the transcript property value. The transcript property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getTranscript() {
+        return this.transcript;
+    }
+    /**
+     * Gets the transcriptTurns property value. The transcriptTurns property
+     * @return a {@link java.util.List<CallTranscriptTurn>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<CallTranscriptTurn> getTranscriptTurns() {
+        return this.transcriptTurns;
+    }
+    /**
+     * Gets the transcriptUnavailable property value. The transcriptUnavailable property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getTranscriptUnavailable() {
+        return this.transcriptUnavailable;
+    }
+    /**
      * Gets the user property value. User summary connected to this call event table row.
      * @return a {@link String}
      */
@@ -491,7 +569,10 @@ public class CallEventTableRow implements AdditionalDataHolder, Parsable {
         writer.writeDoubleValue("billableAmount", this.getBillableAmount());
         writer.writeIntegerValue("billableSeconds", this.getBillableSeconds());
         writer.writeStringValue("billingStatus", this.getBillingStatus());
+        writer.writeStringValue("callAnalysis", this.getCallAnalysis());
         writer.writeStringValue("callerId", this.getCallerId());
+        writer.writeStringValue("callRecordingFileId", this.getCallRecordingFileId());
+        writer.writeBooleanValue("callTranscriptionEnabled", this.getCallTranscriptionEnabled());
         writer.writeCollectionOfObjectValues("consoleEntries", this.getConsoleEntries());
         writer.writeStringValue("conversationId", this.getConversationId());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
@@ -513,6 +594,9 @@ public class CallEventTableRow implements AdditionalDataHolder, Parsable {
         writer.writeEnumValue("status", this.getStatus());
         writer.writeStringValue("statusReason", this.getStatusReason());
         writer.writeStringValue("toPhoneNumber", this.getToPhoneNumber());
+        writer.writeStringValue("transcript", this.getTranscript());
+        writer.writeCollectionOfObjectValues("transcriptTurns", this.getTranscriptTurns());
+        writer.writeBooleanValue("transcriptUnavailable", this.getTranscriptUnavailable());
         writer.writeStringValue("user", this.getUser());
         writer.writeStringValue("userEmail", this.getUserEmail());
         writer.writeStringValue("userId", this.getUserId());
@@ -570,11 +654,32 @@ public class CallEventTableRow implements AdditionalDataHolder, Parsable {
         this.billingStatus = value;
     }
     /**
+     * Sets the callAnalysis property value. The callAnalysis property
+     * @param value Value to set for the callAnalysis property.
+     */
+    public void setCallAnalysis(@jakarta.annotation.Nullable final String value) {
+        this.callAnalysis = value;
+    }
+    /**
      * Sets the callerId property value. Caller ID phone number presented during the outbound call.
      * @param value Value to set for the callerId property.
      */
     public void setCallerId(@jakarta.annotation.Nullable final String value) {
         this.callerId = value;
+    }
+    /**
+     * Sets the callRecordingFileId property value. The callRecordingFileId property
+     * @param value Value to set for the callRecordingFileId property.
+     */
+    public void setCallRecordingFileId(@jakarta.annotation.Nullable final String value) {
+        this.callRecordingFileId = value;
+    }
+    /**
+     * Sets the callTranscriptionEnabled property value. The callTranscriptionEnabled property
+     * @param value Value to set for the callTranscriptionEnabled property.
+     */
+    public void setCallTranscriptionEnabled(@jakarta.annotation.Nullable final Boolean value) {
+        this.callTranscriptionEnabled = value;
     }
     /**
      * Sets the consoleEntries property value. Ordered diagnostic entries recorded while Leadping processed this call.
@@ -722,6 +827,27 @@ public class CallEventTableRow implements AdditionalDataHolder, Parsable {
      */
     public void setToPhoneNumber(@jakarta.annotation.Nullable final String value) {
         this.toPhoneNumber = value;
+    }
+    /**
+     * Sets the transcript property value. The transcript property
+     * @param value Value to set for the transcript property.
+     */
+    public void setTranscript(@jakarta.annotation.Nullable final String value) {
+        this.transcript = value;
+    }
+    /**
+     * Sets the transcriptTurns property value. The transcriptTurns property
+     * @param value Value to set for the transcriptTurns property.
+     */
+    public void setTranscriptTurns(@jakarta.annotation.Nullable final java.util.List<CallTranscriptTurn> value) {
+        this.transcriptTurns = value;
+    }
+    /**
+     * Sets the transcriptUnavailable property value. The transcriptUnavailable property
+     * @param value Value to set for the transcriptUnavailable property.
+     */
+    public void setTranscriptUnavailable(@jakarta.annotation.Nullable final Boolean value) {
+        this.transcriptUnavailable = value;
     }
     /**
      * Sets the user property value. User summary connected to this call event table row.

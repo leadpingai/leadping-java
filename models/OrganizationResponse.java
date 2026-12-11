@@ -86,6 +86,10 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     private String calledLeadStatusId;
     /**
+     * Organization preferences for call processing.
+     */
+    private OrganizationCallingSettings callingSettings;
+    /**
      * Describes organization compliance policy data used in Leadping API requests and responses.
      */
     private OrganizationResponseCompliancePolicy compliancePolicy;
@@ -366,6 +370,14 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         return this.calledLeadStatusId;
     }
     /**
+     * Gets the callingSettings property value. Organization preferences for call processing.
+     * @return a {@link OrganizationCallingSettings}
+     */
+    @jakarta.annotation.Nullable
+    public OrganizationCallingSettings getCallingSettings() {
+        return this.callingSettings;
+    }
+    /**
      * Gets the compliancePolicy property value. Describes organization compliance policy data used in Leadping API requests and responses.
      * @return a {@link OrganizationResponseCompliancePolicy}
      */
@@ -443,7 +455,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(47);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(48);
         deserializerMap.put("accountBalance", (n) -> { this.setAccountBalance(n.getDoubleValue()); });
         deserializerMap.put("activation", (n) -> { this.setActivation(n.getObjectValue(OrganizationResponseActivation::createFromDiscriminatorValue)); });
         deserializerMap.put("address", (n) -> { this.setAddress(n.getObjectValue(OrganizationResponseAddress::createFromDiscriminatorValue)); });
@@ -461,6 +473,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("billingState", (n) -> { this.setBillingState(n.getObjectValue(OrganizationResponseBillingState::createFromDiscriminatorValue)); });
         deserializerMap.put("billingTaxId", (n) -> { this.setBillingTaxId(n.getStringValue()); });
         deserializerMap.put("calledLeadStatusId", (n) -> { this.setCalledLeadStatusId(n.getStringValue()); });
+        deserializerMap.put("callingSettings", (n) -> { this.setCallingSettings(n.getObjectValue(OrganizationCallingSettings::createFromDiscriminatorValue)); });
         deserializerMap.put("compliancePolicy", (n) -> { this.setCompliancePolicy(n.getObjectValue(OrganizationResponseCompliancePolicy::createFromDiscriminatorValue)); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
@@ -684,6 +697,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         writer.writeObjectValue("billingState", this.getBillingState());
         writer.writeStringValue("billingTaxId", this.getBillingTaxId());
         writer.writeStringValue("calledLeadStatusId", this.getCalledLeadStatusId());
+        writer.writeObjectValue("callingSettings", this.getCallingSettings());
         writer.writeObjectValue("compliancePolicy", this.getCompliancePolicy());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("description", this.getDescription());
@@ -841,6 +855,13 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     public void setCalledLeadStatusId(@jakarta.annotation.Nullable final String value) {
         this.calledLeadStatusId = value;
+    }
+    /**
+     * Sets the callingSettings property value. Organization preferences for call processing.
+     * @param value Value to set for the callingSettings property.
+     */
+    public void setCallingSettings(@jakarta.annotation.Nullable final OrganizationCallingSettings value) {
+        this.callingSettings = value;
     }
     /**
      * Sets the compliancePolicy property value. Describes organization compliance policy data used in Leadping API requests and responses.
