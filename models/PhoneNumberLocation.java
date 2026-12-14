@@ -54,7 +54,7 @@ public class PhoneNumberLocation implements AdditionalDataHolder, Parsable {
      */
     private String state;
     /**
-     * IANA or Windows time zone identifier used for local scheduling and reporting.
+     * IANA time zone identifier used for local scheduling and reporting.
      */
     private String timeZoneId;
     /**
@@ -178,7 +178,7 @@ public class PhoneNumberLocation implements AdditionalDataHolder, Parsable {
         return this.state;
     }
     /**
-     * Gets the timeZoneId property value. IANA or Windows time zone identifier used for local scheduling and reporting.
+     * Gets the timeZoneId property value. IANA time zone identifier used for local scheduling and reporting.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -283,7 +283,7 @@ public class PhoneNumberLocation implements AdditionalDataHolder, Parsable {
         this.state = value;
     }
     /**
-     * Sets the timeZoneId property value. IANA or Windows time zone identifier used for local scheduling and reporting.
+     * Sets the timeZoneId property value. IANA time zone identifier used for local scheduling and reporting.
      * @param value Value to set for the timeZoneId property.
      */
     public void setTimeZoneId(@jakarta.annotation.Nullable final String value) {

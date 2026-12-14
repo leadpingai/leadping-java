@@ -45,7 +45,7 @@ public class LeadContact implements AdditionalDataHolder, Parsable {
      */
     private LeadContactStreetAddress streetAddress;
     /**
-     * IANA or Windows time zone identifier used for local scheduling and reporting.
+     * IANA time zone identifier used for local scheduling and reporting.
      */
     private String timeZoneId;
     /**
@@ -146,7 +146,7 @@ public class LeadContact implements AdditionalDataHolder, Parsable {
         return this.streetAddress;
     }
     /**
-     * Gets the timeZoneId property value. IANA or Windows time zone identifier used for local scheduling and reporting.
+     * Gets the timeZoneId property value. IANA time zone identifier used for local scheduling and reporting.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -226,7 +226,7 @@ public class LeadContact implements AdditionalDataHolder, Parsable {
         this.streetAddress = value;
     }
     /**
-     * Sets the timeZoneId property value. IANA or Windows time zone identifier used for local scheduling and reporting.
+     * Sets the timeZoneId property value. IANA time zone identifier used for local scheduling and reporting.
      * @param value Value to set for the timeZoneId property.
      */
     public void setTimeZoneId(@jakarta.annotation.Nullable final String value) {

@@ -38,6 +38,10 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
      */
     private String automationName;
     /**
+     * Customer-visible outcome of the associated automation run.
+     */
+    private String automationOutcome;
+    /**
      * Automation run ID opened from this automation event.
      */
     private String automationRunId;
@@ -149,6 +153,10 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
      * Whether this record belongs to demo data.
      */
     private Boolean isDemo;
+    /**
+     * Whether another submission matched this existing lead.
+     */
+    private Boolean isDuplicateSubmission;
     /**
      * Lead ID associated with this timeline event.
      */
@@ -320,6 +328,14 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public String getAutomationName() {
         return this.automationName;
+    }
+    /**
+     * Gets the automationOutcome property value. Customer-visible outcome of the associated automation run.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getAutomationOutcome() {
+        return this.automationOutcome;
     }
     /**
      * Gets the automationRunId property value. Automation run ID opened from this automation event.
@@ -503,12 +519,13 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(60);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(62);
         deserializerMap.put("actorDisplayName", (n) -> { this.setActorDisplayName(n.getStringValue()); });
         deserializerMap.put("actorEmail", (n) -> { this.setActorEmail(n.getStringValue()); });
         deserializerMap.put("actorLeadId", (n) -> { this.setActorLeadId(n.getStringValue()); });
         deserializerMap.put("actorUserId", (n) -> { this.setActorUserId(n.getStringValue()); });
         deserializerMap.put("automationName", (n) -> { this.setAutomationName(n.getStringValue()); });
+        deserializerMap.put("automationOutcome", (n) -> { this.setAutomationOutcome(n.getStringValue()); });
         deserializerMap.put("automationRunId", (n) -> { this.setAutomationRunId(n.getStringValue()); });
         deserializerMap.put("automationTextFailure", (n) -> { this.setAutomationTextFailure(n.getStringValue()); });
         deserializerMap.put("billableAmount", (n) -> { this.setBillableAmount(n.getDoubleValue()); });
@@ -537,6 +554,7 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
         deserializerMap.put("isAutomated", (n) -> { this.setIsAutomated(n.getBooleanValue()); });
         deserializerMap.put("isBudgetDelayed", (n) -> { this.setIsBudgetDelayed(n.getBooleanValue()); });
         deserializerMap.put("isDemo", (n) -> { this.setIsDemo(n.getBooleanValue()); });
+        deserializerMap.put("isDuplicateSubmission", (n) -> { this.setIsDuplicateSubmission(n.getBooleanValue()); });
         deserializerMap.put("leadId", (n) -> { this.setLeadId(n.getStringValue()); });
         deserializerMap.put("media", (n) -> { this.setMedia(n.getCollectionOfObjectValues(MessageMediaAttachment::createFromDiscriminatorValue)); });
         deserializerMap.put("nextRetryAt", (n) -> { this.setNextRetryAt(n.getOffsetDateTimeValue()); });
@@ -613,6 +631,14 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public Boolean getIsDemo() {
         return this.isDemo;
+    }
+    /**
+     * Gets the isDuplicateSubmission property value. Whether another submission matched this existing lead.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getIsDuplicateSubmission() {
+        return this.isDuplicateSubmission;
     }
     /**
      * Gets the leadId property value. Lead ID associated with this timeline event.
@@ -841,6 +867,7 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("actorLeadId", this.getActorLeadId());
         writer.writeStringValue("actorUserId", this.getActorUserId());
         writer.writeStringValue("automationName", this.getAutomationName());
+        writer.writeStringValue("automationOutcome", this.getAutomationOutcome());
         writer.writeStringValue("automationRunId", this.getAutomationRunId());
         writer.writeStringValue("automationTextFailure", this.getAutomationTextFailure());
         writer.writeDoubleValue("billableAmount", this.getBillableAmount());
@@ -869,6 +896,7 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
         writer.writeBooleanValue("isAutomated", this.getIsAutomated());
         writer.writeBooleanValue("isBudgetDelayed", this.getIsBudgetDelayed());
         writer.writeBooleanValue("isDemo", this.getIsDemo());
+        writer.writeBooleanValue("isDuplicateSubmission", this.getIsDuplicateSubmission());
         writer.writeStringValue("leadId", this.getLeadId());
         writer.writeCollectionOfObjectValues("media", this.getMedia());
         writer.writeOffsetDateTimeValue("nextRetryAt", this.getNextRetryAt());
@@ -939,6 +967,13 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
      */
     public void setAutomationName(@jakarta.annotation.Nullable final String value) {
         this.automationName = value;
+    }
+    /**
+     * Sets the automationOutcome property value. Customer-visible outcome of the associated automation run.
+     * @param value Value to set for the automationOutcome property.
+     */
+    public void setAutomationOutcome(@jakarta.annotation.Nullable final String value) {
+        this.automationOutcome = value;
     }
     /**
      * Sets the automationRunId property value. Automation run ID opened from this automation event.
@@ -1135,6 +1170,13 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
      */
     public void setIsDemo(@jakarta.annotation.Nullable final Boolean value) {
         this.isDemo = value;
+    }
+    /**
+     * Sets the isDuplicateSubmission property value. Whether another submission matched this existing lead.
+     * @param value Value to set for the isDuplicateSubmission property.
+     */
+    public void setIsDuplicateSubmission(@jakarta.annotation.Nullable final Boolean value) {
+        this.isDuplicateSubmission = value;
     }
     /**
      * Sets the leadId property value. Lead ID associated with this timeline event.

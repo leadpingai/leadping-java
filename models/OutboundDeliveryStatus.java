@@ -8,6 +8,11 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum OutboundDeliveryStatus implements ValuedEnum {
+    Delayed("delayed"),
+    Delivered("delivered"),
+    Bounced("bounced"),
+    Suppressed("suppressed"),
+    Complained("complained"),
     Pending("pending"),
     Scheduled("scheduled"),
     Reserved("reserved"),
@@ -27,6 +32,11 @@ public enum OutboundDeliveryStatus implements ValuedEnum {
     public static OutboundDeliveryStatus forValue(@jakarta.annotation.Nonnull final String searchValue) {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
+            case "delayed": return Delayed;
+            case "delivered": return Delivered;
+            case "bounced": return Bounced;
+            case "suppressed": return Suppressed;
+            case "complained": return Complained;
             case "pending": return Pending;
             case "scheduled": return Scheduled;
             case "reserved": return Reserved;
