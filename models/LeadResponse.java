@@ -82,6 +82,10 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
      */
     private Boolean enabled;
     /**
+     * Whether a platform admin approved source consent specifically for this lead and phone.
+     */
+    private Boolean hasAdminSourceConsent;
+    /**
      * Whether the uploader attested to automated quote texts for this phone.
      */
     private Boolean hasFileAttestation;
@@ -303,7 +307,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(32);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(33);
         deserializerMap.put("archivedAt", (n) -> { this.setArchivedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("archivedByUserId", (n) -> { this.setArchivedByUserId(n.getStringValue()); });
         deserializerMap.put("archiveNote", (n) -> { this.setArchiveNote(n.getStringValue()); });
@@ -320,6 +324,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("deletedAt", (n) -> { this.setDeletedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("deletedByUserId", (n) -> { this.setDeletedByUserId(n.getStringValue()); });
         deserializerMap.put("enabled", (n) -> { this.setEnabled(n.getBooleanValue()); });
+        deserializerMap.put("hasAdminSourceConsent", (n) -> { this.setHasAdminSourceConsent(n.getBooleanValue()); });
         deserializerMap.put("hasFileAttestation", (n) -> { this.setHasFileAttestation(n.getBooleanValue()); });
         deserializerMap.put("hasSourceSmsConsent", (n) -> { this.setHasSourceSmsConsent(n.getBooleanValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
@@ -337,6 +342,14 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("serviceAddress", (n) -> { this.setServiceAddress(n.getObjectValue(LeadResponseServiceAddress::createFromDiscriminatorValue)); });
         deserializerMap.put("tags", (n) -> { this.setTags(n.getCollectionOfObjectValues(TagSummary::createFromDiscriminatorValue)); });
         return deserializerMap;
+    }
+    /**
+     * Gets the hasAdminSourceConsent property value. Whether a platform admin approved source consent specifically for this lead and phone.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getHasAdminSourceConsent() {
+        return this.hasAdminSourceConsent;
     }
     /**
      * Gets the hasFileAttestation property value. Whether the uploader attested to automated quote texts for this phone.
@@ -488,6 +501,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         writer.writeOffsetDateTimeValue("deletedAt", this.getDeletedAt());
         writer.writeStringValue("deletedByUserId", this.getDeletedByUserId());
         writer.writeBooleanValue("enabled", this.getEnabled());
+        writer.writeBooleanValue("hasAdminSourceConsent", this.getHasAdminSourceConsent());
         writer.writeBooleanValue("hasFileAttestation", this.getHasFileAttestation());
         writer.writeBooleanValue("hasSourceSmsConsent", this.getHasSourceSmsConsent());
         writer.writeStringValue("id", this.getId());
@@ -624,6 +638,13 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
      */
     public void setEnabled(@jakarta.annotation.Nullable final Boolean value) {
         this.enabled = value;
+    }
+    /**
+     * Sets the hasAdminSourceConsent property value. Whether a platform admin approved source consent specifically for this lead and phone.
+     * @param value Value to set for the hasAdminSourceConsent property.
+     */
+    public void setHasAdminSourceConsent(@jakarta.annotation.Nullable final Boolean value) {
+        this.hasAdminSourceConsent = value;
     }
     /**
      * Sets the hasFileAttestation property value. Whether the uploader attested to automated quote texts for this phone.

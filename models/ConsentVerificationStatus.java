@@ -9,6 +9,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum ConsentVerificationStatus implements ValuedEnum {
     Verified("Verified"),
+    SourceConsent("Source consent"),
     SourceAttested("SourceAttested"),
     Unverified("Unverified"),
     Quarantined("Quarantined");
@@ -23,6 +24,7 @@ public enum ConsentVerificationStatus implements ValuedEnum {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
             case "Verified": return Verified;
+            case "Source consent": return SourceConsent;
             case "SourceAttested": return SourceAttested;
             case "Unverified": return Unverified;
             case "Quarantined": return Quarantined;
