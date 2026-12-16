@@ -29,6 +29,10 @@ public class AdminDemoPreferences implements AdditionalDataHolder, Parsable {
      */
     private Boolean showOrganizationAdminControls;
     /**
+     * Whether financial metrics appear on the platform overview.
+     */
+    private Boolean showOverviewFinancials;
+    /**
      * Instantiates a new {@link AdminDemoPreferences} and sets the default values.
      */
     public AdminDemoPreferences() {
@@ -58,10 +62,11 @@ public class AdminDemoPreferences implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
         deserializerMap.put("showDemoData", (n) -> { this.setShowDemoData(n.getBooleanValue()); });
         deserializerMap.put("showDemoMarkers", (n) -> { this.setShowDemoMarkers(n.getBooleanValue()); });
         deserializerMap.put("showOrganizationAdminControls", (n) -> { this.setShowOrganizationAdminControls(n.getBooleanValue()); });
+        deserializerMap.put("showOverviewFinancials", (n) -> { this.setShowOverviewFinancials(n.getBooleanValue()); });
         return deserializerMap;
     }
     /**
@@ -89,6 +94,14 @@ public class AdminDemoPreferences implements AdditionalDataHolder, Parsable {
         return this.showOrganizationAdminControls;
     }
     /**
+     * Gets the showOverviewFinancials property value. Whether financial metrics appear on the platform overview.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getShowOverviewFinancials() {
+        return this.showOverviewFinancials;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -97,6 +110,7 @@ public class AdminDemoPreferences implements AdditionalDataHolder, Parsable {
         writer.writeBooleanValue("showDemoData", this.getShowDemoData());
         writer.writeBooleanValue("showDemoMarkers", this.getShowDemoMarkers());
         writer.writeBooleanValue("showOrganizationAdminControls", this.getShowOrganizationAdminControls());
+        writer.writeBooleanValue("showOverviewFinancials", this.getShowOverviewFinancials());
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
@@ -126,5 +140,12 @@ public class AdminDemoPreferences implements AdditionalDataHolder, Parsable {
      */
     public void setShowOrganizationAdminControls(@jakarta.annotation.Nullable final Boolean value) {
         this.showOrganizationAdminControls = value;
+    }
+    /**
+     * Sets the showOverviewFinancials property value. Whether financial metrics appear on the platform overview.
+     * @param value Value to set for the showOverviewFinancials property.
+     */
+    public void setShowOverviewFinancials(@jakarta.annotation.Nullable final Boolean value) {
+        this.showOverviewFinancials = value;
     }
 }
