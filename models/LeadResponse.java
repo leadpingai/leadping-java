@@ -42,6 +42,10 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
      */
     private String assignedToUserId;
     /**
+     * Names of the distinct automations in which this lead is currently enrolled.
+     */
+    private java.util.List<String> automationNames;
+    /**
      * Business information for the company represented by a lead contact.
      */
     private LeadResponseCompany company;
@@ -77,6 +81,10 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
      * Whether the lead is enabled.
      */
     private Boolean enabled;
+    /**
+     * Whether the uploader attested to automated quote texts for this phone.
+     */
+    private Boolean hasFileAttestation;
     /**
      * Whether the source provides consent for manual quote calls and manual or automated quote texts to this recipient.
      */
@@ -210,6 +218,14 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         return this.assignedToUserId;
     }
     /**
+     * Gets the automationNames property value. Names of the distinct automations in which this lead is currently enrolled.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getAutomationNames() {
+        return this.automationNames;
+    }
+    /**
      * Gets the company property value. Business information for the company represented by a lead contact.
      * @return a {@link LeadResponseCompany}
      */
@@ -287,13 +303,14 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(30);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(32);
         deserializerMap.put("archivedAt", (n) -> { this.setArchivedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("archivedByUserId", (n) -> { this.setArchivedByUserId(n.getStringValue()); });
         deserializerMap.put("archiveNote", (n) -> { this.setArchiveNote(n.getStringValue()); });
         deserializerMap.put("archiveReason", (n) -> { this.setArchiveReason(n.getIntegerValue()); });
         deserializerMap.put("assignedTo", (n) -> { this.setAssignedTo(n.getObjectValue(LeadResponseAssignedTo::createFromDiscriminatorValue)); });
         deserializerMap.put("assignedToUserId", (n) -> { this.setAssignedToUserId(n.getStringValue()); });
+        deserializerMap.put("automationNames", (n) -> { this.setAutomationNames(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("company", (n) -> { this.setCompany(n.getObjectValue(LeadResponseCompany::createFromDiscriminatorValue)); });
         deserializerMap.put("contact", (n) -> { this.setContact(n.getObjectValue(LeadContact::createFromDiscriminatorValue)); });
         deserializerMap.put("contactPreferences", (n) -> { this.setContactPreferences(n.getObjectValue(LeadResponseContactPreferences::createFromDiscriminatorValue)); });
@@ -303,6 +320,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("deletedAt", (n) -> { this.setDeletedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("deletedByUserId", (n) -> { this.setDeletedByUserId(n.getStringValue()); });
         deserializerMap.put("enabled", (n) -> { this.setEnabled(n.getBooleanValue()); });
+        deserializerMap.put("hasFileAttestation", (n) -> { this.setHasFileAttestation(n.getBooleanValue()); });
         deserializerMap.put("hasSourceSmsConsent", (n) -> { this.setHasSourceSmsConsent(n.getBooleanValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("inquiry", (n) -> { this.setInquiry(n.getObjectValue(LeadResponseInquiry::createFromDiscriminatorValue)); });
@@ -319,6 +337,14 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("serviceAddress", (n) -> { this.setServiceAddress(n.getObjectValue(LeadResponseServiceAddress::createFromDiscriminatorValue)); });
         deserializerMap.put("tags", (n) -> { this.setTags(n.getCollectionOfObjectValues(TagSummary::createFromDiscriminatorValue)); });
         return deserializerMap;
+    }
+    /**
+     * Gets the hasFileAttestation property value. Whether the uploader attested to automated quote texts for this phone.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getHasFileAttestation() {
+        return this.hasFileAttestation;
     }
     /**
      * Gets the hasSourceSmsConsent property value. Whether the source provides consent for manual quote calls and manual or automated quote texts to this recipient.
@@ -452,6 +478,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         writer.writeIntegerValue("archiveReason", this.getArchiveReason());
         writer.writeObjectValue("assignedTo", this.getAssignedTo());
         writer.writeStringValue("assignedToUserId", this.getAssignedToUserId());
+        writer.writeCollectionOfPrimitiveValues("automationNames", this.getAutomationNames());
         writer.writeObjectValue("company", this.getCompany());
         writer.writeObjectValue("contact", this.getContact());
         writer.writeObjectValue("contactPreferences", this.getContactPreferences());
@@ -461,6 +488,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         writer.writeOffsetDateTimeValue("deletedAt", this.getDeletedAt());
         writer.writeStringValue("deletedByUserId", this.getDeletedByUserId());
         writer.writeBooleanValue("enabled", this.getEnabled());
+        writer.writeBooleanValue("hasFileAttestation", this.getHasFileAttestation());
         writer.writeBooleanValue("hasSourceSmsConsent", this.getHasSourceSmsConsent());
         writer.writeStringValue("id", this.getId());
         writer.writeObjectValue("inquiry", this.getInquiry());
@@ -528,6 +556,13 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         this.assignedToUserId = value;
     }
     /**
+     * Sets the automationNames property value. Names of the distinct automations in which this lead is currently enrolled.
+     * @param value Value to set for the automationNames property.
+     */
+    public void setAutomationNames(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.automationNames = value;
+    }
+    /**
      * Sets the company property value. Business information for the company represented by a lead contact.
      * @param value Value to set for the company property.
      */
@@ -589,6 +624,13 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
      */
     public void setEnabled(@jakarta.annotation.Nullable final Boolean value) {
         this.enabled = value;
+    }
+    /**
+     * Sets the hasFileAttestation property value. Whether the uploader attested to automated quote texts for this phone.
+     * @param value Value to set for the hasFileAttestation property.
+     */
+    public void setHasFileAttestation(@jakarta.annotation.Nullable final Boolean value) {
+        this.hasFileAttestation = value;
     }
     /**
      * Sets the hasSourceSmsConsent property value. Whether the source provides consent for manual quote calls and manual or automated quote texts to this recipient.

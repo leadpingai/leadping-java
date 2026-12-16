@@ -38,6 +38,10 @@ public class LeadTableRow implements AdditionalDataHolder, Parsable {
      */
     private String assignedToUserId;
     /**
+     * Names of the automations in which this lead is currently enrolled.
+     */
+    private java.util.List<String> automationNames;
+    /**
      * Optional profile image URL explicitly associated with the lead.
      */
     private String avatarUrl;
@@ -194,6 +198,14 @@ public class LeadTableRow implements AdditionalDataHolder, Parsable {
         return this.assignedToUserId;
     }
     /**
+     * Gets the automationNames property value. Names of the automations in which this lead is currently enrolled.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getAutomationNames() {
+        return this.automationNames;
+    }
+    /**
      * Gets the avatarUrl property value. Optional profile image URL explicitly associated with the lead.
      * @return a {@link String}
      */
@@ -239,12 +251,13 @@ public class LeadTableRow implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(28);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(29);
         deserializerMap.put("archivedAt", (n) -> { this.setArchivedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("archivedByUserId", (n) -> { this.setArchivedByUserId(n.getStringValue()); });
         deserializerMap.put("archiveReason", (n) -> { this.setArchiveReason(n.getIntegerValue()); });
         deserializerMap.put("assignedTo", (n) -> { this.setAssignedTo(n.getObjectValue(LeadTableRowAssignedTo::createFromDiscriminatorValue)); });
         deserializerMap.put("assignedToUserId", (n) -> { this.setAssignedToUserId(n.getStringValue()); });
+        deserializerMap.put("automationNames", (n) -> { this.setAutomationNames(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("avatarUrl", (n) -> { this.setAvatarUrl(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("currentLeadStatus", (n) -> { this.setCurrentLeadStatus(n.getObjectValue(LeadTableRowCurrentLeadStatus::createFromDiscriminatorValue)); });
@@ -425,6 +438,7 @@ public class LeadTableRow implements AdditionalDataHolder, Parsable {
         writer.writeIntegerValue("archiveReason", this.getArchiveReason());
         writer.writeObjectValue("assignedTo", this.getAssignedTo());
         writer.writeStringValue("assignedToUserId", this.getAssignedToUserId());
+        writer.writeCollectionOfPrimitiveValues("automationNames", this.getAutomationNames());
         writer.writeStringValue("avatarUrl", this.getAvatarUrl());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeObjectValue("currentLeadStatus", this.getCurrentLeadStatus());
@@ -491,6 +505,13 @@ public class LeadTableRow implements AdditionalDataHolder, Parsable {
      */
     public void setAssignedToUserId(@jakarta.annotation.Nullable final String value) {
         this.assignedToUserId = value;
+    }
+    /**
+     * Sets the automationNames property value. Names of the automations in which this lead is currently enrolled.
+     * @param value Value to set for the automationNames property.
+     */
+    public void setAutomationNames(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.automationNames = value;
     }
     /**
      * Sets the avatarUrl property value. Optional profile image URL explicitly associated with the lead.
