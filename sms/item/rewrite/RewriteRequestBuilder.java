@@ -35,7 +35,7 @@ public class RewriteRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/sms/{smsEventId}/rewrite", rawUrl);
     }
     /**
-     * Draft a revision of a carrier-filtered outbound message.
+     * Get a suggested rewrite of an outbound SMS that the carrier filtered. Review and edit the draft before sending a new message.
      * @return a {@link String}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -46,7 +46,7 @@ public class RewriteRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * Draft a revision of a carrier-filtered outbound message.
+     * Get a suggested rewrite of an outbound SMS that the carrier filtered. Review and edit the draft before sending a new message.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link String}
      * @throws ProblemDetails When receiving a 401 status code
@@ -63,7 +63,7 @@ public class RewriteRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, String.class);
     }
     /**
-     * Draft a revision of a carrier-filtered outbound message.
+     * Get a suggested rewrite of an outbound SMS that the carrier filtered. Review and edit the draft before sending a new message.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -71,7 +71,7 @@ public class RewriteRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * Draft a revision of a carrier-filtered outbound message.
+     * Get a suggested rewrite of an outbound SMS that the carrier filtered. Review and edit the draft before sending a new message.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

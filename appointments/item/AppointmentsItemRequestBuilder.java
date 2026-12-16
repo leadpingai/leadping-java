@@ -3,6 +3,7 @@ package ai.leadping.openapi.appointments.item;
 import ai.leadping.openapi.appointments.item.cancel.CancelRequestBuilder;
 import ai.leadping.openapi.appointments.item.complete.CompleteRequestBuilder;
 import ai.leadping.openapi.appointments.item.dismiss.DismissRequestBuilder;
+import ai.leadping.openapi.appointments.item.noshow.NoShowRequestBuilder;
 import ai.leadping.openapi.appointments.item.snooze.SnoozeRequestBuilder;
 import ai.leadping.openapi.models.AppointmentRequest;
 import ai.leadping.openapi.models.AppointmentResponse;
@@ -47,6 +48,14 @@ public class AppointmentsItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public DismissRequestBuilder dismiss() {
         return new DismissRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The noShow property
+     * @return a {@link NoShowRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public NoShowRequestBuilder noShow() {
+        return new NoShowRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The snooze property

@@ -110,12 +110,12 @@ public class StatusRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {
         /**
-         * The end date.
+         * End date of the reporting period.
          */
         @jakarta.annotation.Nullable
         public LocalDate endDate;
         /**
-         * The start date.
+         * Start date of the reporting period.
          */
         @jakarta.annotation.Nullable
         public LocalDate startDate;

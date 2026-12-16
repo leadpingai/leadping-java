@@ -36,7 +36,7 @@ public class InboxActionRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/conversations/{conversation%2Did}/inbox-action?action={action}&replyVersion={replyVersion}", rawUrl);
     }
     /**
-     * Returns false if the conversation&apos;s reply version has changed since the caller read it.
+     * Returns false if the conversation&apos;s reply version has changed since the caller read it. Refresh the conversation before retrying.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -49,7 +49,7 @@ public class InboxActionRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * Returns false if the conversation&apos;s reply version has changed since the caller read it.
+     * Returns false if the conversation&apos;s reply version has changed since the caller read it. Refresh the conversation before retrying.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 400 status code
@@ -70,7 +70,7 @@ public class InboxActionRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Boolean.class);
     }
     /**
-     * Returns false if the conversation&apos;s reply version has changed since the caller read it.
+     * Returns false if the conversation&apos;s reply version has changed since the caller read it. Refresh the conversation before retrying.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -78,7 +78,7 @@ public class InboxActionRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * Returns false if the conversation&apos;s reply version has changed since the caller read it.
+     * Returns false if the conversation&apos;s reply version has changed since the caller read it. Refresh the conversation before retrying.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -100,7 +100,7 @@ public class InboxActionRequestBuilder extends BaseRequestBuilder {
         return new InboxActionRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Returns false if the conversation&apos;s reply version has changed since the caller read it.
+     * Returns false if the conversation&apos;s reply version has changed since the caller read it. Refresh the conversation before retrying.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class PostQueryParameters implements QueryParameters {

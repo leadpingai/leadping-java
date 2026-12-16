@@ -36,7 +36,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/sms/{smsEventId}/cancel", rawUrl);
     }
     /**
-     * Cancel a queued SMS message while its status is Scheduled to prevent sending and preserve the event record. Cancellation closes when message delivery begins.
+     * Cancel a queued SMS while its status is Scheduled and keep the event record. You can no longer cancel once delivery begins.
      * @return a {@link SmsResponse}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -51,7 +51,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * Cancel a queued SMS message while its status is Scheduled to prevent sending and preserve the event record. Cancellation closes when message delivery begins.
+     * Cancel a queued SMS while its status is Scheduled and keep the event record. You can no longer cancel once delivery begins.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link SmsResponse}
      * @throws ProblemDetails When receiving a 400 status code
@@ -76,7 +76,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, SmsResponse::createFromDiscriminatorValue);
     }
     /**
-     * Cancel a queued SMS message while its status is Scheduled to prevent sending and preserve the event record. Cancellation closes when message delivery begins.
+     * Cancel a queued SMS while its status is Scheduled and keep the event record. You can no longer cancel once delivery begins.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -84,7 +84,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * Cancel a queued SMS message while its status is Scheduled to prevent sending and preserve the event record. Cancellation closes when message delivery begins.
+     * Cancel a queued SMS while its status is Scheduled and keep the event record. You can no longer cancel once delivery begins.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

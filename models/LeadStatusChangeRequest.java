@@ -54,6 +54,10 @@ public class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable {
      */
     private String followUpStatus;
     /**
+     * Optional first-year commission in USD for the sale.
+     */
+    private Double fyc;
+    /**
      * Configured organization status ID, independent of its display name and history entry ID.
      */
     private String leadStatusId;
@@ -65,6 +69,10 @@ public class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable {
      * Result of the interaction or workflow step that caused the status change.
      */
     private String outcome;
+    /**
+     * USD premium required when marking the lead Sold.
+     */
+    private Double premium;
     /**
      * The reason this lead status change was changed.
      */
@@ -171,7 +179,7 @@ public class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(15);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(17);
         deserializerMap.put("appointmentEndAt", (n) -> { this.setAppointmentEndAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("appointmentNotes", (n) -> { this.setAppointmentNotes(n.getStringValue()); });
         deserializerMap.put("appointmentStartAt", (n) -> { this.setAppointmentStartAt(n.getOffsetDateTimeValue()); });
@@ -181,9 +189,11 @@ public class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable {
         deserializerMap.put("expectedCurrentStatusId", (n) -> { this.setExpectedCurrentStatusId(n.getStringValue()); });
         deserializerMap.put("expectedRevision", (n) -> { this.setExpectedRevision(n.getLongValue()); });
         deserializerMap.put("followUpStatus", (n) -> { this.setFollowUpStatus(n.getStringValue()); });
+        deserializerMap.put("fyc", (n) -> { this.setFyc(n.getDoubleValue()); });
         deserializerMap.put("leadStatusId", (n) -> { this.setLeadStatusId(n.getStringValue()); });
         deserializerMap.put("notes", (n) -> { this.setNotes(n.getStringValue()); });
         deserializerMap.put("outcome", (n) -> { this.setOutcome(n.getStringValue()); });
+        deserializerMap.put("premium", (n) -> { this.setPremium(n.getDoubleValue()); });
         deserializerMap.put("reason", (n) -> { this.setReason(n.getStringValue()); });
         deserializerMap.put("taskDueAt", (n) -> { this.setTaskDueAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("type", (n) -> { this.setType(n.getStringValue()); });
@@ -196,6 +206,14 @@ public class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public String getFollowUpStatus() {
         return this.followUpStatus;
+    }
+    /**
+     * Gets the fyc property value. Optional first-year commission in USD for the sale.
+     * @return a {@link Double}
+     */
+    @jakarta.annotation.Nullable
+    public Double getFyc() {
+        return this.fyc;
     }
     /**
      * Gets the leadStatusId property value. Configured organization status ID, independent of its display name and history entry ID.
@@ -220,6 +238,14 @@ public class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public String getOutcome() {
         return this.outcome;
+    }
+    /**
+     * Gets the premium property value. USD premium required when marking the lead Sold.
+     * @return a {@link Double}
+     */
+    @jakarta.annotation.Nullable
+    public Double getPremium() {
+        return this.premium;
     }
     /**
      * Gets the reason property value. The reason this lead status change was changed.
@@ -260,9 +286,11 @@ public class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("expectedCurrentStatusId", this.getExpectedCurrentStatusId());
         writer.writeLongValue("expectedRevision", this.getExpectedRevision());
         writer.writeStringValue("followUpStatus", this.getFollowUpStatus());
+        writer.writeDoubleValue("fyc", this.getFyc());
         writer.writeStringValue("leadStatusId", this.getLeadStatusId());
         writer.writeStringValue("notes", this.getNotes());
         writer.writeStringValue("outcome", this.getOutcome());
+        writer.writeDoubleValue("premium", this.getPremium());
         writer.writeStringValue("reason", this.getReason());
         writer.writeOffsetDateTimeValue("taskDueAt", this.getTaskDueAt());
         writer.writeStringValue("type", this.getType());
@@ -339,6 +367,13 @@ public class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable {
         this.followUpStatus = value;
     }
     /**
+     * Sets the fyc property value. Optional first-year commission in USD for the sale.
+     * @param value Value to set for the fyc property.
+     */
+    public void setFyc(@jakarta.annotation.Nullable final Double value) {
+        this.fyc = value;
+    }
+    /**
      * Sets the leadStatusId property value. Configured organization status ID, independent of its display name and history entry ID.
      * @param value Value to set for the leadStatusId property.
      */
@@ -358,6 +393,13 @@ public class LeadStatusChangeRequest implements AdditionalDataHolder, Parsable {
      */
     public void setOutcome(@jakarta.annotation.Nullable final String value) {
         this.outcome = value;
+    }
+    /**
+     * Sets the premium property value. USD premium required when marking the lead Sold.
+     * @param value Value to set for the premium property.
+     */
+    public void setPremium(@jakarta.annotation.Nullable final Double value) {
+        this.premium = value;
     }
     /**
      * Sets the reason property value. The reason this lead status change was changed.

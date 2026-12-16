@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Describes lead source data returned by Leadping.
+ * Lead source configuration and identifying information for attribution.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class SourceResponse implements AdditionalDataHolder, Parsable {

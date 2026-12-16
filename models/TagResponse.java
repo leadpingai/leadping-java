@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Describes tag data returned by Leadping.
+ * Identifies a tag used to categorize leads within an organization.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class TagResponse implements AdditionalDataHolder, Parsable {

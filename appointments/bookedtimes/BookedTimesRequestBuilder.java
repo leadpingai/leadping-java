@@ -37,7 +37,7 @@ public class BookedTimesRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/appointments/booked-times{?appointmentId*,leadId*,ownerId*}", rawUrl);
     }
     /**
-     * Look up appointment times already booked for a leads selected assignee in Leadping before choosing a time for a new or rescheduled callback.
+     * Returns Leadping bookings and external busy intervals for the selected assignee. External intervals contain no calendar event details.
      * @return a {@link java.util.List<AppointmentInterval>}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -50,7 +50,7 @@ public class BookedTimesRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Look up appointment times already booked for a leads selected assignee in Leadping before choosing a time for a new or rescheduled callback.
+     * Returns Leadping bookings and external busy intervals for the selected assignee. External intervals contain no calendar event details.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link java.util.List<AppointmentInterval>}
      * @throws ProblemDetails When receiving a 401 status code
@@ -71,7 +71,7 @@ public class BookedTimesRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendCollection(requestInfo, errorMapping, AppointmentInterval::createFromDiscriminatorValue);
     }
     /**
-     * Look up appointment times already booked for a leads selected assignee in Leadping before choosing a time for a new or rescheduled callback.
+     * Returns Leadping bookings and external busy intervals for the selected assignee. External intervals contain no calendar event details.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -79,7 +79,7 @@ public class BookedTimesRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Look up appointment times already booked for a leads selected assignee in Leadping before choosing a time for a new or rescheduled callback.
+     * Returns Leadping bookings and external busy intervals for the selected assignee. External intervals contain no calendar event details.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -101,7 +101,7 @@ public class BookedTimesRequestBuilder extends BaseRequestBuilder {
         return new BookedTimesRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Look up appointment times already booked for a leads selected assignee in Leadping before choosing a time for a new or rescheduled callback.
+     * Returns Leadping bookings and external busy intervals for the selected assignee. External intervals contain no calendar event details.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

@@ -35,7 +35,7 @@ public class UnreadCountRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/notifications/unread-count", rawUrl);
     }
     /**
-     * Returns the current user&apos;s unread notification count for badge updates and notification center state.
+     * Returns the current user&apos;s unread notification count. Use it to refresh the badge without fetching the full notification list.
      * @return a {@link Integer}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -49,7 +49,7 @@ public class UnreadCountRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Returns the current user&apos;s unread notification count for badge updates and notification center state.
+     * Returns the current user&apos;s unread notification count. Use it to refresh the badge without fetching the full notification list.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Integer}
      * @throws ProblemDetails When receiving a 400 status code
@@ -72,7 +72,7 @@ public class UnreadCountRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Integer.class);
     }
     /**
-     * Returns the current user&apos;s unread notification count for badge updates and notification center state.
+     * Returns the current user&apos;s unread notification count. Use it to refresh the badge without fetching the full notification list.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -80,7 +80,7 @@ public class UnreadCountRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Returns the current user&apos;s unread notification count for badge updates and notification center state.
+     * Returns the current user&apos;s unread notification count. Use it to refresh the badge without fetching the full notification list.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

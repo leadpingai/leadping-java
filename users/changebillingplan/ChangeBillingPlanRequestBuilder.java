@@ -38,7 +38,7 @@ public class ChangeBillingPlanRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Changes the current user&apos;s billing plan selection, updating account billing state and plan-specific capabilities.
-     * @param body Defines the input used for change billing plan.
+     * @param body Identifies the billing plan to apply to the organization.
      * @return a {@link UserResponse}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -54,7 +54,7 @@ public class ChangeBillingPlanRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Changes the current user&apos;s billing plan selection, updating account billing state and plan-specific capabilities.
-     * @param body Defines the input used for change billing plan.
+     * @param body Identifies the billing plan to apply to the organization.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link UserResponse}
      * @throws ProblemDetails When receiving a 400 status code
@@ -81,7 +81,7 @@ public class ChangeBillingPlanRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Changes the current user&apos;s billing plan selection, updating account billing state and plan-specific capabilities.
-     * @param body Defines the input used for change billing plan.
+     * @param body Identifies the billing plan to apply to the organization.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -90,7 +90,7 @@ public class ChangeBillingPlanRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Changes the current user&apos;s billing plan selection, updating account billing state and plan-specific capabilities.
-     * @param body Defines the input used for change billing plan.
+     * @param body Identifies the billing plan to apply to the organization.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

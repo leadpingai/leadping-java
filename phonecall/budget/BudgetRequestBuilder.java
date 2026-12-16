@@ -36,7 +36,7 @@ public class BudgetRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/phone-call/budget", rawUrl);
     }
     /**
-     * Uses the current organization to determine the wallet and spending limits that apply.
+     * Checks the calling budget against the wallet and spending limits of the current organization before placing a call.
      * @return a {@link CallBudgetResponse}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -48,7 +48,7 @@ public class BudgetRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Uses the current organization to determine the wallet and spending limits that apply.
+     * Checks the calling budget against the wallet and spending limits of the current organization before placing a call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link CallBudgetResponse}
      * @throws ProblemDetails When receiving a 401 status code
@@ -67,7 +67,7 @@ public class BudgetRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, CallBudgetResponse::createFromDiscriminatorValue);
     }
     /**
-     * Uses the current organization to determine the wallet and spending limits that apply.
+     * Checks the calling budget against the wallet and spending limits of the current organization before placing a call.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -75,7 +75,7 @@ public class BudgetRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Uses the current organization to determine the wallet and spending limits that apply.
+     * Checks the calling budget against the wallet and spending limits of the current organization before placing a call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

@@ -44,7 +44,7 @@ public class WithLeadItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/automations/{id}/leads/{leadId}", rawUrl);
     }
     /**
-     * Cancels this lead&apos;s open runs for the selected automation.
+     * Cancels the selected lead&apos;s open runs for this automation. Runs for other leads in the same automation continue.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -57,7 +57,7 @@ public class WithLeadItemRequestBuilder extends BaseRequestBuilder {
         return delete(null);
     }
     /**
-     * Cancels this lead&apos;s open runs for the selected automation.
+     * Cancels the selected lead&apos;s open runs for this automation. Runs for other leads in the same automation continue.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 401 status code
@@ -78,7 +78,7 @@ public class WithLeadItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Boolean.class);
     }
     /**
-     * Cancels this lead&apos;s open runs for the selected automation.
+     * Cancels the selected lead&apos;s open runs for this automation. Runs for other leads in the same automation continue.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -86,7 +86,7 @@ public class WithLeadItemRequestBuilder extends BaseRequestBuilder {
         return toDeleteRequestInformation(null);
     }
     /**
-     * Cancels this lead&apos;s open runs for the selected automation.
+     * Cancels the selected lead&apos;s open runs for this automation. Runs for other leads in the same automation continue.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

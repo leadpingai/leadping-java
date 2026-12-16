@@ -29,6 +29,10 @@ public class UserMetricsRow implements AdditionalDataHolder, Parsable {
      */
     private CommunicationPerformance performance;
     /**
+     * Current outcomes for non-deleted, non-demo leads created in the selected period.
+     */
+    private CustomerLeadOutcomes previousOutcomes;
+    /**
      * Identifier of the user.
      */
     private String userId;
@@ -62,10 +66,11 @@ public class UserMetricsRow implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("outcomes", (n) -> { this.setOutcomes(n.getObjectValue(CustomerLeadOutcomes::createFromDiscriminatorValue)); });
         deserializerMap.put("performance", (n) -> { this.setPerformance(n.getObjectValue(CommunicationPerformance::createFromDiscriminatorValue)); });
+        deserializerMap.put("previousOutcomes", (n) -> { this.setPreviousOutcomes(n.getObjectValue(CustomerLeadOutcomes::createFromDiscriminatorValue)); });
         deserializerMap.put("userId", (n) -> { this.setUserId(n.getStringValue()); });
         return deserializerMap;
     }
@@ -94,6 +99,14 @@ public class UserMetricsRow implements AdditionalDataHolder, Parsable {
         return this.performance;
     }
     /**
+     * Gets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+     * @return a {@link CustomerLeadOutcomes}
+     */
+    @jakarta.annotation.Nullable
+    public CustomerLeadOutcomes getPreviousOutcomes() {
+        return this.previousOutcomes;
+    }
+    /**
      * Gets the userId property value. Identifier of the user.
      * @return a {@link String}
      */
@@ -110,6 +123,7 @@ public class UserMetricsRow implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("name", this.getName());
         writer.writeObjectValue("outcomes", this.getOutcomes());
         writer.writeObjectValue("performance", this.getPerformance());
+        writer.writeObjectValue("previousOutcomes", this.getPreviousOutcomes());
         writer.writeStringValue("userId", this.getUserId());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -140,6 +154,13 @@ public class UserMetricsRow implements AdditionalDataHolder, Parsable {
      */
     public void setPerformance(@jakarta.annotation.Nullable final CommunicationPerformance value) {
         this.performance = value;
+    }
+    /**
+     * Sets the previousOutcomes property value. Current outcomes for non-deleted, non-demo leads created in the selected period.
+     * @param value Value to set for the previousOutcomes property.
+     */
+    public void setPreviousOutcomes(@jakarta.annotation.Nullable final CustomerLeadOutcomes value) {
+        this.previousOutcomes = value;
     }
     /**
      * Sets the userId property value. Identifier of the user.

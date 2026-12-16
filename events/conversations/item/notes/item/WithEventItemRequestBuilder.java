@@ -38,7 +38,7 @@ public class WithEventItemRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Edit an internal note you authored in Leadping. Submit the revised note text and use the returned event row to display the updated entry in the timeline.
-     * @param body Defines the input used for create note.
+     * @param body Text to record when adding a note to a conversation.
      * @return a {@link EventTableRow}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -53,7 +53,7 @@ public class WithEventItemRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Edit an internal note you authored in Leadping. Submit the revised note text and use the returned event row to display the updated entry in the timeline.
-     * @param body Defines the input used for create note.
+     * @param body Text to record when adding a note to a conversation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link EventTableRow}
      * @throws ProblemDetails When receiving a 400 status code
@@ -78,7 +78,7 @@ public class WithEventItemRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Edit an internal note you authored in Leadping. Submit the revised note text and use the returned event row to display the updated entry in the timeline.
-     * @param body Defines the input used for create note.
+     * @param body Text to record when adding a note to a conversation.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -87,7 +87,7 @@ public class WithEventItemRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Edit an internal note you authored in Leadping. Submit the revised note text and use the returned event row to display the updated entry in the timeline.
-     * @param body Defines the input used for create note.
+     * @param body Text to record when adding a note to a conversation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

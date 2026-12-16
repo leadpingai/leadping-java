@@ -36,7 +36,7 @@ public class WithCallEventItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/events/calls/{callEventId}", rawUrl);
     }
     /**
-     * Returns one call event, including call metadata, provider status, related lead, and communication context.
+     * Retrieve a single call event by ID to review call metadata, provider status, the associated lead and the context of the call.
      * @return a {@link CallEventTableRow}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -50,7 +50,7 @@ public class WithCallEventItemRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Returns one call event, including call metadata, provider status, related lead, and communication context.
+     * Retrieve a single call event by ID to review call metadata, provider status, the associated lead and the context of the call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link CallEventTableRow}
      * @throws ProblemDetails When receiving a 400 status code
@@ -73,7 +73,7 @@ public class WithCallEventItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, CallEventTableRow::createFromDiscriminatorValue);
     }
     /**
-     * Returns one call event, including call metadata, provider status, related lead, and communication context.
+     * Retrieve a single call event by ID to review call metadata, provider status, the associated lead and the context of the call.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -81,7 +81,7 @@ public class WithCallEventItemRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Returns one call event, including call metadata, provider status, related lead, and communication context.
+     * Retrieve a single call event by ID to review call metadata, provider status, the associated lead and the context of the call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Describes lead data returned by Leadping.
+ * Lead contact details, source attribution and current workflow status.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class LeadResponse implements AdditionalDataHolder, Parsable {
@@ -42,7 +42,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
      */
     private String assignedToUserId;
     /**
-     * Business represented by a lead contact.
+     * Business information for the company represented by a lead contact.
      */
     private LeadResponseCompany company;
     /**
@@ -86,7 +86,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
      */
     private String id;
     /**
-     * The service or purchase requested by a lead.
+     * Details of the service or purchase requested by a lead.
      */
     private LeadResponseInquiry inquiry;
     /**
@@ -210,7 +210,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         return this.assignedToUserId;
     }
     /**
-     * Gets the company property value. Business represented by a lead contact.
+     * Gets the company property value. Business information for the company represented by a lead contact.
      * @return a {@link LeadResponseCompany}
      */
     @jakarta.annotation.Nullable
@@ -337,7 +337,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         return this.id;
     }
     /**
-     * Gets the inquiry property value. The service or purchase requested by a lead.
+     * Gets the inquiry property value. Details of the service or purchase requested by a lead.
      * @return a {@link LeadResponseInquiry}
      */
     @jakarta.annotation.Nullable
@@ -528,7 +528,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         this.assignedToUserId = value;
     }
     /**
-     * Sets the company property value. Business represented by a lead contact.
+     * Sets the company property value. Business information for the company represented by a lead contact.
      * @param value Value to set for the company property.
      */
     public void setCompany(@jakarta.annotation.Nullable final LeadResponseCompany value) {
@@ -605,7 +605,7 @@ public class LeadResponse implements AdditionalDataHolder, Parsable {
         this.id = value;
     }
     /**
-     * Sets the inquiry property value. The service or purchase requested by a lead.
+     * Sets the inquiry property value. Details of the service or purchase requested by a lead.
      * @param value Value to set for the inquiry property.
      */
     public void setInquiry(@jakarta.annotation.Nullable final LeadResponseInquiry value) {

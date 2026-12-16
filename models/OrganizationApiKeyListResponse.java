@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * A page of safe organization API-key previews.
+ * A page of organization API key previews that omit secret key material.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class OrganizationApiKeyListResponse implements AdditionalDataHolder, Parsable {

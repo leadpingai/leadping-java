@@ -47,7 +47,7 @@ public class LeadIntakeRequest implements AdditionalDataHolder, Parsable {
      */
     private String city;
     /**
-     * Business represented by a lead contact.
+     * Business information for the company represented by a lead contact.
      */
     private LeadIntakeRequestCompany company;
     /**
@@ -107,7 +107,7 @@ public class LeadIntakeRequest implements AdditionalDataHolder, Parsable {
      */
     private String idempotencyKey;
     /**
-     * The service or purchase requested by a lead.
+     * Details of the service or purchase requested by a lead.
      */
     private LeadIntakeRequestInquiry inquiry;
     /**
@@ -295,7 +295,7 @@ public class LeadIntakeRequest implements AdditionalDataHolder, Parsable {
         return this.city;
     }
     /**
-     * Gets the company property value. Business represented by a lead contact.
+     * Gets the company property value. Business information for the company represented by a lead contact.
      * @return a {@link LeadIntakeRequestCompany}
      */
     @jakarta.annotation.Nullable
@@ -473,7 +473,7 @@ public class LeadIntakeRequest implements AdditionalDataHolder, Parsable {
         return this.idempotencyKey;
     }
     /**
-     * Gets the inquiry property value. The service or purchase requested by a lead.
+     * Gets the inquiry property value. Details of the service or purchase requested by a lead.
      * @return a {@link LeadIntakeRequestInquiry}
      */
     @jakarta.annotation.Nullable
@@ -802,7 +802,7 @@ public class LeadIntakeRequest implements AdditionalDataHolder, Parsable {
         this.city = value;
     }
     /**
-     * Sets the company property value. Business represented by a lead contact.
+     * Sets the company property value. Business information for the company represented by a lead contact.
      * @param value Value to set for the company property.
      */
     public void setCompany(@jakarta.annotation.Nullable final LeadIntakeRequestCompany value) {
@@ -907,7 +907,7 @@ public class LeadIntakeRequest implements AdditionalDataHolder, Parsable {
         this.idempotencyKey = value;
     }
     /**
-     * Sets the inquiry property value. The service or purchase requested by a lead.
+     * Sets the inquiry property value. Details of the service or purchase requested by a lead.
      * @param value Value to set for the inquiry property.
      */
     public void setInquiry(@jakarta.annotation.Nullable final LeadIntakeRequestInquiry value) {

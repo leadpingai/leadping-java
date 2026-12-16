@@ -49,7 +49,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/automations/{id}/leads", rawUrl);
     }
     /**
-     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
+     * Cancel all open runs for every lead enrolled in the selected automation. To remove just one lead, use the single-lead operation.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -62,7 +62,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return delete(null);
     }
     /**
-     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
+     * Cancel all open runs for every lead enrolled in the selected automation. To remove just one lead, use the single-lead operation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 401 status code
@@ -83,7 +83,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Boolean.class);
     }
     /**
-     * Each entry includes the lead ID, display name, current lead status, phone number, and email address.
+     * Lists leads in the automation with their identifiers, display names, current lead statuses, phone numbers and email addresses.
      * @return a {@link java.util.List<AutomationEnrolledLead>}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -96,7 +96,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Each entry includes the lead ID, display name, current lead status, phone number, and email address.
+     * Lists leads in the automation with their identifiers, display names, current lead statuses, phone numbers and email addresses.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link java.util.List<AutomationEnrolledLead>}
      * @throws ProblemDetails When receiving a 401 status code
@@ -117,7 +117,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendCollection(requestInfo, errorMapping, AutomationEnrolledLead::createFromDiscriminatorValue);
     }
     /**
-     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
+     * Cancel all open runs for every lead enrolled in the selected automation. To remove just one lead, use the single-lead operation.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -125,7 +125,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return toDeleteRequestInformation(null);
     }
     /**
-     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
+     * Cancel all open runs for every lead enrolled in the selected automation. To remove just one lead, use the single-lead operation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -137,7 +137,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Each entry includes the lead ID, display name, current lead status, phone number, and email address.
+     * Lists leads in the automation with their identifiers, display names, current lead statuses, phone numbers and email addresses.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -145,7 +145,7 @@ public class LeadsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Each entry includes the lead ID, display name, current lead status, phone number, and email address.
+     * Lists leads in the automation with their identifiers, display names, current lead statuses, phone numbers and email addresses.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

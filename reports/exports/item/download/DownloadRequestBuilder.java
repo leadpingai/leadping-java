@@ -37,7 +37,7 @@ public class DownloadRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/reports/exports/{exportId}/download?token={token}{&redirect*}", rawUrl);
     }
     /**
-     * Validates an export download token and redirects to the generated file when the current-user report is ready.
+     * Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
      * @return a {@link UserDataExportDownloadResponse}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -52,7 +52,7 @@ public class DownloadRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Validates an export download token and redirects to the generated file when the current-user report is ready.
+     * Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link UserDataExportDownloadResponse}
      * @throws ProblemDetails When receiving a 400 status code
@@ -77,7 +77,7 @@ public class DownloadRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, UserDataExportDownloadResponse::createFromDiscriminatorValue);
     }
     /**
-     * Validates an export download token and redirects to the generated file when the current-user report is ready.
+     * Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -85,7 +85,7 @@ public class DownloadRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Validates an export download token and redirects to the generated file when the current-user report is ready.
+     * Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -107,7 +107,7 @@ public class DownloadRequestBuilder extends BaseRequestBuilder {
         return new DownloadRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Validates an export download token and redirects to the generated file when the current-user report is ready.
+     * Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

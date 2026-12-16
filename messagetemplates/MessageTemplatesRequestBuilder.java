@@ -50,7 +50,7 @@ public class MessageTemplatesRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/message-templates", rawUrl);
     }
     /**
-     * Retrieve your organizations Leadping message templates in one request. The list includes enabled templates as well as templates that are currently disabled.
+     * Retrieve all message templates for the current organization in one request, including both enabled and disabled templates.
      * @return a {@link java.util.List<MessageTemplate>}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -62,7 +62,7 @@ public class MessageTemplatesRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Retrieve your organizations Leadping message templates in one request. The list includes enabled templates as well as templates that are currently disabled.
+     * Retrieve all message templates for the current organization in one request, including both enabled and disabled templates.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link java.util.List<MessageTemplate>}
      * @throws ProblemDetails When receiving a 401 status code
@@ -121,7 +121,7 @@ public class MessageTemplatesRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, MessageTemplate::createFromDiscriminatorValue);
     }
     /**
-     * Retrieve your organizations Leadping message templates in one request. The list includes enabled templates as well as templates that are currently disabled.
+     * Retrieve all message templates for the current organization in one request, including both enabled and disabled templates.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -129,7 +129,7 @@ public class MessageTemplatesRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Retrieve your organizations Leadping message templates in one request. The list includes enabled templates as well as templates that are currently disabled.
+     * Retrieve all message templates for the current organization in one request, including both enabled and disabled templates.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

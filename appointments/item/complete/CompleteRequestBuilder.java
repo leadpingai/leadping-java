@@ -37,7 +37,7 @@ public class CompleteRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/appointments/{id}/complete", rawUrl);
     }
     /**
-     * Mark a callback appointment as completed in Leadping. Supply the expected revision so the API can detect another users changes before recording completion.
+     * Mark a callback appointment as completed. Include the expected revision so Leadping can detect changes made by another user.
      * @param body Protects appointment actions against concurrent edits.
      * @return a {@link AppointmentResponse}
      * @throws ProblemDetails When receiving a 400 status code
@@ -54,7 +54,7 @@ public class CompleteRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Mark a callback appointment as completed in Leadping. Supply the expected revision so the API can detect another users changes before recording completion.
+     * Mark a callback appointment as completed. Include the expected revision so Leadping can detect changes made by another user.
      * @param body Protects appointment actions against concurrent edits.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link AppointmentResponse}
@@ -83,7 +83,7 @@ public class CompleteRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, AppointmentResponse::createFromDiscriminatorValue);
     }
     /**
-     * Mark a callback appointment as completed in Leadping. Supply the expected revision so the API can detect another users changes before recording completion.
+     * Mark a callback appointment as completed. Include the expected revision so Leadping can detect changes made by another user.
      * @param body Protects appointment actions against concurrent edits.
      * @return a {@link RequestInformation}
      */
@@ -92,7 +92,7 @@ public class CompleteRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Mark a callback appointment as completed in Leadping. Supply the expected revision so the API can detect another users changes before recording completion.
+     * Mark a callback appointment as completed. Include the expected revision so Leadping can detect changes made by another user.
      * @param body Protects appointment actions against concurrent edits.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

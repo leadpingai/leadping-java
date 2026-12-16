@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Business represented by a lead contact.
+ * Business information for the company represented by a lead contact.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class LeadCompany implements AdditionalDataHolder, Parsable {

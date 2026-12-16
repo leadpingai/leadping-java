@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Describes user data returned by Leadping.
+ * User profile and account preferences returned by Leadping.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class UserResponse implements AdditionalDataHolder, Parsable {

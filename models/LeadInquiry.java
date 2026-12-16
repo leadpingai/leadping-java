@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * The service or purchase requested by a lead.
+ * Details of the service or purchase requested by a lead.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class LeadInquiry implements AdditionalDataHolder, Parsable {

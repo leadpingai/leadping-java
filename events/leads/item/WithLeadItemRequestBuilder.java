@@ -37,7 +37,7 @@ public class WithLeadItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/events/leads/{leadId}", rawUrl);
     }
     /**
-     * Lists event records for one lead with paging, covering communication, routing, automation, and event changes.
+     * Review a leads event history one page at a time, including communication records, routing decisions, automation activity and event changes.
      * @param body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @return a {@link PagedResultOfEventTableRow}
      * @throws ProblemDetails When receiving a 400 status code
@@ -53,7 +53,7 @@ public class WithLeadItemRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Lists event records for one lead with paging, covering communication, routing, automation, and event changes.
+     * Review a leads event history one page at a time, including communication records, routing decisions, automation activity and event changes.
      * @param body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link PagedResultOfEventTableRow}
@@ -80,7 +80,7 @@ public class WithLeadItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, PagedResultOfEventTableRow::createFromDiscriminatorValue);
     }
     /**
-     * Lists event records for one lead with paging, covering communication, routing, automation, and event changes.
+     * Review a leads event history one page at a time, including communication records, routing decisions, automation activity and event changes.
      * @param body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @return a {@link RequestInformation}
      */
@@ -89,7 +89,7 @@ public class WithLeadItemRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Lists event records for one lead with paging, covering communication, routing, automation, and event changes.
+     * Review a leads event history one page at a time, including communication records, routing decisions, automation activity and event changes.
      * @param body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

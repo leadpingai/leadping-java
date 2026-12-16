@@ -36,7 +36,7 @@ public class WithEventItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/events/{eventId}", rawUrl);
     }
     /**
-     * Returns one event record by ID, including event type, timestamps, related entities, and summary payload data.
+     * Retrieve a lead event by ID to inspect its type, timestamps, related entities and summary before requesting the full event payload.
      * @return a {@link EventTableRow}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -50,7 +50,7 @@ public class WithEventItemRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Returns one event record by ID, including event type, timestamps, related entities, and summary payload data.
+     * Retrieve a lead event by ID to inspect its type, timestamps, related entities and summary before requesting the full event payload.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link EventTableRow}
      * @throws ProblemDetails When receiving a 400 status code
@@ -73,7 +73,7 @@ public class WithEventItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, EventTableRow::createFromDiscriminatorValue);
     }
     /**
-     * Returns one event record by ID, including event type, timestamps, related entities, and summary payload data.
+     * Retrieve a lead event by ID to inspect its type, timestamps, related entities and summary before requesting the full event payload.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -81,7 +81,7 @@ public class WithEventItemRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Returns one event record by ID, including event type, timestamps, related entities, and summary payload data.
+     * Retrieve a lead event by ID to inspect its type, timestamps, related entities and summary before requesting the full event payload.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

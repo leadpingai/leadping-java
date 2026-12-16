@@ -22,6 +22,10 @@ public class AppointmentInterval implements AdditionalDataHolder, Parsable {
      */
     private OffsetDateTime endAt;
     /**
+     * The external property
+     */
+    private Boolean external;
+    /**
      * Timestamp for start on the appointment interval.
      */
     private OffsetDateTime startAt;
@@ -58,13 +62,22 @@ public class AppointmentInterval implements AdditionalDataHolder, Parsable {
         return this.endAt;
     }
     /**
+     * Gets the external property value. The external property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getExternal() {
+        return this.external;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
         deserializerMap.put("endAt", (n) -> { this.setEndAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("external", (n) -> { this.setExternal(n.getBooleanValue()); });
         deserializerMap.put("startAt", (n) -> { this.setStartAt(n.getOffsetDateTimeValue()); });
         return deserializerMap;
     }
@@ -83,6 +96,7 @@ public class AppointmentInterval implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeOffsetDateTimeValue("endAt", this.getEndAt());
+        writer.writeBooleanValue("external", this.getExternal());
         writer.writeOffsetDateTimeValue("startAt", this.getStartAt());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -99,6 +113,13 @@ public class AppointmentInterval implements AdditionalDataHolder, Parsable {
      */
     public void setEndAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.endAt = value;
+    }
+    /**
+     * Sets the external property value. The external property
+     * @param value Value to set for the external property.
+     */
+    public void setExternal(@jakarta.annotation.Nullable final Boolean value) {
+        this.external = value;
     }
     /**
      * Sets the startAt property value. Timestamp for start on the appointment interval.

@@ -39,7 +39,7 @@ public class SmsRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Gets an item from the ai.leadping.openapi.sms.item collection
-     * @param smsEventId Unique identifier of the item
+     * @param smsEventId Identifier of the outbound SMS event filtered by the carrier.
      * @return a {@link WithSmsEventItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

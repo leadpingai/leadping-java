@@ -37,7 +37,7 @@ public class StatusRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/leads/{%2Did}/status", rawUrl);
     }
     /**
-     * Sets the lead&apos;s current structured status and records the change for audit, automation, and reporting.
+     * Sets the lead&apos;s current structured status and records the status change for audit history, automation triggers and reporting.
      * @param body Defines a lead status transition or correction, including its target status, effective time, source, and explanatory context.
      * @return a {@link LeadStatusChangeResponse}
      * @throws ProblemDetails When receiving a 400 status code
@@ -54,7 +54,7 @@ public class StatusRequestBuilder extends BaseRequestBuilder {
         return put(body, null);
     }
     /**
-     * Sets the lead&apos;s current structured status and records the change for audit, automation, and reporting.
+     * Sets the lead&apos;s current structured status and records the status change for audit history, automation triggers and reporting.
      * @param body Defines a lead status transition or correction, including its target status, effective time, source, and explanatory context.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link LeadStatusChangeResponse}
@@ -83,7 +83,7 @@ public class StatusRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, LeadStatusChangeResponse::createFromDiscriminatorValue);
     }
     /**
-     * Sets the lead&apos;s current structured status and records the change for audit, automation, and reporting.
+     * Sets the lead&apos;s current structured status and records the status change for audit history, automation triggers and reporting.
      * @param body Defines a lead status transition or correction, including its target status, effective time, source, and explanatory context.
      * @return a {@link RequestInformation}
      */
@@ -92,7 +92,7 @@ public class StatusRequestBuilder extends BaseRequestBuilder {
         return toPutRequestInformation(body, null);
     }
     /**
-     * Sets the lead&apos;s current structured status and records the change for audit, automation, and reporting.
+     * Sets the lead&apos;s current structured status and records the status change for audit history, automation triggers and reporting.
      * @param body Defines a lead status transition or correction, including its target status, effective time, source, and explanatory context.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

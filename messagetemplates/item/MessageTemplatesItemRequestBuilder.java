@@ -71,7 +71,7 @@ public class MessageTemplatesItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Boolean.class);
     }
     /**
-     * Use the template identifier returned by the organizations template list.
+     * Retrieve one reusable message draft using the template identifier returned by the organizations template list.
      * @return a {@link MessageTemplate}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -84,7 +84,7 @@ public class MessageTemplatesItemRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Use the template identifier returned by the organizations template list.
+     * Retrieve one reusable message draft using the template identifier returned by the organizations template list.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link MessageTemplate}
      * @throws ProblemDetails When receiving a 401 status code
@@ -168,7 +168,7 @@ public class MessageTemplatesItemRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Use the template identifier returned by the organizations template list.
+     * Retrieve one reusable message draft using the template identifier returned by the organizations template list.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -176,7 +176,7 @@ public class MessageTemplatesItemRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Use the template identifier returned by the organizations template list.
+     * Retrieve one reusable message draft using the template identifier returned by the organizations template list.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

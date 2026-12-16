@@ -37,7 +37,7 @@ public class FollowUpsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/leads/follow-ups{?continuation*,includeUpcoming*}", rawUrl);
     }
     /**
-     * Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+     * List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
      * @return a {@link PagedResultOfLeadFollowUpResponse}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -51,7 +51,7 @@ public class FollowUpsRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+     * List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link PagedResultOfLeadFollowUpResponse}
      * @throws ProblemDetails When receiving a 400 status code
@@ -74,7 +74,7 @@ public class FollowUpsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, PagedResultOfLeadFollowUpResponse::createFromDiscriminatorValue);
     }
     /**
-     * Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+     * List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -82,7 +82,7 @@ public class FollowUpsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+     * List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -104,7 +104,7 @@ public class FollowUpsRequestBuilder extends BaseRequestBuilder {
         return new FollowUpsRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+     * List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

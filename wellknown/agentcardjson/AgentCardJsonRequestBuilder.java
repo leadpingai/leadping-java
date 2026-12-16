@@ -9,7 +9,6 @@ import com.microsoft.kiota.RequestInformation;
 import com.microsoft.kiota.RequestOption;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
-import java.io.InputStream;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -37,25 +36,25 @@ public class AgentCardJsonRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Returns Leadping&apos;s public A2A Agent Card, including protocol capabilities, authentication requirements, input and output modes, and supported skills.
-     * @return a {@link InputStream}
+     * @return a {@link AgentCardGetResponse}
      * @throws ProblemDetails When receiving a 429 status code
      */
     @jakarta.annotation.Nullable
-    public InputStream get() {
+    public AgentCardGetResponse get() {
         return get(null);
     }
     /**
      * Returns Leadping&apos;s public A2A Agent Card, including protocol capabilities, authentication requirements, input and output modes, and supported skills.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link InputStream}
+     * @return a {@link AgentCardGetResponse}
      * @throws ProblemDetails When receiving a 429 status code
      */
     @jakarta.annotation.Nullable
-    public InputStream get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
+    public AgentCardGetResponse get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = toGetRequestInformation(requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
-        return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, InputStream.class);
+        return this.requestAdapter.send(requestInfo, errorMapping, AgentCardGetResponse::createFromDiscriminatorValue);
     }
     /**
      * Returns Leadping&apos;s public A2A Agent Card, including protocol capabilities, authentication requirements, input and output modes, and supported skills.
@@ -74,7 +73,7 @@ public class AgentCardJsonRequestBuilder extends BaseRequestBuilder {
     public RequestInformation toGetRequestInformation(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = new RequestInformation(HttpMethod.GET, urlTemplate, pathParameters);
         requestInfo.configure(requestConfiguration, GetRequestConfiguration::new);
-        requestInfo.headers.tryAdd("Accept", "application/problem+json");
+        requestInfo.headers.tryAdd("Accept", "application/json");
         return requestInfo;
     }
     /**

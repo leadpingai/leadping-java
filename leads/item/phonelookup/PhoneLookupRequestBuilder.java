@@ -36,7 +36,7 @@ public class PhoneLookupRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/leads/{%2Did}/phone-lookup", rawUrl);
     }
     /**
-     * Queue a new, billable phone identity lookup for a lead you can access. The API returns the lead once the request is accepted and runs the lookup asynchronously.
+     * Queue a billable phone identity lookup for a lead. Leadping returns the lead when it accepts the request and runs the lookup in the background.
      * @return a {@link LeadResponse}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -50,7 +50,7 @@ public class PhoneLookupRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * Queue a new, billable phone identity lookup for a lead you can access. The API returns the lead once the request is accepted and runs the lookup asynchronously.
+     * Queue a billable phone identity lookup for a lead. Leadping returns the lead when it accepts the request and runs the lookup in the background.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link LeadResponse}
      * @throws ProblemDetails When receiving a 400 status code
@@ -73,7 +73,7 @@ public class PhoneLookupRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, LeadResponse::createFromDiscriminatorValue);
     }
     /**
-     * Queue a new, billable phone identity lookup for a lead you can access. The API returns the lead once the request is accepted and runs the lookup asynchronously.
+     * Queue a billable phone identity lookup for a lead. Leadping returns the lead when it accepts the request and runs the lookup in the background.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -81,7 +81,7 @@ public class PhoneLookupRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * Queue a new, billable phone identity lookup for a lead you can access. The API returns the lead once the request is accepted and runs the lookup asynchronously.
+     * Queue a billable phone identity lookup for a lead. Leadping returns the lead when it accepts the request and runs the lookup in the background.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

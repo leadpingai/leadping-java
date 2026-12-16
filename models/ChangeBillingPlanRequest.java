@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Defines the input used for change billing plan.
+ * Identifies the billing plan to apply to the organization.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ChangeBillingPlanRequest implements AdditionalDataHolder, Parsable {

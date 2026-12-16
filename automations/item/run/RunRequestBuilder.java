@@ -36,7 +36,7 @@ public class RunRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/automations/{id}/run", rawUrl);
     }
     /**
-     * Starts the specified automation through its manual trigger and returns the newly created execution record.
+     * Start an automation through its manual trigger and use the returned execution record to track the progress of the new run.
      * @return a {@link AutomationRunRecord}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -50,7 +50,7 @@ public class RunRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * Starts the specified automation through its manual trigger and returns the newly created execution record.
+     * Start an automation through its manual trigger and use the returned execution record to track the progress of the new run.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link AutomationRunRecord}
      * @throws ProblemDetails When receiving a 400 status code
@@ -73,7 +73,7 @@ public class RunRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, AutomationRunRecord::createFromDiscriminatorValue);
     }
     /**
-     * Starts the specified automation through its manual trigger and returns the newly created execution record.
+     * Start an automation through its manual trigger and use the returned execution record to track the progress of the new run.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -81,7 +81,7 @@ public class RunRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * Starts the specified automation through its manual trigger and returns the newly created execution record.
+     * Start an automation through its manual trigger and use the returned execution record to track the progress of the new run.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

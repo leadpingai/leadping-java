@@ -107,7 +107,7 @@ public class MyRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {
         /**
-         * The period end.
+         * End of the usage reporting period.
          */
         @jakarta.annotation.Nullable
         public OffsetDateTime periodEnd;

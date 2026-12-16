@@ -30,7 +30,7 @@ public class OrganizationsRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Gets an item from the ai.leadping.openapi.organizations.item collection
-     * @param id Unique identifier of the item
+     * @param id Identifier of the organization whose calling preferences will change.
      * @return a {@link OrganizationsItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

@@ -37,7 +37,7 @@ public class SpendLimitsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/wallets/me/spend-limits", rawUrl);
     }
     /**
-     * Returns organization and channel budgets and usage in the current UTC periods.
+     * Returns spending limits and current usage for the organization and each channel, measured over the applicable UTC periods.
      * @return a {@link SpendLimitsResponse}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -50,7 +50,7 @@ public class SpendLimitsRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Returns organization and channel budgets and usage in the current UTC periods.
+     * Returns spending limits and current usage for the organization and each channel, measured over the applicable UTC periods.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link SpendLimitsResponse}
      * @throws ProblemDetails When receiving a 401 status code
@@ -114,7 +114,7 @@ public class SpendLimitsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, SpendLimitsResponse::createFromDiscriminatorValue);
     }
     /**
-     * Returns organization and channel budgets and usage in the current UTC periods.
+     * Returns spending limits and current usage for the organization and each channel, measured over the applicable UTC periods.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -122,7 +122,7 @@ public class SpendLimitsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Returns organization and channel budgets and usage in the current UTC periods.
+     * Returns spending limits and current usage for the organization and each channel, measured over the applicable UTC periods.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

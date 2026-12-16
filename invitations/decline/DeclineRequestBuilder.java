@@ -10,7 +10,7 @@ import com.microsoft.kiota.RequestInformation;
 import com.microsoft.kiota.RequestOption;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
-import java.io.InputStream;
+import com.microsoft.kiota.serialization.UntypedNode;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -39,7 +39,7 @@ public class DeclineRequestBuilder extends BaseRequestBuilder {
     /**
      * Decline a Leadping organization invitation without signing in. Submit the token from the invitation link to identify the invite you want to decline.
      * @param body Supplies the secret invitation token from the recipients email link.
-     * @return a {@link InputStream}
+     * @return a {@link UntypedNode}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 404 status code
      * @throws ProblemDetails When receiving a 409 status code
@@ -49,14 +49,14 @@ public class DeclineRequestBuilder extends BaseRequestBuilder {
      * @throws ProblemDetails When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public InputStream post(@jakarta.annotation.Nonnull final OrganizationInvitationTokenRequest body) {
+    public UntypedNode post(@jakarta.annotation.Nonnull final OrganizationInvitationTokenRequest body) {
         return post(body, null);
     }
     /**
      * Decline a Leadping organization invitation without signing in. Submit the token from the invitation link to identify the invite you want to decline.
      * @param body Supplies the secret invitation token from the recipients email link.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link InputStream}
+     * @return a {@link UntypedNode}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 404 status code
      * @throws ProblemDetails When receiving a 409 status code
@@ -66,7 +66,7 @@ public class DeclineRequestBuilder extends BaseRequestBuilder {
      * @throws ProblemDetails When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public InputStream post(@jakarta.annotation.Nonnull final OrganizationInvitationTokenRequest body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
+    public UntypedNode post(@jakarta.annotation.Nonnull final OrganizationInvitationTokenRequest body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
         Objects.requireNonNull(body);
         final RequestInformation requestInfo = toPostRequestInformation(body, requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
@@ -77,7 +77,7 @@ public class DeclineRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("429", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("500", ProblemDetails::createFromDiscriminatorValue);
         errorMapping.put("503", ProblemDetails::createFromDiscriminatorValue);
-        return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, InputStream.class);
+        return this.requestAdapter.send(requestInfo, errorMapping, UntypedNode::createFromDiscriminatorValue);
     }
     /**
      * Decline a Leadping organization invitation without signing in. Submit the token from the invitation link to identify the invite you want to decline.
@@ -99,7 +99,7 @@ public class DeclineRequestBuilder extends BaseRequestBuilder {
         Objects.requireNonNull(body);
         final RequestInformation requestInfo = new RequestInformation(HttpMethod.POST, urlTemplate, pathParameters);
         requestInfo.configure(requestConfiguration, PostRequestConfiguration::new);
-        requestInfo.headers.tryAdd("Accept", "application/json, application/problem+json");
+        requestInfo.headers.tryAdd("Accept", "application/json");
         requestInfo.setContentFromParsable(requestAdapter, "application/json", body);
         return requestInfo;
     }

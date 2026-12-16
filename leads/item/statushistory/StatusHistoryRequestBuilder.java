@@ -45,7 +45,7 @@ public class StatusHistoryRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/leads/{%2Did}/status-history", rawUrl);
     }
     /**
-     * Lists lead status change outcome history for one lead, including prior outcomes, notes, follow-up context, timestamps, and actor details used for audit review.
+     * Review status changes for one lead, including previous outcomes, notes, follow-up details, timestamps and the person who made each change.
      * @return a {@link java.util.List<LeadStatusChangeResponse>}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -59,7 +59,7 @@ public class StatusHistoryRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Lists lead status change outcome history for one lead, including prior outcomes, notes, follow-up context, timestamps, and actor details used for audit review.
+     * Review status changes for one lead, including previous outcomes, notes, follow-up details, timestamps and the person who made each change.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link java.util.List<LeadStatusChangeResponse>}
      * @throws ProblemDetails When receiving a 400 status code
@@ -82,7 +82,7 @@ public class StatusHistoryRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendCollection(requestInfo, errorMapping, LeadStatusChangeResponse::createFromDiscriminatorValue);
     }
     /**
-     * Lists lead status change outcome history for one lead, including prior outcomes, notes, follow-up context, timestamps, and actor details used for audit review.
+     * Review status changes for one lead, including previous outcomes, notes, follow-up details, timestamps and the person who made each change.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -90,7 +90,7 @@ public class StatusHistoryRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Lists lead status change outcome history for one lead, including prior outcomes, notes, follow-up context, timestamps, and actor details used for audit review.
+     * Review status changes for one lead, including previous outcomes, notes, follow-up details, timestamps and the person who made each change.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

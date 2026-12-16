@@ -36,7 +36,7 @@ public class WithOptedInItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/suppressions/admin/leads/{leadId}/{channel}/{optedIn}", rawUrl);
     }
     /**
-     * Records the opt-in or opt-out for the specified lead and channel.
+     * As a platform administrator, record a leads opt-in or opt-out for SMS or voice calls. The change applies only to the selected channel.
      * @return a {@link SuppressionCheckResult}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -49,7 +49,7 @@ public class WithOptedInItemRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * Records the opt-in or opt-out for the specified lead and channel.
+     * As a platform administrator, record a leads opt-in or opt-out for SMS or voice calls. The change applies only to the selected channel.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link SuppressionCheckResult}
      * @throws ProblemDetails When receiving a 400 status code
@@ -70,7 +70,7 @@ public class WithOptedInItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, SuppressionCheckResult::createFromDiscriminatorValue);
     }
     /**
-     * Records the opt-in or opt-out for the specified lead and channel.
+     * As a platform administrator, record a leads opt-in or opt-out for SMS or voice calls. The change applies only to the selected channel.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -78,7 +78,7 @@ public class WithOptedInItemRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * Records the opt-in or opt-out for the specified lead and channel.
+     * As a platform administrator, record a leads opt-in or opt-out for SMS or voice calls. The change applies only to the selected channel.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

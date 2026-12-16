@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Media attached to an SMS/MMS conversation event.
+ * Media file attached to a message in an SMS or MMS conversation.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class MessageMediaAttachment implements AdditionalDataHolder, Parsable {

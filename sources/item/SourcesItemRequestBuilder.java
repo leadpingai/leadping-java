@@ -55,7 +55,7 @@ public class SourcesItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/sources/{id}", rawUrl);
     }
     /**
-     * Deletes a lead source from the current organization so it can no longer accept or route newly captured leads.
+     * Delete a lead source from the current organization to stop it from accepting new leads or routing them to the sales team.
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -67,7 +67,7 @@ public class SourcesItemRequestBuilder extends BaseRequestBuilder {
         delete(null);
     }
     /**
-     * Deletes a lead source from the current organization so it can no longer accept or route newly captured leads.
+     * Delete a lead source from the current organization to stop it from accepting new leads or routing them to the sales team.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -168,7 +168,7 @@ public class SourcesItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, SourceResponse::createFromDiscriminatorValue);
     }
     /**
-     * Deletes a lead source from the current organization so it can no longer accept or route newly captured leads.
+     * Delete a lead source from the current organization to stop it from accepting new leads or routing them to the sales team.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -176,7 +176,7 @@ public class SourcesItemRequestBuilder extends BaseRequestBuilder {
         return toDeleteRequestInformation(null);
     }
     /**
-     * Deletes a lead source from the current organization so it can no longer accept or route newly captured leads.
+     * Delete a lead source from the current organization to stop it from accepting new leads or routing them to the sales team.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

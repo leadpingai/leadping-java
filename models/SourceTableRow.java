@@ -42,6 +42,10 @@ public class SourceTableRow implements AdditionalDataHolder, Parsable {
      */
     private Boolean automaticPhoneLookup;
     /**
+     * Whether this source is eligible for lead file imports.
+     */
+    private Boolean canImportLeads;
+    /**
      * Indicates whether the organization or sender passed compliance review.
      */
     private Boolean complianceApproved;
@@ -85,6 +89,10 @@ public class SourceTableRow implements AdditionalDataHolder, Parsable {
      * Whether this record belongs to demo data.
      */
     private Boolean isDemo;
+    /**
+     * Whether this is the organization&apos;s default file upload source.
+     */
+    private Boolean isFileUploadSource;
     /**
      * UTC timestamp when this source most recently delivered a lead to Leadping.
      */
@@ -194,6 +202,14 @@ public class SourceTableRow implements AdditionalDataHolder, Parsable {
         return this.automaticPhoneLookup;
     }
     /**
+     * Gets the canImportLeads property value. Whether this source is eligible for lead file imports.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getCanImportLeads() {
+        return this.canImportLeads;
+    }
+    /**
      * Gets the complianceApproved property value. Indicates whether the organization or sender passed compliance review.
      * @return a {@link Boolean}
      */
@@ -263,13 +279,14 @@ public class SourceTableRow implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(26);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(28);
         deserializerMap.put("apiKeyLastUsedAt", (n) -> { this.setApiKeyLastUsedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("apiKeyPreview", (n) -> { this.setApiKeyPreview(n.getStringValue()); });
         deserializerMap.put("apiKeyRotatedAt", (n) -> { this.setApiKeyRotatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("apiKeyTotalUses", (n) -> { this.setApiKeyTotalUses(n.getLongValue()); });
         deserializerMap.put("automaticConsentValidation", (n) -> { this.setAutomaticConsentValidation(n.getBooleanValue()); });
         deserializerMap.put("automaticPhoneLookup", (n) -> { this.setAutomaticPhoneLookup(n.getBooleanValue()); });
+        deserializerMap.put("canImportLeads", (n) -> { this.setCanImportLeads(n.getBooleanValue()); });
         deserializerMap.put("complianceApproved", (n) -> { this.setComplianceApproved(n.getBooleanValue()); });
         deserializerMap.put("costPerLead", (n) -> { this.setCostPerLead(n.getDoubleValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
@@ -281,6 +298,7 @@ public class SourceTableRow implements AdditionalDataHolder, Parsable {
         deserializerMap.put("firstLeadReceivedAt", (n) -> { this.setFirstLeadReceivedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("isDemo", (n) -> { this.setIsDemo(n.getBooleanValue()); });
+        deserializerMap.put("isFileUploadSource", (n) -> { this.setIsFileUploadSource(n.getBooleanValue()); });
         deserializerMap.put("lastLeadReceivedAt", (n) -> { this.setLastLeadReceivedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("modifiedAt", (n) -> { this.setModifiedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("modifiedByUser", (n) -> { this.setModifiedByUser(n.getObjectValue(SourceTableRowModifiedByUser::createFromDiscriminatorValue)); });
@@ -315,6 +333,14 @@ public class SourceTableRow implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public Boolean getIsDemo() {
         return this.isDemo;
+    }
+    /**
+     * Gets the isFileUploadSource property value. Whether this is the organization&apos;s default file upload source.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getIsFileUploadSource() {
+        return this.isFileUploadSource;
     }
     /**
      * Gets the lastLeadReceivedAt property value. UTC timestamp when this source most recently delivered a lead to Leadping.
@@ -400,6 +426,7 @@ public class SourceTableRow implements AdditionalDataHolder, Parsable {
         writer.writeLongValue("apiKeyTotalUses", this.getApiKeyTotalUses());
         writer.writeBooleanValue("automaticConsentValidation", this.getAutomaticConsentValidation());
         writer.writeBooleanValue("automaticPhoneLookup", this.getAutomaticPhoneLookup());
+        writer.writeBooleanValue("canImportLeads", this.getCanImportLeads());
         writer.writeBooleanValue("complianceApproved", this.getComplianceApproved());
         writer.writeDoubleValue("costPerLead", this.getCostPerLead());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
@@ -411,6 +438,7 @@ public class SourceTableRow implements AdditionalDataHolder, Parsable {
         writer.writeOffsetDateTimeValue("firstLeadReceivedAt", this.getFirstLeadReceivedAt());
         writer.writeStringValue("id", this.getId());
         writer.writeBooleanValue("isDemo", this.getIsDemo());
+        writer.writeBooleanValue("isFileUploadSource", this.getIsFileUploadSource());
         writer.writeOffsetDateTimeValue("lastLeadReceivedAt", this.getLastLeadReceivedAt());
         writer.writeOffsetDateTimeValue("modifiedAt", this.getModifiedAt());
         writer.writeObjectValue("modifiedByUser", this.getModifiedByUser());
@@ -470,6 +498,13 @@ public class SourceTableRow implements AdditionalDataHolder, Parsable {
      */
     public void setAutomaticPhoneLookup(@jakarta.annotation.Nullable final Boolean value) {
         this.automaticPhoneLookup = value;
+    }
+    /**
+     * Sets the canImportLeads property value. Whether this source is eligible for lead file imports.
+     * @param value Value to set for the canImportLeads property.
+     */
+    public void setCanImportLeads(@jakarta.annotation.Nullable final Boolean value) {
+        this.canImportLeads = value;
     }
     /**
      * Sets the complianceApproved property value. Indicates whether the organization or sender passed compliance review.
@@ -547,6 +582,13 @@ public class SourceTableRow implements AdditionalDataHolder, Parsable {
      */
     public void setIsDemo(@jakarta.annotation.Nullable final Boolean value) {
         this.isDemo = value;
+    }
+    /**
+     * Sets the isFileUploadSource property value. Whether this is the organization&apos;s default file upload source.
+     * @param value Value to set for the isFileUploadSource property.
+     */
+    public void setIsFileUploadSource(@jakarta.annotation.Nullable final Boolean value) {
+        this.isFileUploadSource = value;
     }
     /**
      * Sets the lastLeadReceivedAt property value. UTC timestamp when this source most recently delivered a lead to Leadping.

@@ -36,7 +36,7 @@ public class RemoveAudienceRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/automations/{id}/remove-audience", rawUrl);
     }
     /**
-     * Returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
+     * Returns 202 when the removal is queued. The background job then cancels open runs for the selected leads in this automation.
      * @param body Runs an automation for a server-resolved audience, omitting leads the user unchecked.
      * @return a {@link Boolean}
      * @throws ProblemDetails When receiving a 400 status code
@@ -52,7 +52,7 @@ public class RemoveAudienceRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
+     * Returns 202 when the removal is queued. The background job then cancels open runs for the selected leads in this automation.
      * @param body Runs an automation for a server-resolved audience, omitting leads the user unchecked.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Boolean}
@@ -79,7 +79,7 @@ public class RemoveAudienceRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Boolean.class);
     }
     /**
-     * Returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
+     * Returns 202 when the removal is queued. The background job then cancels open runs for the selected leads in this automation.
      * @param body Runs an automation for a server-resolved audience, omitting leads the user unchecked.
      * @return a {@link RequestInformation}
      */
@@ -88,7 +88,7 @@ public class RemoveAudienceRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
+     * Returns 202 when the removal is queued. The background job then cancels open runs for the selected leads in this automation.
      * @param body Runs an automation for a server-resolved audience, omitting leads the user unchecked.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

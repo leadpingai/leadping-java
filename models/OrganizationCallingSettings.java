@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Organization preferences for call processing.
+ * Organization preferences for call recording, transcription and AI summaries.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class OrganizationCallingSettings implements AdditionalDataHolder, Parsable {

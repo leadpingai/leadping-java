@@ -21,7 +21,7 @@ public class ApiKeysRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Gets an item from the ai.leadping.openapi.organizations.apiKeys.item collection
-     * @param id The API key ID.
+     * @param id Identifier of the organization API key to preview.
      * @return a {@link ApiKeysItemRequestBuilder}
      */
     @jakarta.annotation.Nonnull

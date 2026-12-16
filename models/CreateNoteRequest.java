@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Defines the input used for create note.
+ * Text to record when adding a note to a conversation.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class CreateNoteRequest implements AdditionalDataHolder, Parsable {

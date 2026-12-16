@@ -36,7 +36,7 @@ public class WithSmsEventItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/events/sms/{smsEventId}", rawUrl);
     }
     /**
-     * Returns one SMS event, including message metadata, provider status, related lead, and delivery context.
+     * Retrieve a single SMS event by ID to review message metadata, provider status, delivery details and the lead associated with the message.
      * @return a {@link SmsEventTableRow}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -50,7 +50,7 @@ public class WithSmsEventItemRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Returns one SMS event, including message metadata, provider status, related lead, and delivery context.
+     * Retrieve a single SMS event by ID to review message metadata, provider status, delivery details and the lead associated with the message.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link SmsEventTableRow}
      * @throws ProblemDetails When receiving a 400 status code
@@ -73,7 +73,7 @@ public class WithSmsEventItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, SmsEventTableRow::createFromDiscriminatorValue);
     }
     /**
-     * Returns one SMS event, including message metadata, provider status, related lead, and delivery context.
+     * Retrieve a single SMS event by ID to review message metadata, provider status, delivery details and the lead associated with the message.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -81,7 +81,7 @@ public class WithSmsEventItemRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Returns one SMS event, including message metadata, provider status, related lead, and delivery context.
+     * Retrieve a single SMS event by ID to review message metadata, provider status, delivery details and the lead associated with the message.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

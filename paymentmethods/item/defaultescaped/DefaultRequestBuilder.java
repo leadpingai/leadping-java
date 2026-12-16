@@ -36,7 +36,7 @@ public class DefaultRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/payment-methods/{id}/default", rawUrl);
     }
     /**
-     * Sets a payment method as the default for the current organization&apos;s future invoices and billing activity.
+     * Choose a payment method to use by default for future invoices and other billing activity in the current organization.
      * @return a {@link StripePaymentMethodResponse}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -50,7 +50,7 @@ public class DefaultRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * Sets a payment method as the default for the current organization&apos;s future invoices and billing activity.
+     * Choose a payment method to use by default for future invoices and other billing activity in the current organization.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link StripePaymentMethodResponse}
      * @throws ProblemDetails When receiving a 400 status code
@@ -73,7 +73,7 @@ public class DefaultRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, StripePaymentMethodResponse::createFromDiscriminatorValue);
     }
     /**
-     * Sets a payment method as the default for the current organization&apos;s future invoices and billing activity.
+     * Choose a payment method to use by default for future invoices and other billing activity in the current organization.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -81,7 +81,7 @@ public class DefaultRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * Sets a payment method as the default for the current organization&apos;s future invoices and billing activity.
+     * Choose a payment method to use by default for future invoices and other billing activity in the current organization.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

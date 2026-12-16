@@ -17,7 +17,7 @@ public class LeadRequest implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * Business represented by a lead contact.
+     * Business information for the company represented by a lead contact.
      */
     private LeadRequestCompany company;
     /**
@@ -41,7 +41,7 @@ public class LeadRequest implements AdditionalDataHolder, Parsable {
      */
     private String id;
     /**
-     * The service or purchase requested by a lead.
+     * Details of the service or purchase requested by a lead.
      */
     private LeadRequestInquiry inquiry;
     /**
@@ -89,7 +89,7 @@ public class LeadRequest implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the company property value. Business represented by a lead contact.
+     * Gets the company property value. Business information for the company represented by a lead contact.
      * @return a {@link LeadRequestCompany}
      */
     @jakarta.annotation.Nullable
@@ -158,7 +158,7 @@ public class LeadRequest implements AdditionalDataHolder, Parsable {
         return this.id;
     }
     /**
-     * Gets the inquiry property value. The service or purchase requested by a lead.
+     * Gets the inquiry property value. Details of the service or purchase requested by a lead.
      * @return a {@link LeadRequestInquiry}
      */
     @jakarta.annotation.Nullable
@@ -233,7 +233,7 @@ public class LeadRequest implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the company property value. Business represented by a lead contact.
+     * Sets the company property value. Business information for the company represented by a lead contact.
      * @param value Value to set for the company property.
      */
     public void setCompany(@jakarta.annotation.Nullable final LeadRequestCompany value) {
@@ -275,7 +275,7 @@ public class LeadRequest implements AdditionalDataHolder, Parsable {
         this.id = value;
     }
     /**
-     * Sets the inquiry property value. The service or purchase requested by a lead.
+     * Sets the inquiry property value. Details of the service or purchase requested by a lead.
      * @param value Value to set for the inquiry property.
      */
     public void setInquiry(@jakarta.annotation.Nullable final LeadRequestInquiry value) {

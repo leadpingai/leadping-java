@@ -21,7 +21,7 @@ public class SourceCredentialIssueResponse implements AdditionalDataHolder, Pars
      */
     private String secret;
     /**
-     * Describes lead source data returned by Leadping.
+     * Lead source configuration and identifying information for attribution.
      */
     private SourceResponse source;
     /**
@@ -68,7 +68,7 @@ public class SourceCredentialIssueResponse implements AdditionalDataHolder, Pars
         return this.secret;
     }
     /**
-     * Gets the source property value. Describes lead source data returned by Leadping.
+     * Gets the source property value. Lead source configuration and identifying information for attribution.
      * @return a {@link SourceResponse}
      */
     @jakarta.annotation.Nullable
@@ -100,7 +100,7 @@ public class SourceCredentialIssueResponse implements AdditionalDataHolder, Pars
         this.secret = value;
     }
     /**
-     * Sets the source property value. Describes lead source data returned by Leadping.
+     * Sets the source property value. Lead source configuration and identifying information for attribution.
      * @param value Value to set for the source property.
      */
     public void setSource(@jakarta.annotation.Nullable final SourceResponse value) {

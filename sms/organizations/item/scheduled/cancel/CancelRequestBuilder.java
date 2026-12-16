@@ -35,7 +35,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/sms/organizations/{organizationId}/scheduled/cancel", rawUrl);
     }
     /**
-     * Returns the number of scheduled messages cancelled for the specified organization.
+     * Cancels scheduled SMS messages for the specified organization and returns the number of messages that were cancelled.
      * @return a {@link Integer}
      * @throws ProblemDetails When receiving a 401 status code
      * @throws ProblemDetails When receiving a 403 status code
@@ -47,7 +47,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
         return post(null);
     }
     /**
-     * Returns the number of scheduled messages cancelled for the specified organization.
+     * Cancels scheduled SMS messages for the specified organization and returns the number of messages that were cancelled.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Integer}
      * @throws ProblemDetails When receiving a 401 status code
@@ -66,7 +66,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Integer.class);
     }
     /**
-     * Returns the number of scheduled messages cancelled for the specified organization.
+     * Cancels scheduled SMS messages for the specified organization and returns the number of messages that were cancelled.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -74,7 +74,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(null);
     }
     /**
-     * Returns the number of scheduled messages cancelled for the specified organization.
+     * Cancels scheduled SMS messages for the specified organization and returns the number of messages that were cancelled.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

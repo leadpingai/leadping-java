@@ -86,7 +86,7 @@ public class SuppressionsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/suppressions", rawUrl);
     }
     /**
-     * Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
+     * Create, update or reactivate a suppression in the current organization. Matching entries keep their ID, and created is true only for new entries.
      * @param body Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.
      * @return a {@link SuppressionUpsertResponse}
      * @throws ProblemDetails When receiving a 400 status code
@@ -102,7 +102,7 @@ public class SuppressionsRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
+     * Create, update or reactivate a suppression in the current organization. Matching entries keep their ID, and created is true only for new entries.
      * @param body Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link SuppressionUpsertResponse}
@@ -129,7 +129,7 @@ public class SuppressionsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, SuppressionUpsertResponse::createFromDiscriminatorValue);
     }
     /**
-     * Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
+     * Create, update or reactivate a suppression in the current organization. Matching entries keep their ID, and created is true only for new entries.
      * @param body Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.
      * @return a {@link RequestInformation}
      */
@@ -138,7 +138,7 @@ public class SuppressionsRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Creates the suppression if it does not exist. Matches within the current organization by channel, normalizedrecipient and suppression source. A matching entry keeps its ID and is updated or reactivated according tothe suppression history. The created field reports whether this request inserted the entry.
+     * Create, update or reactivate a suppression in the current organization. Matching entries keep their ID, and created is true only for new entries.
      * @param body Defines a recipient and communication channel to suppress, release, or check before Leadping sends outreach.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

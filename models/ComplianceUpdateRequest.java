@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Defines the input used for compliance update.
+ * Compliance settings to apply and the source of the update.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ComplianceUpdateRequest implements AdditionalDataHolder, Parsable {

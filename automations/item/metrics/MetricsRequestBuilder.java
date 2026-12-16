@@ -38,7 +38,7 @@ public class MetricsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/automations/{id}/metrics?end={end}&start={start}{&timeZoneId*}", rawUrl);
     }
     /**
-     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+     * Select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
      * @return a {@link java.util.List<AutomationMetricsDay>}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -52,7 +52,7 @@ public class MetricsRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+     * Select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link java.util.List<AutomationMetricsDay>}
      * @throws ProblemDetails When receiving a 400 status code
@@ -75,7 +75,7 @@ public class MetricsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendCollection(requestInfo, errorMapping, AutomationMetricsDay::createFromDiscriminatorValue);
     }
     /**
-     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+     * Select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -83,7 +83,7 @@ public class MetricsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+     * Select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -105,7 +105,7 @@ public class MetricsRequestBuilder extends BaseRequestBuilder {
         return new MetricsRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+     * Select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

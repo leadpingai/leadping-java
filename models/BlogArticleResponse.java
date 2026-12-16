@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Represents a blog article response.
+ * Published article content, author, publication dates and search metadata.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class BlogArticleResponse implements AdditionalDataHolder, Parsable {

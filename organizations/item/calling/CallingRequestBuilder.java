@@ -37,7 +37,7 @@ public class CallingRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/organizations/{id}/calling", rawUrl);
     }
     /**
-     * Update organization calling preferences.
+     * Updates call recording, transcription and AI summary preferences for the organization. Omitted settings keep their current values.
      * @param body Updates the supplied calling preferences and preserves omitted values.
      * @return a {@link OrganizationCallingSettings}
      * @throws ProblemDetails When receiving a 401 status code
@@ -49,7 +49,7 @@ public class CallingRequestBuilder extends BaseRequestBuilder {
         return put(body, null);
     }
     /**
-     * Update organization calling preferences.
+     * Updates call recording, transcription and AI summary preferences for the organization. Omitted settings keep their current values.
      * @param body Updates the supplied calling preferences and preserves omitted values.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link OrganizationCallingSettings}
@@ -68,7 +68,7 @@ public class CallingRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, OrganizationCallingSettings::createFromDiscriminatorValue);
     }
     /**
-     * Update organization calling preferences.
+     * Updates call recording, transcription and AI summary preferences for the organization. Omitted settings keep their current values.
      * @param body Updates the supplied calling preferences and preserves omitted values.
      * @return a {@link RequestInformation}
      */
@@ -77,7 +77,7 @@ public class CallingRequestBuilder extends BaseRequestBuilder {
         return toPutRequestInformation(body, null);
     }
     /**
-     * Update organization calling preferences.
+     * Updates call recording, transcription and AI summary preferences for the organization. Omitted settings keep their current values.
      * @param body Updates the supplied calling preferences and preserves omitted values.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

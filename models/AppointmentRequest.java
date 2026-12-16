@@ -43,6 +43,10 @@ public class AppointmentRequest implements AdditionalDataHolder, Parsable {
      */
     private String notes;
     /**
+     * Confirms a manual booking despite an external calendar conflict.
+     */
+    private Boolean overrideGoogleBusy;
+    /**
      * Timestamp for start on the appointment.
      */
     private OffsetDateTime startAt;
@@ -116,13 +120,14 @@ public class AppointmentRequest implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
         deserializerMap.put("assignedToUserId", (n) -> { this.setAssignedToUserId(n.getStringValue()); });
         deserializerMap.put("creationId", (n) -> { this.setCreationId(n.getUUIDValue()); });
         deserializerMap.put("endAt", (n) -> { this.setEndAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("expectedRevision", (n) -> { this.setExpectedRevision(n.getLongValue()); });
         deserializerMap.put("leadId", (n) -> { this.setLeadId(n.getStringValue()); });
         deserializerMap.put("notes", (n) -> { this.setNotes(n.getStringValue()); });
+        deserializerMap.put("overrideGoogleBusy", (n) -> { this.setOverrideGoogleBusy(n.getBooleanValue()); });
         deserializerMap.put("startAt", (n) -> { this.setStartAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("timeZoneId", (n) -> { this.setTimeZoneId(n.getStringValue()); });
         deserializerMap.put("title", (n) -> { this.setTitle(n.getStringValue()); });
@@ -143,6 +148,14 @@ public class AppointmentRequest implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public String getNotes() {
         return this.notes;
+    }
+    /**
+     * Gets the overrideGoogleBusy property value. Confirms a manual booking despite an external calendar conflict.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getOverrideGoogleBusy() {
+        return this.overrideGoogleBusy;
     }
     /**
      * Gets the startAt property value. Timestamp for start on the appointment.
@@ -180,6 +193,7 @@ public class AppointmentRequest implements AdditionalDataHolder, Parsable {
         writer.writeLongValue("expectedRevision", this.getExpectedRevision());
         writer.writeStringValue("leadId", this.getLeadId());
         writer.writeStringValue("notes", this.getNotes());
+        writer.writeBooleanValue("overrideGoogleBusy", this.getOverrideGoogleBusy());
         writer.writeOffsetDateTimeValue("startAt", this.getStartAt());
         writer.writeStringValue("timeZoneId", this.getTimeZoneId());
         writer.writeStringValue("title", this.getTitle());
@@ -233,6 +247,13 @@ public class AppointmentRequest implements AdditionalDataHolder, Parsable {
      */
     public void setNotes(@jakarta.annotation.Nullable final String value) {
         this.notes = value;
+    }
+    /**
+     * Sets the overrideGoogleBusy property value. Confirms a manual booking despite an external calendar conflict.
+     * @param value Value to set for the overrideGoogleBusy property.
+     */
+    public void setOverrideGoogleBusy(@jakarta.annotation.Nullable final Boolean value) {
+        this.overrideGoogleBusy = value;
     }
     /**
      * Sets the startAt property value. Timestamp for start on the appointment.

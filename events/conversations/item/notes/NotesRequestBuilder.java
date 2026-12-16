@@ -50,8 +50,8 @@ public class NotesRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/events/conversations/{conversationId}/notes", rawUrl);
     }
     /**
-     * Creates a note event on a conversation so users can document lead context, handoffs, and follow-up details.
-     * @param body Defines the input used for create note.
+     * Add a note to a conversation to record details about the lead, share context with another team member or document the next follow-up.
+     * @param body Text to record when adding a note to a conversation.
      * @return a {@link EventTableRow}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -66,8 +66,8 @@ public class NotesRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Creates a note event on a conversation so users can document lead context, handoffs, and follow-up details.
-     * @param body Defines the input used for create note.
+     * Add a note to a conversation to record details about the lead, share context with another team member or document the next follow-up.
+     * @param body Text to record when adding a note to a conversation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link EventTableRow}
      * @throws ProblemDetails When receiving a 400 status code
@@ -93,8 +93,8 @@ public class NotesRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, EventTableRow::createFromDiscriminatorValue);
     }
     /**
-     * Creates a note event on a conversation so users can document lead context, handoffs, and follow-up details.
-     * @param body Defines the input used for create note.
+     * Add a note to a conversation to record details about the lead, share context with another team member or document the next follow-up.
+     * @param body Text to record when adding a note to a conversation.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -102,8 +102,8 @@ public class NotesRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Creates a note event on a conversation so users can document lead context, handoffs, and follow-up details.
-     * @param body Defines the input used for create note.
+     * Add a note to a conversation to record details about the lead, share context with another team member or document the next follow-up.
+     * @param body Text to record when adding a note to a conversation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

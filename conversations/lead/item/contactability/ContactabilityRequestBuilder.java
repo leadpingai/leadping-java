@@ -36,7 +36,7 @@ public class ContactabilityRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/conversations/lead/{leadId}/contactability", rawUrl);
     }
     /**
-     * Evaluates current contact hours, suppression, and consent rules for the lead without initiating contact.
+     * Check whether you can manually call or text a lead under current contact hours, suppression and consent rules without contacting the lead.
      * @return a {@link LeadContactabilityResponse}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -50,7 +50,7 @@ public class ContactabilityRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Evaluates current contact hours, suppression, and consent rules for the lead without initiating contact.
+     * Check whether you can manually call or text a lead under current contact hours, suppression and consent rules without contacting the lead.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link LeadContactabilityResponse}
      * @throws ProblemDetails When receiving a 400 status code
@@ -73,7 +73,7 @@ public class ContactabilityRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, LeadContactabilityResponse::createFromDiscriminatorValue);
     }
     /**
-     * Evaluates current contact hours, suppression, and consent rules for the lead without initiating contact.
+     * Check whether you can manually call or text a lead under current contact hours, suppression and consent rules without contacting the lead.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -81,7 +81,7 @@ public class ContactabilityRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Evaluates current contact hours, suppression, and consent rules for the lead without initiating contact.
+     * Check whether you can manually call or text a lead under current contact hours, suppression and consent rules without contacting the lead.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

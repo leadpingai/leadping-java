@@ -37,7 +37,7 @@ public class OutboundReadinessRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/conversations/{conversation%2Did}/outbound-readiness{?voice*}", rawUrl);
     }
     /**
-     * Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+     * Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
      * @return a {@link OutgoingNumberSelectionResponse}
      * @throws ProblemDetails When receiving a 400 status code
      * @throws ProblemDetails When receiving a 401 status code
@@ -51,7 +51,7 @@ public class OutboundReadinessRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+     * Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link OutgoingNumberSelectionResponse}
      * @throws ProblemDetails When receiving a 400 status code
@@ -74,7 +74,7 @@ public class OutboundReadinessRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, OutgoingNumberSelectionResponse::createFromDiscriminatorValue);
     }
     /**
-     * Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+     * Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -82,7 +82,7 @@ public class OutboundReadinessRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+     * Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -104,7 +104,7 @@ public class OutboundReadinessRequestBuilder extends BaseRequestBuilder {
         return new OutboundReadinessRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+     * Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

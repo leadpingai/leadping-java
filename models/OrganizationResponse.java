@@ -86,7 +86,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
      */
     private String calledLeadStatusId;
     /**
-     * Organization preferences for call processing.
+     * Organization preferences for call recording, transcription and AI summaries.
      */
     private OrganizationCallingSettings callingSettings;
     /**
@@ -370,7 +370,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         return this.calledLeadStatusId;
     }
     /**
-     * Gets the callingSettings property value. Organization preferences for call processing.
+     * Gets the callingSettings property value. Organization preferences for call recording, transcription and AI summaries.
      * @return a {@link OrganizationCallingSettings}
      */
     @jakarta.annotation.Nullable
@@ -857,7 +857,7 @@ public class OrganizationResponse implements AdditionalDataHolder, Parsable {
         this.calledLeadStatusId = value;
     }
     /**
-     * Sets the callingSettings property value. Organization preferences for call processing.
+     * Sets the callingSettings property value. Organization preferences for call recording, transcription and AI summaries.
      * @param value Value to set for the callingSettings property.
      */
     public void setCallingSettings(@jakarta.annotation.Nullable final OrganizationCallingSettings value) {

@@ -38,7 +38,7 @@ public class PreviewRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/automations/preview{?validate_only*}", rawUrl);
     }
     /**
-     * Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+     * Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
      * @param body Defines the fields clients can send when working with automation preview.
      * @return a {@link AutomationPreviewResponse}
      * @throws ProblemDetails When receiving a 400 status code
@@ -54,7 +54,7 @@ public class PreviewRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+     * Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
      * @param body Defines the fields clients can send when working with automation preview.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link AutomationPreviewResponse}
@@ -81,7 +81,7 @@ public class PreviewRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, AutomationPreviewResponse::createFromDiscriminatorValue);
     }
     /**
-     * Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+     * Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
      * @param body Defines the fields clients can send when working with automation preview.
      * @return a {@link RequestInformation}
      */
@@ -90,7 +90,7 @@ public class PreviewRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+     * Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
      * @param body Defines the fields clients can send when working with automation preview.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
@@ -115,7 +115,7 @@ public class PreviewRequestBuilder extends BaseRequestBuilder {
         return new PreviewRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+     * Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class PostQueryParameters implements QueryParameters {

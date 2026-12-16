@@ -36,7 +36,7 @@ public class ArchiveRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/leads/{%2Did}/archive", rawUrl);
     }
     /**
-     * Archive a lead to remove it from active pipeline views while preserving communication and event history. An optional request body supplies the archive reason.
+     * Remove a lead from active pipeline views while keeping its communication and event history. Include an optional archive reason in the request body.
      * @param body Defines the fields clients can send when working with lead archive.
      * @return a {@link LeadResponse}
      * @throws ProblemDetails When receiving a 400 status code
@@ -52,7 +52,7 @@ public class ArchiveRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Archive a lead to remove it from active pipeline views while preserving communication and event history. An optional request body supplies the archive reason.
+     * Remove a lead from active pipeline views while keeping its communication and event history. Include an optional archive reason in the request body.
      * @param body Defines the fields clients can send when working with lead archive.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link LeadResponse}
@@ -79,7 +79,7 @@ public class ArchiveRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, LeadResponse::createFromDiscriminatorValue);
     }
     /**
-     * Archive a lead to remove it from active pipeline views while preserving communication and event history. An optional request body supplies the archive reason.
+     * Remove a lead from active pipeline views while keeping its communication and event history. Include an optional archive reason in the request body.
      * @param body Defines the fields clients can send when working with lead archive.
      * @return a {@link RequestInformation}
      */
@@ -88,7 +88,7 @@ public class ArchiveRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Archive a lead to remove it from active pipeline views while preserving communication and event history. An optional request body supplies the archive reason.
+     * Remove a lead from active pipeline views while keeping its communication and event history. Include an optional archive reason in the request body.
      * @param body Defines the fields clients can send when working with lead archive.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

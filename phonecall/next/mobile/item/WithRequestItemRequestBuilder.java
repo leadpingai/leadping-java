@@ -37,7 +37,7 @@ public class WithRequestItemRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/phone-call/next/mobile/{requestId}", rawUrl);
     }
     /**
-     * Applies the supplied inbox filters and uses the mobile dialing flow.
+     * Applies the supplied inbox filters to select the next eligible conversation and starts the mobile dialing flow.
      * @param body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @return a {@link PhoneCallResponse}
      * @throws ProblemDetails When receiving a 400 status code
@@ -52,7 +52,7 @@ public class WithRequestItemRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Applies the supplied inbox filters and uses the mobile dialing flow.
+     * Applies the supplied inbox filters to select the next eligible conversation and starts the mobile dialing flow.
      * @param body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link PhoneCallResponse}
@@ -77,7 +77,7 @@ public class WithRequestItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, PhoneCallResponse::createFromDiscriminatorValue);
     }
     /**
-     * Applies the supplied inbox filters and uses the mobile dialing flow.
+     * Applies the supplied inbox filters to select the next eligible conversation and starts the mobile dialing flow.
      * @param body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @return a {@link RequestInformation}
      */
@@ -86,7 +86,7 @@ public class WithRequestItemRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Applies the supplied inbox filters and uses the mobile dialing flow.
+     * Applies the supplied inbox filters to select the next eligible conversation and starts the mobile dialing flow.
      * @param body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
