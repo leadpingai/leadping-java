@@ -46,9 +46,13 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
      */
     private String automationRunId;
     /**
-     * Customer-visible reason a text step failed in the associated automation run.
+     * Customer-visible reason a text step failed or was skipped in the associated automation run.
      */
     private String automationTextFailure;
+    /**
+     * Whether the automated text was skipped before sending.
+     */
+    private Boolean automationTextSkipped;
     /**
      * Monetary amount billed for this Leadping communication or transaction.
      */
@@ -346,12 +350,20 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
         return this.automationRunId;
     }
     /**
-     * Gets the automationTextFailure property value. Customer-visible reason a text step failed in the associated automation run.
+     * Gets the automationTextFailure property value. Customer-visible reason a text step failed or was skipped in the associated automation run.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
     public String getAutomationTextFailure() {
         return this.automationTextFailure;
+    }
+    /**
+     * Gets the automationTextSkipped property value. Whether the automated text was skipped before sending.
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getAutomationTextSkipped() {
+        return this.automationTextSkipped;
     }
     /**
      * Gets the billableAmount property value. Monetary amount billed for this Leadping communication or transaction.
@@ -519,7 +531,7 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(62);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(63);
         deserializerMap.put("actorDisplayName", (n) -> { this.setActorDisplayName(n.getStringValue()); });
         deserializerMap.put("actorEmail", (n) -> { this.setActorEmail(n.getStringValue()); });
         deserializerMap.put("actorLeadId", (n) -> { this.setActorLeadId(n.getStringValue()); });
@@ -528,6 +540,7 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
         deserializerMap.put("automationOutcome", (n) -> { this.setAutomationOutcome(n.getStringValue()); });
         deserializerMap.put("automationRunId", (n) -> { this.setAutomationRunId(n.getStringValue()); });
         deserializerMap.put("automationTextFailure", (n) -> { this.setAutomationTextFailure(n.getStringValue()); });
+        deserializerMap.put("automationTextSkipped", (n) -> { this.setAutomationTextSkipped(n.getBooleanValue()); });
         deserializerMap.put("billableAmount", (n) -> { this.setBillableAmount(n.getDoubleValue()); });
         deserializerMap.put("billingStatus", (n) -> { this.setBillingStatus(n.getStringValue()); });
         deserializerMap.put("blockedAt", (n) -> { this.setBlockedAt(n.getOffsetDateTimeValue()); });
@@ -870,6 +883,7 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("automationOutcome", this.getAutomationOutcome());
         writer.writeStringValue("automationRunId", this.getAutomationRunId());
         writer.writeStringValue("automationTextFailure", this.getAutomationTextFailure());
+        writer.writeBooleanValue("automationTextSkipped", this.getAutomationTextSkipped());
         writer.writeDoubleValue("billableAmount", this.getBillableAmount());
         writer.writeStringValue("billingStatus", this.getBillingStatus());
         writer.writeOffsetDateTimeValue("blockedAt", this.getBlockedAt());
@@ -983,11 +997,18 @@ public class EventTableRow implements AdditionalDataHolder, Parsable {
         this.automationRunId = value;
     }
     /**
-     * Sets the automationTextFailure property value. Customer-visible reason a text step failed in the associated automation run.
+     * Sets the automationTextFailure property value. Customer-visible reason a text step failed or was skipped in the associated automation run.
      * @param value Value to set for the automationTextFailure property.
      */
     public void setAutomationTextFailure(@jakarta.annotation.Nullable final String value) {
         this.automationTextFailure = value;
+    }
+    /**
+     * Sets the automationTextSkipped property value. Whether the automated text was skipped before sending.
+     * @param value Value to set for the automationTextSkipped property.
+     */
+    public void setAutomationTextSkipped(@jakarta.annotation.Nullable final Boolean value) {
+        this.automationTextSkipped = value;
     }
     /**
      * Sets the billableAmount property value. Monetary amount billed for this Leadping communication or transaction.

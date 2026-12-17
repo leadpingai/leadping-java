@@ -36,14 +36,14 @@ public class CallbackRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/google-calendar/callback{?code*,state*}", rawUrl);
     }
     /**
-     * Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+     * Validates the browser authorization state and redirects to Account Settings  Connections with the connection result in the calendar query parameter.
      * @throws ProblemDetails When receiving a 429 status code
      */
     public void get() {
         get(null);
     }
     /**
-     * Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+     * Validates the browser authorization state and redirects to Account Settings  Connections with the connection result in the calendar query parameter.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @throws ProblemDetails When receiving a 429 status code
      */
@@ -54,7 +54,7 @@ public class CallbackRequestBuilder extends BaseRequestBuilder {
         this.requestAdapter.sendPrimitive(requestInfo, errorMapping, Void.class);
     }
     /**
-     * Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+     * Validates the browser authorization state and redirects to Account Settings  Connections with the connection result in the calendar query parameter.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -62,7 +62,7 @@ public class CallbackRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+     * Validates the browser authorization state and redirects to Account Settings  Connections with the connection result in the calendar query parameter.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -84,7 +84,7 @@ public class CallbackRequestBuilder extends BaseRequestBuilder {
         return new CallbackRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+     * Validates the browser authorization state and redirects to Account Settings  Connections with the connection result in the calendar query parameter.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

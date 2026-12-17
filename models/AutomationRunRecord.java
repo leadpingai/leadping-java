@@ -22,6 +22,14 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
+     * Booking that triggered this run.
+     */
+    private String appointmentId;
+    /**
+     * Original start time used to detect a rescheduled booking.
+     */
+    private OffsetDateTime appointmentStartAt;
+    /**
      * Automation ID connected to this workflow, run, or event.
      */
     private String automationId;
@@ -134,6 +142,22 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
+     * Gets the appointmentId property value. Booking that triggered this run.
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getAppointmentId() {
+        return this.appointmentId;
+    }
+    /**
+     * Gets the appointmentStartAt property value. Original start time used to detect a rescheduled booking.
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getAppointmentStartAt() {
+        return this.appointmentStartAt;
+    }
+    /**
      * Gets the automationId property value. Automation ID connected to this workflow, run, or event.
      * @return a {@link String}
      */
@@ -195,8 +219,10 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(21);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(23);
         deserializerMap.put("actions", (n) -> { this.setActions(n.getCollectionOfObjectValues(AutomationActionRunRecord::createFromDiscriminatorValue)); });
+        deserializerMap.put("appointmentId", (n) -> { this.setAppointmentId(n.getStringValue()); });
+        deserializerMap.put("appointmentStartAt", (n) -> { this.setAppointmentStartAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("automationId", (n) -> { this.setAutomationId(n.getStringValue()); });
         deserializerMap.put("automationLineage", (n) -> { this.setAutomationLineage(n.getObjectValue(AutomationRunRecordAutomationLineage::createFromDiscriminatorValue)); });
         deserializerMap.put("awaitingSmsReply", (n) -> { this.setAwaitingSmsReply(n.getBooleanValue()); });
@@ -330,6 +356,8 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeCollectionOfObjectValues("actions", this.getActions());
+        writer.writeStringValue("appointmentId", this.getAppointmentId());
+        writer.writeOffsetDateTimeValue("appointmentStartAt", this.getAppointmentStartAt());
         writer.writeStringValue("automationId", this.getAutomationId());
         writer.writeObjectValue("automationLineage", this.getAutomationLineage());
         writer.writeBooleanValue("awaitingSmsReply", this.getAwaitingSmsReply());
@@ -365,6 +393,20 @@ public class AutomationRunRecord implements AdditionalDataHolder, Parsable {
      */
     public void setAdditionalData(@jakarta.annotation.Nullable final Map<String, Object> value) {
         this.additionalData = value;
+    }
+    /**
+     * Sets the appointmentId property value. Booking that triggered this run.
+     * @param value Value to set for the appointmentId property.
+     */
+    public void setAppointmentId(@jakarta.annotation.Nullable final String value) {
+        this.appointmentId = value;
+    }
+    /**
+     * Sets the appointmentStartAt property value. Original start time used to detect a rescheduled booking.
+     * @param value Value to set for the appointmentStartAt property.
+     */
+    public void setAppointmentStartAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.appointmentStartAt = value;
     }
     /**
      * Sets the automationId property value. Automation ID connected to this workflow, run, or event.
